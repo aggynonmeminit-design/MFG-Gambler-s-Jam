@@ -74,7 +74,7 @@ script = ExtResource("1_38kpc")
 anim_player = NodePath("AnimationPlayer")
 obstacle_ray = NodePath("ObstacleDetecRay")
 ground_ray = NodePath("GroundDetecRay")
-kick_speed = Vector2(100, -500)
+kick_speed = Vector2(10, -1000)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=26438173]
 scale = Vector2(0.322928, 0.6037815)
