@@ -1,6 +1,8 @@
 @icon("uid://hajhvwpp7t2b")
-extends RigidBody2D
+extends CharacterBody2D
 class_name Kick
+
+#Chuta o Roll
 
 @export_subgroup("Nodes")
 @export var anim_player    : AnimationPlayer 
@@ -8,58 +10,38 @@ class_name Kick
 @export var ground_ray     : RayCast2D
 
 @export_subgroup("Variables")
-@export var kick_speed     := Vector2.ZERO
-@export var walking_speed_factor  := 100.0 # px/second
-
-var can_walk := false
 
 var wait_to_kick        := false #for _kick
-var wait_to_check_again := false #for _check_if_can_walk
-#===================================================================================================
 
-func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	linear_velocity = _get_walk_speed()
-
+@export var kick_speed     := "Fast"
 
 func _kick(body : RigidBody2D) -> void:
-	if wait_to_kick:
+	if wait_to_kick == true:
 		return
-	
 	wait_to_kick = true
-	anim_player.play("Kick")
-	await anim_player.animation_finished
-	
 	if !body.has_method("_get_kicked"):
 		push_error("The body ", body, " Doesn't have the method _get_kicked")
 		return
 	
-	
-	body._get_kicked(Vector2(walking_speed_factor * kick_speed.x, kick_speed.y))
+	anim_player.play("Kick")
+	await anim_player.animation_finished
+	if !obstacle_ray.is_colliding():
+		if !obstacle_ray.get_collider() is Roll:
+			wait_to_kick = false
+			return
+	body._get_kicked(kick_speed)
 	await get_tree().create_timer(1).timeout
 	wait_to_kick = false
 
-
-func _get_walk_speed() -> Vector2:
-	if can_walk:
-		return Vector2(walking_speed_factor, linear_velocity.y)
-	return Vector2(0, linear_velocity.y)
-
-
 func _physics_process(delta: float) -> void:
-	_check_if_can_walk()
-	
+	_gravity()
 	if _check_if_can_kick():
 		_kick(obstacle_ray.get_collider())
+	move_and_slide()
 
-
-func _check_if_can_walk() -> void:
-	if !ground_ray.is_colliding() or obstacle_ray.is_colliding():
-		can_walk = false
-		return
-	
-	elif ground_ray.is_colliding() and !obstacle_ray.is_colliding():
-		can_walk = true
-
+func _gravity():
+	if not is_on_floor():
+		velocity.y = get_gravity().y
 
 func _check_if_can_kick() -> bool:
 	# collision detected?
@@ -75,4 +57,3 @@ func _check_if_can_kick() -> bool:
 		return true
 	else: 
 		return false
-		

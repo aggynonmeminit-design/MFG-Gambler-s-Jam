@@ -6,10 +6,10 @@ extends StaticBody2D
 ## the multiplier to the force applied
 @export var spring_coeficient : float = 1.0
 
-#==================================================================================================#
+#===================================================================================================
 
 func _on_body_entered_area(body: Node2D) -> void:
-	if body is not RigidBody2D:
+	if body is not Roll:
 		return
 	
 	anim_player.stop()

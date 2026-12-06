@@ -2,9 +2,6 @@ extends Area2D
 
 #===================================================================================================
 
-func _on_area_entered(area: Area2D) -> void:
-	if !area:
-		return
-	
+func _on_body_entered(body: Roll) -> void:
 	SignalBus.emit_signal("level_finished")
 	print("finished")
