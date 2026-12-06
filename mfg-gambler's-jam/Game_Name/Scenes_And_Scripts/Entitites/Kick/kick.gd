@@ -15,7 +15,6 @@ var wait_to_kick        := false #for _kick
 
 @export var kick_speed     := "Fast"
 
-
 func _kick(body : RigidBody2D) -> void:
 	if wait_to_kick == true:
 		return
