@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dti2g14gybgvl" path="res://Game_Name/Scenes_And_Scripts/Entitites/Roll/roll.tscn" id="2_d2cwp"]
 [ext_resource type="PackedScene" uid="uid://ctxk3tc574of1" path="res://Game_Name/Scenes_And_Scripts/Entitites/Kick/kick.tscn" id="3_pd5xo"]
 [ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="4_d2cwp"]
+[ext_resource type="PackedScene" uid="uid://duknevmdmgrtx" path="res://Game_Name/Scenes_And_Scripts/Entitites/Objects/Spring/spring.tscn" id="5_ggyln"]
+[ext_resource type="PackedScene" uid="uid://5yieeta8ipj6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.tscn" id="6_w1irx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1fef"]
 size = Vector2(128, 128)
@@ -14,8 +16,8 @@ size = Vector2(4.876091, 1865.9086)
 [node name="TestLevel" type="Node2D" unique_id=2057064200]
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=565734769 groups=["Safe Ground"]]
-position = Vector2(624.99994, 597)
-scale = Vector2(17.432, 0.34816346)
+position = Vector2(416.00006, 603)
+scale = Vector2(11.119191, 0.35092923)
 
 [node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=61268248]
 modulate = Color(0, 0, 0, 1)
@@ -71,5 +73,12 @@ lock_rotation = true
 [node name="Flag" parent="." unique_id=1804851373 instance=ExtResource("4_d2cwp")]
 position = Vector2(1063, 520)
 script = null
+
+[node name="Spring" parent="." unique_id=2007585663 instance=ExtResource("5_ggyln")]
+position = Vector2(615, 565.00006)
+spring_coeficient = 2.0
+
+[node name="PlayerHand" parent="." unique_id=1270751893 instance=ExtResource("6_w1irx")]
+position = Vector2(992, 103)
 
 [connection signal="area_entered" from="Flag" to="Flag" method="_handle_area_entered"]
