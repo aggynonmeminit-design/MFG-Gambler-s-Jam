@@ -3,7 +3,7 @@ extends Area2D
 #===================================================================================================
 
 func _on_area_entered(area: Area2D) -> void:
-	if area == null:
+	if !area:
 		return
 	
 	SignalBus.emit_signal("level_finished")
