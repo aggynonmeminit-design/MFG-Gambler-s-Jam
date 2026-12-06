@@ -1,68 +1,175 @@
 [gd_scene format=3 uid="uid://5xq2q5psmc2f"]
 
-[ext_resource type="Script" uid="uid://2hms4kxgrqtn" path="res://Game_Name/Scenes_And_Scripts/Main_Game/main_game.gd" id="1_njs6d"]
-[ext_resource type="Script" uid="uid://dxuxsgoaydfpp" path="res://Game_Name/Scenes_And_Scripts/Main_Game/hud_root.gd" id="2_f20gk"]
+[ext_resource type="Script" uid="uid://xeont0k5m25g" path="res://Game_Name/Scenes_And_Scripts/Entitites/Kick/kick.gd" id="1_uqffr"]
+[ext_resource type="Texture2D" uid="uid://dr6sn37k042lt" path="res://Game_Name/Assets/Visual/Kick_Sprites/0000.png" id="2_v7lu0"]
+[ext_resource type="Texture2D" uid="uid://boqq6gwxcl18l" path="res://Game_Name/Assets/Visual/Kick_Sprites/0002.png" id="3_calb1"]
+[ext_resource type="Texture2D" uid="uid://i6rqtu1aist2" path="res://Game_Name/Assets/Visual/Kick_Sprites/0006.png" id="4_ew150"]
+[ext_resource type="Texture2D" uid="uid://ddewl26as5hu1" path="res://Game_Name/Assets/Visual/Kick_Sprites/0008.png" id="5_lsbgp"]
+[ext_resource type="Texture2D" uid="uid://bwfafsvjoyg5i" path="res://Game_Name/Assets/Visual/Kick_Sprites/0015.png" id="6_1b0c5"]
+[ext_resource type="Texture2D" uid="uid://bf2w8e6767b27" path="res://Game_Name/Assets/Visual/Kick_Sprites/0017.png" id="7_0wu6s"]
+[ext_resource type="Texture2D" uid="uid://ce2ecdatamhmu" path="res://Game_Name/Assets/Visual/Kick_Sprites/0018.png" id="8_sa7qk"]
+[ext_resource type="Texture2D" uid="uid://2g4gg5fhqr8t" path="res://Game_Name/Assets/Visual/Kick_Sprites/0020.png" id="9_ndtda"]
+[ext_resource type="Texture2D" uid="uid://b2cnir00d832w" path="res://Game_Name/Assets/Visual/Kick_Sprites/0022.png" id="10_yvlc4"]
+[ext_resource type="Texture2D" uid="uid://dam5exk1jm1le" path="res://Game_Name/Assets/Visual/Kick_Sprites/0024.png" id="11_wifv0"]
+[ext_resource type="Texture2D" uid="uid://1v5obmoqrk3s" path="res://Game_Name/Assets/Visual/Kick_Sprites/0026.png" id="12_1tqen"]
 
-[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "effect_root", "hud_layer", "hud_root", "pause_layer", "pause_root", "transition_layer", "transition_root")]
-process_mode = 3
-script = ExtResource("1_njs6d")
-world = NodePath("World")
-level_root = NodePath("World/LevelRoot")
-entity_root = NodePath("World/EntityRoot")
-effect_root = NodePath("World/EffectRoot")
-hud_layer = NodePath("HudLayer")
-hud_root = NodePath("HudLayer/HudRoot")
-pause_layer = NodePath("PauseLayer")
-pause_root = NodePath("PauseLayer/PauseRoot")
-transition_layer = NodePath("TransitionLayer")
-transition_root = NodePath("TransitionLayer/TransitionRoot")
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmm2o"]
+atlas = ExtResource("2_v7lu0")
+region = Rect2(0, 0, 1024, 1024)
 
-[node name="World" type="Node2D" parent="." unique_id=555997729]
-process_mode = 1
+[sub_resource type="SpriteFrames" id="SpriteFrames_2dax2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_v7lu0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_calb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ew150")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lsbgp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1b0c5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_0wu6s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_sa7qk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ndtda")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_yvlc4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wifv0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_1tqen")
+}],
+"loop": 1,
+"name": &"Kick",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmm2o")
+}],
+"loop": 1,
+"name": &"Placeholder",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06248"]
+size = Vector2(40, 76)
+
+[sub_resource type="Animation" id="Animation_e7ytb"]
+resource_name = "Shake"
+length = 1.0416666
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Kick"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.08333334, 0.25, 0.33333334, 0.625, 0.7083333, 0.75, 0.8333333, 0.9166667, 1, 1.0416666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+}
+
+[sub_resource type="Animation" id="Animation_1lvv8"]
+resource_name = "Placeholder"
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Placeholder"]
+}
+
+[sub_resource type="Animation" id="Animation_egdof"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_egdof"]
+_data = {
+&"Kick": SubResource("Animation_e7ytb"),
+&"Placeholder": SubResource("Animation_1lvv8"),
+&"RESET": SubResource("Animation_egdof")
+}
+
+[node name="Kick" type="CharacterBody2D" unique_id=237768625 node_paths=PackedStringArray("anim_player", "obstacle_ray", "ground_ray")]
 texture_filter = 1
+script = ExtResource("1_uqffr")
+anim_player = NodePath("AnimationPlayer")
+obstacle_ray = NodePath("ObstacleDetecRay")
+ground_ray = NodePath("GroundDetecRay")
 
-[node name="LevelRoot" type="Node2D" parent="World" unique_id=95081482]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=337276672]
+scale = Vector2(0.12, 0.12)
+sprite_frames = SubResource("SpriteFrames_2dax2")
+animation = &"Kick"
+frame = 1
 
-[node name="EntityRoot" type="Node2D" parent="World" unique_id=1132440013]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696974100]
+shape = SubResource("RectangleShape2D_06248")
 
-[node name="EffectRoot" type="Node2D" parent="World" unique_id=691220863]
+[node name="ObstacleDetecRay" type="RayCast2D" parent="." unique_id=121541953]
+target_position = Vector2(98, -18)
+collision_mask = 6
+hit_from_inside = true
 
-[node name="HudLayer" type="CanvasLayer" parent="." unique_id=1105216487]
+[node name="GroundDetecRay" type="RayCast2D" parent="." unique_id=429755996]
 
-[node name="HudRoot" type="Control" parent="HudLayer" unique_id=722604253]
-process_mode = 3
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("2_f20gk")
-
-[node name="Button" type="Button" parent="HudLayer/HudRoot" unique_id=585588999]
-layout_mode = 0
-offset_left = 565.0
-offset_top = 310.0
-offset_right = 1275.0
-offset_bottom = 816.0
-text = "LOAD LEVEL"
-
-[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1808756679]
-layer = 2
-
-[node name="PauseRoot" type="Control" parent="PauseLayer" unique_id=897101568]
-process_mode = 2
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=263439040]
-layer = 10
-
-[node name="TransitionRoot" type="Control" parent="TransitionLayer" unique_id=533822095]
-process_mode = 3
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[connection signal="pressed" from="HudLayer/HudRoot/Button" to="HudLayer/HudRoot" method="_on_button_pressed"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1435611633]
+libraries/ = SubResource("AnimationLibrary_egdof")

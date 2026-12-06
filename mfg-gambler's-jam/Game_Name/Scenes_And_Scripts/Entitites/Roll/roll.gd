@@ -22,6 +22,7 @@ func _get_kicked(kick_speed := "Zero") -> void:
 	
 	SignalBus.emit_signal("roll_got_kicked")
 
+
 func _set_speed(vector := Vector2(1, 0)) -> void:
 	var velocity = SpeedVariations.get(current_speed_variation) * current_speed_multiplier
 	linear_velocity = vector * velocity

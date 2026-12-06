@@ -1,55 +1,175 @@
 [gd_scene format=3 uid="uid://dti2g14gybgvl"]
 
-[ext_resource type="Script" uid="uid://dseua5dnt5h5i" path="res://Game_Name/Scenes_And_Scripts/Entitites/Roll/roll.gd" id="1_4vdah"]
-[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="2_mjveg"]
+[ext_resource type="Script" uid="uid://xeont0k5m25g" path="res://Game_Name/Scenes_And_Scripts/Entitites/Kick/kick.gd" id="1_gq7y6"]
+[ext_resource type="Texture2D" uid="uid://dr6sn37k042lt" path="res://Game_Name/Assets/Visual/Kick_Sprites/0000.png" id="2_dnrf4"]
+[ext_resource type="Texture2D" uid="uid://boqq6gwxcl18l" path="res://Game_Name/Assets/Visual/Kick_Sprites/0002.png" id="3_ld83f"]
+[ext_resource type="Texture2D" uid="uid://i6rqtu1aist2" path="res://Game_Name/Assets/Visual/Kick_Sprites/0006.png" id="4_235jv"]
+[ext_resource type="Texture2D" uid="uid://ddewl26as5hu1" path="res://Game_Name/Assets/Visual/Kick_Sprites/0008.png" id="5_53cld"]
+[ext_resource type="Texture2D" uid="uid://bwfafsvjoyg5i" path="res://Game_Name/Assets/Visual/Kick_Sprites/0015.png" id="6_7ldbf"]
+[ext_resource type="Texture2D" uid="uid://bf2w8e6767b27" path="res://Game_Name/Assets/Visual/Kick_Sprites/0017.png" id="7_6n1jr"]
+[ext_resource type="Texture2D" uid="uid://ce2ecdatamhmu" path="res://Game_Name/Assets/Visual/Kick_Sprites/0018.png" id="8_t17aw"]
+[ext_resource type="Texture2D" uid="uid://2g4gg5fhqr8t" path="res://Game_Name/Assets/Visual/Kick_Sprites/0020.png" id="9_a3d6i"]
+[ext_resource type="Texture2D" uid="uid://b2cnir00d832w" path="res://Game_Name/Assets/Visual/Kick_Sprites/0022.png" id="10_ywvxj"]
+[ext_resource type="Texture2D" uid="uid://dam5exk1jm1le" path="res://Game_Name/Assets/Visual/Kick_Sprites/0024.png" id="11_dnpp8"]
+[ext_resource type="Texture2D" uid="uid://1v5obmoqrk3s" path="res://Game_Name/Assets/Visual/Kick_Sprites/0026.png" id="12_yyywb"]
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_06248"]
-friction = 0.0
-bounce = 1.0
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmm2o"]
+atlas = ExtResource("2_dnrf4")
+region = Rect2(0, 0, 1024, 1024)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_5dt07"]
-radius = 53.0
+[sub_resource type="SpriteFrames" id="SpriteFrames_2dax2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dnrf4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ld83f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_235jv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_53cld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7ldbf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_6n1jr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_t17aw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_a3d6i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ywvxj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_dnpp8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_yyywb")
+}],
+"loop": 1,
+"name": &"Kick",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmm2o")
+}],
+"loop": 1,
+"name": &"Placeholder",
+"speed": 5.0
+}]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_lnspv"]
-radius = 49.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06248"]
+size = Vector2(40, 76)
 
-[node name="Roll" type="RigidBody2D" unique_id=1138683816]
-collision_layer = 13
-collision_mask = 5
-physics_material_override = SubResource("PhysicsMaterial_06248")
-gravity_scale = 0.0
-lock_rotation = true
-linear_damp_mode = 1
-angular_damp_mode = 1
-script = ExtResource("1_4vdah")
+[sub_resource type="Animation" id="Animation_e7ytb"]
+resource_name = "Shake"
+length = 1.0416666
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Kick"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.08333334, 0.25, 0.33333334, 0.625, 0.7083333, 0.75, 0.8333333, 0.9166667, 1, 1.0416666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+}
 
-[node name="Sprites" type="Node2D" parent="." unique_id=81603680]
+[sub_resource type="Animation" id="Animation_1lvv8"]
+resource_name = "Placeholder"
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Placeholder"]
+}
 
-[node name="Sprite2D" type="Sprite2D" parent="Sprites" unique_id=829471436]
-scale = Vector2(0.8125, 0.28125)
-texture = ExtResource("2_mjveg")
+[sub_resource type="Animation" id="Animation_egdof"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
 
-[node name="Sprite2D2" type="Sprite2D" parent="Sprites" unique_id=1550199237]
-scale = Vector2(0.43750003, 0.765625)
-texture = ExtResource("2_mjveg")
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_egdof"]
+_data = {
+&"Kick": SubResource("Animation_e7ytb"),
+&"Placeholder": SubResource("Animation_1lvv8"),
+&"RESET": SubResource("Animation_egdof")
+}
 
-[node name="Sprite2D3" type="Sprite2D" parent="Sprites" unique_id=1184337703]
-rotation = 0.77869636
-scale = Vector2(0.4375, 0.765625)
-texture = ExtResource("2_mjveg")
+[node name="Kick" type="CharacterBody2D" unique_id=237768625 node_paths=PackedStringArray("anim_player", "obstacle_ray", "ground_ray")]
+texture_filter = 1
+script = ExtResource("1_gq7y6")
+anim_player = NodePath("AnimationPlayer")
+obstacle_ray = NodePath("ObstacleDetecRay")
+ground_ray = NodePath("GroundDetecRay")
 
-[node name="Sprite2D4" type="Sprite2D" parent="Sprites" unique_id=1168499161]
-rotation = -0.7010749
-scale = Vector2(0.43750003, 0.76562494)
-texture = ExtResource("2_mjveg")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=337276672]
+scale = Vector2(0.12, 0.12)
+sprite_frames = SubResource("SpriteFrames_2dax2")
+animation = &"Kick"
+frame = 1
 
-[node name="Roll_collision" type="CollisionShape2D" parent="." unique_id=1808453626]
-shape = SubResource("CircleShape2D_5dt07")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696974100]
+shape = SubResource("RectangleShape2D_06248")
 
-[node name="RollArea" type="Area2D" parent="." unique_id=1519148340]
-collision_layer = 13
-collision_mask = 13
+[node name="ObstacleDetecRay" type="RayCast2D" parent="." unique_id=121541953]
+target_position = Vector2(98, -18)
+collision_mask = 6
+hit_from_inside = true
 
-[node name="Area_collision" type="CollisionShape2D" parent="RollArea" unique_id=345755997]
-shape = SubResource("CircleShape2D_lnspv")
-debug_color = Color(0, 0.6467934, 0.23589966, 0.41960785)
+[node name="GroundDetecRay" type="RayCast2D" parent="." unique_id=429755996]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1435611633]
+libraries/ = SubResource("AnimationLibrary_egdof")

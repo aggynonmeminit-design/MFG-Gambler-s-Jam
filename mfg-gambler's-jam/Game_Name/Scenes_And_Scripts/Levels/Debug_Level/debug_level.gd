@@ -1,2 +1,2 @@
 extends Node2D
-class_name Level
+class_name Level_
