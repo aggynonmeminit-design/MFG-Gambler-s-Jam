@@ -28,4 +28,4 @@ position = Vector2(-24, -23)
 scale = Vector2(0.46875003, 0.53124994)
 texture = ExtResource("2_48e27")
 
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
