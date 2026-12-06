@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b5gq137rf143v"]
+
+[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="1_7kium"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(91, 14)
+
+[node name="AirKick" type="Node2D" unique_id=525291167]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1005570290]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=303428615]
+position = Vector2(38.5, 0)
+shape = SubResource("RectangleShape2D_riqys")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1205470673]
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("1_7kium")
