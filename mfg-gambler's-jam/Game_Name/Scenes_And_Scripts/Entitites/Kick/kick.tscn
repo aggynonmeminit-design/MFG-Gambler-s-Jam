@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://ctxk3tc574of1"]
+
+[ext_resource type="Script" uid="uid://xeont0k5m25g" path="res://Game_Name/Scenes_And_Scripts/Entitites/Kick/kick.gd" id="1_38kpc"]
+[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="2_nbyao"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06248"]
+size = Vector2(40, 76)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e7ytb"]
+size = Vector2(52, 60)
+
+[sub_resource type="Animation" id="Animation_e7ytb"]
+resource_name = "Shake"
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333334, 1.3333334, 1.3666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:can_walk")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_egdof"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:can_walk")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_egdof"]
+_data = {
+&"Kick": SubResource("Animation_e7ytb"),
+&"RESET": SubResource("Animation_egdof")
+}
+
+[node name="KickerGuy" type="RigidBody2D" unique_id=1557398133 node_paths=PackedStringArray("anim_player")]
+center_of_mass_mode = 1
+center_of_mass = Vector2(0, -39.6)
+script = ExtResource("1_38kpc")
+anim_player = NodePath("AnimationPlayer")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=26438173]
+scale = Vector2(0.322928, 0.6037815)
+texture = ExtResource("2_nbyao")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696974100]
+shape = SubResource("RectangleShape2D_06248")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1571669663]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2104538772]
+position = Vector2(30, 7)
+shape = SubResource("RectangleShape2D_e7ytb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1435611633]
+libraries/ = SubResource("AnimationLibrary_egdof")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_body_entered"]

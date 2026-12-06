@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bbhah76wk6xc5"]
+
+[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="1_yvldl"]
+[ext_resource type="PackedScene" uid="uid://dti2g14gybgvl" path="res://Game_Name/Scenes_And_Scripts/Entitites/Roll/roll.tscn" id="2_d2cwp"]
+[ext_resource type="PackedScene" uid="uid://ctxk3tc574of1" path="res://Game_Name/Scenes_And_Scripts/Entitites/Kick/kick.tscn" id="3_pd5xo"]
+[ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="4_d2cwp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1fef"]
+size = Vector2(128, 128)
+
+[node name="TestLevel" type="Node2D" unique_id=2057064200]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=565734769]
+position = Vector2(624.99994, 597)
+scale = Vector2(17.432, 0.34816346)
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=61268248]
+modulate = Color(0, 0, 0, 1)
+texture = ExtResource("1_yvldl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=269465233]
+shape = SubResource("RectangleShape2D_s1fef")
+
+[node name="Roll" parent="." unique_id=1138683816 instance=ExtResource("2_d2cwp")]
+position = Vector2(197, 489)
+
+[node name="Kick" parent="." unique_id=1557398133 instance=ExtResource("3_pd5xo")]
+position = Vector2(33, 522)
+lock_rotation = true
+kick_speed = Vector2(10, -500)
+
+[node name="Flag" parent="." unique_id=1804851373 instance=ExtResource("4_d2cwp")]
+position = Vector2(932, 510)
