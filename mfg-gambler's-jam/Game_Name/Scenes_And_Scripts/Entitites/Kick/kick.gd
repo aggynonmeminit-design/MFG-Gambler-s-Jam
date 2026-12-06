@@ -1,40 +1,48 @@
 @icon("uid://hajhvwpp7t2b")
-extends RigidBody2D
+extends CharacterBody2D
 class_name Kick
 
 #Chuta o Roll
 
-
 @export_subgroup("Nodes")
 @export var anim_player    : AnimationPlayer 
-#@export var obstacle_ray   : RayCast2D
-#@export var ground_ray     : RayCast2D
-#
+@export var obstacle_ray   : RayCast2D
+@export var ground_ray     : RayCast2D
+
 @export_subgroup("Variables")
 
 var wait_to_kick        := false #for _kick
-#===================================================================================================
 
-@export var kick_speed     := Vector2(10, -500)
+@export var kick_speed     := "Fast"
 
-var wait_to_kick        := false #for _kick
-#===================================================================================================
 
 func _kick(body : RigidBody2D) -> void:
 	if wait_to_kick == true:
 		return
-	
+	wait_to_kick = true
 	if !body.has_method("_get_kicked"):
 		push_error("The body ", body, " Doesn't have the method _get_kicked")
 		return
 	
+	anim_player.play("Kick")
+	await anim_player.animation_finished
+	if !obstacle_ray.is_colliding():
+		if !obstacle_ray.get_collider() is Roll:
+			wait_to_kick = false
+			return
 	body._get_kicked(kick_speed)
 	await get_tree().create_timer(1).timeout
 	wait_to_kick = false
 
 func _physics_process(delta: float) -> void:
+	_gravity()
 	if _check_if_can_kick():
 		_kick(obstacle_ray.get_collider())
+	move_and_slide()
+
+func _gravity():
+	if not is_on_floor():
+		velocity.y = get_gravity().y
 
 func _check_if_can_kick() -> bool:
 	# collision detected?
@@ -49,4 +57,4 @@ func _check_if_can_kick() -> bool:
 	if ground_ray.get_collider().is_in_group("Safe Ground"): # "Safe Ground" defines areas that the kick CAN happen.
 		return true
 	else: 
-		can_kick = false
+		return false
