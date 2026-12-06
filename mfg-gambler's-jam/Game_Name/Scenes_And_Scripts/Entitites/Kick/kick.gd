@@ -8,24 +8,29 @@ class_name Kick
 @export var ground_ray     : RayCast2D
 
 @export_subgroup("Variables")
-@export var kick_speed     := Vector2.ZERO
-@export var walking_speed_factor  := 100.0 # px/second
+@export var kick_speed     := Vector2(1000, -500)
 
+<<<<<<< Updated upstream
 var can_walk := false
 var can_kick := false
+=======
+>>>>>>> Stashed changes
 
 var wait_to_kick        := false #for _kick
-var wait_to_check_again := false #for _check_if_can_walk
 #===================================================================================================
 
+<<<<<<< Updated upstream
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	linear_velocity = _get_walk_speed()
 
+=======
+>>>>>>> Stashed changes
 func _kick(body : RigidBody2D) -> void:
 	if wait_to_kick == true:
 		return
 	anim_player.play("Kick")
 	await anim_player.animation_finished
+<<<<<<< Updated upstream
 	if body.has_method("_get_kicked"):
 		body._get_kicked(Vector2(walking_speed_factor * kick_speed.x, kick_speed.y))
 	wait_to_kick = true
@@ -75,6 +80,33 @@ func _check_if_can_kick() -> void:
 	if ground_ray.get_collider().is_in_group("Safe Ground"):
 		can_kick = true
 		return
+=======
+	
+	if !body.has_method("_get_kicked"):
+		push_error("The body ", body, " Doesn't have the method _get_kicked")
+		return
+	
+	body._get_kicked(kick_speed)
+	await get_tree().create_timer(1).timeout
+	wait_to_kick = false
+
+func _physics_process(delta: float) -> void:
+	if _check_if_can_kick():
+		_kick(obstacle_ray.get_collider())
+
+func _check_if_can_kick() -> bool:
+	# collision detected?
+	if !ground_ray.is_colliding() or !obstacle_ray.is_colliding(): 
+		return false
+	
+	# collider detected?
+	if obstacle_ray.get_collider() is not Roll:
+		return false
+	
+	# ground_type allows kick?
+	if ground_ray.get_collider().is_in_group("Safe Ground"): # "Safe Ground" defines areas that the kick CAN happen.
+		return true
+>>>>>>> Stashed changes
 	else: 
 		can_kick = false
 		
