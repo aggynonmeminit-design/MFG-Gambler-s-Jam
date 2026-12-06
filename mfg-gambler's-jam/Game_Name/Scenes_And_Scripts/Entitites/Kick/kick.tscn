@@ -6,9 +6,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_06248"]
 size = Vector2(40, 76)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e7ytb"]
-size = Vector2(52, 60)
-
 [sub_resource type="Animation" id="Animation_e7ytb"]
 resource_name = "Shake"
 length = 1.4
@@ -70,11 +67,14 @@ _data = {
 &"RESET": SubResource("Animation_egdof")
 }
 
-[node name="KickerGuy" type="RigidBody2D" unique_id=1557398133 node_paths=PackedStringArray("anim_player")]
+[node name="KickerGuy" type="RigidBody2D" unique_id=1557398133 node_paths=PackedStringArray("anim_player", "obstacle_ray", "ground_ray")]
 center_of_mass_mode = 1
 center_of_mass = Vector2(0, -39.6)
 script = ExtResource("1_38kpc")
 anim_player = NodePath("AnimationPlayer")
+obstacle_ray = NodePath("ObstacleDetecRay")
+ground_ray = NodePath("GroundDetecRay")
+kick_speed = Vector2(100, -500)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=26438173]
 scale = Vector2(0.322928, 0.6037815)
@@ -83,13 +83,11 @@ texture = ExtResource("2_nbyao")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696974100]
 shape = SubResource("RectangleShape2D_06248")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1571669663]
+[node name="ObstacleDetecRay" type="RayCast2D" parent="." unique_id=121541953]
+target_position = Vector2(50, 0)
+collision_mask = 6
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2104538772]
-position = Vector2(30, 7)
-shape = SubResource("RectangleShape2D_e7ytb")
+[node name="GroundDetecRay" type="RayCast2D" parent="." unique_id=429755996]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1435611633]
 libraries/ = SubResource("AnimationLibrary_egdof")
-
-[connection signal="area_entered" from="Area2D" to="." method="_on_body_entered"]

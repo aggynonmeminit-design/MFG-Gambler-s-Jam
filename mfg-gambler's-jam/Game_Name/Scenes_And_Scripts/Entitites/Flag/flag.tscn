@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dn5mqw8udmfly"]
 
+[ext_resource type="Script" uid="uid://cw3lhukcvxopx" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.gd" id="1_yg2kw"]
 [ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="2_48e27"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q51gu"]
@@ -8,6 +9,7 @@ size = Vector2(205, 331)
 [node name="Flag" type="Area2D" unique_id=1804851373]
 collision_layer = 8
 collision_mask = 8
+script = ExtResource("1_yg2kw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1198514133]
 position = Vector2(38.5, -101)
@@ -26,4 +28,4 @@ position = Vector2(-24, -23)
 scale = Vector2(0.46875003, 0.53124994)
 texture = ExtResource("2_48e27")
 
-[connection signal="area_entered" from="." to="." method="_handle_area_entered"]
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

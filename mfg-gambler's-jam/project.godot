@@ -45,6 +45,10 @@ folder_colors={
 "res://Game_Name/Scenes_And_Scripts/Singletons/": "red"
 }
 
+[global_group]
+
+"Safe Ground"="Stable Ground where Kick can kick"
+
 [input]
 
 Fullscreen={
@@ -60,6 +64,9 @@ Fullscreen={
 
 [layer_names]
 
+2d_physics/layer_1="General"
+2d_physics/layer_2="Obstacles"
+2d_physics/layer_3="Roll and Kick"
 2d_physics/layer_4="Flag Victory"
 
 [physics]
