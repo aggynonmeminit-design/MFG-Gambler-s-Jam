@@ -39,10 +39,10 @@ script = ExtResource("2_f20gk")
 
 [node name="Button" type="Button" parent="HudLayer/HudRoot" unique_id=585588999]
 layout_mode = 0
-offset_left = 211.0
-offset_top = 101.0
-offset_right = 405.0
-offset_bottom = 227.0
+offset_left = 50.0
+offset_top = 38.0
+offset_right = 244.0
+offset_bottom = 164.0
 text = "LOAD LEVEL"
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1808756679]

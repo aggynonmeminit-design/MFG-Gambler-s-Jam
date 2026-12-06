@@ -2,21 +2,26 @@
 
 [ext_resource type="Script" uid="uid://dseua5dnt5h5i" path="res://Game_Name/Scenes_And_Scripts/Entitites/Roll/roll.gd" id="1_4vdah"]
 [ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="2_mjveg"]
-[ext_resource type="Script" uid="uid://c8dtg4u42e64m" path="res://Game_Name/Scenes_And_Scripts/Entitites/Roll/roll_area.gd" id="3_4vdah"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_06248"]
-friction = 0.0
+friction = 0.05
+bounce = 0.9
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5dt07"]
-radius = 33.37664
+radius = 53.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lnspv"]
-radius = 59.03389
+radius = 49.0
 
 [node name="Roll" type="RigidBody2D" unique_id=1138683816]
 collision_layer = 13
 collision_mask = 5
 physics_material_override = SubResource("PhysicsMaterial_06248")
+gravity_scale = 0.5
+linear_damp_mode = 1
+linear_damp = 0.1
+angular_damp_mode = 1
+angular_damp = 0.1
 script = ExtResource("1_4vdah")
 
 [node name="Sprites" type="Node2D" parent="." unique_id=81603680]
@@ -39,14 +44,13 @@ rotation = -0.7010749
 scale = Vector2(0.43750003, 0.76562494)
 texture = ExtResource("2_mjveg")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1808453626]
+[node name="Roll_collision" type="CollisionShape2D" parent="." unique_id=1808453626]
 shape = SubResource("CircleShape2D_5dt07")
 
 [node name="RollArea" type="Area2D" parent="." unique_id=1519148340]
 collision_layer = 13
-collision_mask = 5
-script = ExtResource("3_4vdah")
+collision_mask = 13
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="RollArea" unique_id=345755997]
+[node name="Area_collision" type="CollisionShape2D" parent="RollArea" unique_id=345755997]
 shape = SubResource("CircleShape2D_lnspv")
 debug_color = Color(0, 0.6467934, 0.23589966, 0.41960785)
