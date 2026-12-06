@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bjjux7v6mkshr"]
+
+[ext_resource type="Script" uid="uid://4vtfk7p4re84" path="res://Game_Name/Scenes_And_Scripts/Screens/Title_Screen/title_screen.gd" id="1_abv50"]
+
+[node name="TitleScreen" type="Control" unique_id=1135285401]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_abv50")
+screen_name = "title_screen"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=732729154]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=638879898]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1364108635]
+layout_mode = 2
+theme_override_font_sizes/font_size = 160
+text = "<TITLE><TITLE><TITLE>"
+
+[node name="Separator" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1937827905]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="MarginContainer/VBoxContainer" unique_id=577034109]
+custom_minimum_size = Vector2(360, 120)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Play"
+
+[node name="Credits" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1873354322]
+custom_minimum_size = Vector2(360, 120)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Credits"
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=542289911]
+custom_minimum_size = Vector2(360, 120)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Quit"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Play" to="." method="_on_button_pressed" binds= ["play"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Credits" to="." method="_on_button_pressed" binds= ["credits"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_button_pressed" binds= ["quit"]]
