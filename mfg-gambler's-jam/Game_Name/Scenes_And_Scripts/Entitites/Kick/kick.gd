@@ -1,3 +1,4 @@
+@icon("uid://hajhvwpp7t2b")
 extends RigidBody2D
 class_name Kick
 @export_subgroup("Nodes")

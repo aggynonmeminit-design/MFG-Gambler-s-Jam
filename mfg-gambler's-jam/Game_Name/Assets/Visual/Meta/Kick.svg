@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="16"
+   height="16"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <linearGradient
+       id="swatch69">
+      <stop
+         style="stop-color:#3a2f46;stop-opacity:1;"
+         offset="0"
+         id="stop69" />
+    </linearGradient>
+    <linearGradient
+       id="swatch63">
+      <stop
+         style="stop-color:#3a2f46;stop-opacity:1;"
+         offset="0"
+         id="stop63" />
+    </linearGradient>
+    <linearGradient
+       id="swatch6">
+      <stop
+         style="stop-color:#000000;stop-opacity:1;"
+         offset="0"
+         id="stop6" />
+    </linearGradient>
+  </defs>
+  <circle
+     cx="8"
+     cy="8"
+     r="5"
+     fill="none"
+     stroke="#8da5f3"
+     stroke-width="2"
+     id="circle1"
+     style="display:none;opacity:0.0988075" />
+  <ellipse
+     cx="-7.9999995"
+     cy="9.125"
+     fill="none"
+     stroke="#8da5f3"
+     stroke-width="1.33912"
+     id="circle2"
+     style="display:inline;fill:none;fill-opacity:1;stroke:#777777;stroke-width:2.15647;stroke-dasharray:none;stroke-opacity:1"
+     rx="5.3919873"
+     ry="5.3916497"
+     transform="scale(-1,1)" />
+  <path
+     id="path79"
+     style="opacity:1;fill:#777777;fill-opacity:1;stroke:none;stroke-width:1.23732;stroke-opacity:1"
+     d="m 14.302267,0.5096896 0.06605,9.4467464 C 14.018629,8.4824524 13.782976,6.7330683 12.153902,5.9391767 Z" />
+  <path
+     id="path80"
+     style="opacity:1;fill:#777777;fill-opacity:1;stroke:none;stroke-width:1.23732;stroke-opacity:1"
+     d="M 1.697732,0.5096896 1.631682,9.956436 C 1.98137,8.4824524 2.217023,6.7330683 3.846097,5.9391767 Z" />
+</svg>
