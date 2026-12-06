@@ -1,37 +1,129 @@
 [gd_scene format=3 uid="uid://ctxk3tc574of1"]
 
 [ext_resource type="Script" uid="uid://xeont0k5m25g" path="res://Game_Name/Scenes_And_Scripts/Entitites/Kick/kick.gd" id="1_38kpc"]
-[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="2_nbyao"]
+[ext_resource type="Texture2D" uid="uid://dr6sn37k042lt" path="res://Game_Name/Assets/Visual/Kick_Sprites/0000.png" id="2_1lvv8"]
+[ext_resource type="Texture2D" uid="uid://boqq6gwxcl18l" path="res://Game_Name/Assets/Visual/Kick_Sprites/0002.png" id="3_eumi1"]
+[ext_resource type="Texture2D" uid="uid://i6rqtu1aist2" path="res://Game_Name/Assets/Visual/Kick_Sprites/0006.png" id="4_yeb42"]
+[ext_resource type="Texture2D" uid="uid://ddewl26as5hu1" path="res://Game_Name/Assets/Visual/Kick_Sprites/0008.png" id="5_xc2tb"]
+[ext_resource type="Texture2D" uid="uid://bwfafsvjoyg5i" path="res://Game_Name/Assets/Visual/Kick_Sprites/0015.png" id="6_0cqg0"]
+[ext_resource type="Texture2D" uid="uid://bf2w8e6767b27" path="res://Game_Name/Assets/Visual/Kick_Sprites/0017.png" id="7_a55tq"]
+[ext_resource type="Texture2D" uid="uid://ce2ecdatamhmu" path="res://Game_Name/Assets/Visual/Kick_Sprites/0018.png" id="8_8217i"]
+[ext_resource type="Texture2D" uid="uid://2g4gg5fhqr8t" path="res://Game_Name/Assets/Visual/Kick_Sprites/0020.png" id="9_shsko"]
+[ext_resource type="Texture2D" uid="uid://b2cnir00d832w" path="res://Game_Name/Assets/Visual/Kick_Sprites/0022.png" id="10_dkmdk"]
+[ext_resource type="Texture2D" uid="uid://dam5exk1jm1le" path="res://Game_Name/Assets/Visual/Kick_Sprites/0024.png" id="11_r6gwa"]
+[ext_resource type="Texture2D" uid="uid://1v5obmoqrk3s" path="res://Game_Name/Assets/Visual/Kick_Sprites/0026.png" id="12_h7rv0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bmm2o"]
+atlas = ExtResource("2_1lvv8")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2dax2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1lvv8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_eumi1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_yeb42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_xc2tb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0cqg0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_a55tq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_8217i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_shsko")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_dkmdk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_r6gwa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_h7rv0")
+}],
+"loop": 1,
+"name": &"Kick",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bmm2o")
+}],
+"loop": 1,
+"name": &"Placeholder",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_06248"]
 size = Vector2(40, 76)
 
 [sub_resource type="Animation" id="Animation_e7ytb"]
 resource_name = "Shake"
-length = 1.4
+length = 1.0416666
+step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.03333334, 1.3333334, 1.3666667),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Kick"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath(".:can_walk")
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.08333334, 0.25, 0.33333334, 0.625, 0.7083333, 0.75, 0.8333333, 0.9166667, 1, 1.0416666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+}
+
+[sub_resource type="Animation" id="Animation_1lvv8"]
+resource_name = "Placeholder"
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [&"Placeholder"]
 }
 
 [sub_resource type="Animation" id="Animation_egdof"]
@@ -39,43 +131,35 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:can_walk")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [1]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_egdof"]
 _data = {
 &"Kick": SubResource("Animation_e7ytb"),
+&"Placeholder": SubResource("Animation_1lvv8"),
 &"RESET": SubResource("Animation_egdof")
 }
 
 [node name="Kick" type="CharacterBody2D" unique_id=237768625 node_paths=PackedStringArray("anim_player", "obstacle_ray", "ground_ray")]
+texture_filter = 1
 script = ExtResource("1_38kpc")
 anim_player = NodePath("AnimationPlayer")
 obstacle_ray = NodePath("ObstacleDetecRay")
 ground_ray = NodePath("GroundDetecRay")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=26438173]
-scale = Vector2(0.322928, 0.6037815)
-texture = ExtResource("2_nbyao")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=337276672]
+scale = Vector2(0.12, 0.12)
+sprite_frames = SubResource("SpriteFrames_2dax2")
+animation = &"Kick"
+frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696974100]
 shape = SubResource("RectangleShape2D_06248")

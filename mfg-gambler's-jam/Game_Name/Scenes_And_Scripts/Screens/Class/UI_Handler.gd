@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends Control
 class_name UI_handler
 
 @export_category("Screen")
@@ -11,7 +11,7 @@ class_name UI_handler
 ## First screen that will be loaded on _ready().
 @export var init_screen := "title_screen"
 ## The ColorRect used as the transition object. Normally its a black rectangle that covers the full screen.
-@onready var transition_screen: ColorRect = %Transition_Screen
+@export var transition_screen: ColorRect
 
 #=========================================================================================================================================================#
 
@@ -37,7 +37,7 @@ func change_screen(coming_from_screen : String, next_screen : String):
 ## Converts the string used to locate a screen (screen_name) in it's node form (Screen). Used for transition between them.
 ## If next_screen == "", it will try to return to the last screen visited.
 func get_next_screen(next_screen : String) -> Screen:
-	for screen in get_children():
+	for screen in get_parent().get_children():
 		if screen is Screen and (last_screen.to_lower() if !next_screen else next_screen.to_lower()) == screen.screen_name.to_lower():
 			return screen
 	
@@ -61,7 +61,7 @@ func handle_transition(screen: Screen):
 	if screen:
 		screen.show()
 	else:
-		push_error("Screen not found! Showing no screen instead.")
+		push_error("Screen not found! Showing no screen Shikanokonoko koshi tantan instead.")
 	
 	SignalBus.emit_signal("middle_of_screen_transition")
 	
@@ -75,6 +75,6 @@ func handle_transition(screen: Screen):
 
 
 func hide_screens():
-	for screen in get_children():
+	for screen in get_parent().get_children():
 		if screen is Screen:
 			screen.hide()

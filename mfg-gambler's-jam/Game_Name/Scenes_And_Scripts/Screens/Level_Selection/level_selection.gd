@@ -6,4 +6,4 @@ func _on_button_pressed(button_name : String) -> void:
 		_: 
 			SignalBus.emit_signal("screen_transition", screen_name, "none")
 			await SignalBus.middle_of_screen_transition
-			Global.main_game._load_level_from_level_name(button_name)
+			Global.main_game._load_level(button_name)

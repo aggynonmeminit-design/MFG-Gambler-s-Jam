@@ -25,11 +25,14 @@ var current_level : Level = null
 func _ready() -> void:
 	Global.main_game = self
 
-func _load_level(new_level_pckd_scene: PackedScene = Lists.Levels.get("Debug Level")) -> void:
+func _load_level(new_level_name: String = "Debug Level") -> void:
+	var new_level_pckd_scene : PackedScene = Lists.Levels.get(new_level_name)
 	var new_level := new_level_pckd_scene.instantiate()
 	if new_level == null:
 		push_error("new_level is null")
 		return
 	
 	level_root.add_child(new_level)
+	
+
 	

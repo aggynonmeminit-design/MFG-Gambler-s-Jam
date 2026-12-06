@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://5xq2q5psmc2f"]
 
 [ext_resource type="Script" uid="uid://2hms4kxgrqtn" path="res://Game_Name/Scenes_And_Scripts/Main_Game/main_game.gd" id="1_njs6d"]
-[ext_resource type="Script" uid="uid://odgcbtaqqwly" path="res://Game_Name/Scenes_And_Scripts/Screens/Class/UI_Handler.gd" id="2_f2svu"]
+[ext_resource type="Script" uid="uid://ijeov377fofl" path="res://Game_Name/Scenes_And_Scripts/Screens/Class/UI_Handler.gd" id="2_f2svu"]
 [ext_resource type="PackedScene" uid="uid://bjjux7v6mkshr" path="res://Game_Name/Scenes_And_Scripts/Screens/Title_Screen/Title_Screen.tscn" id="3_jop47"]
 [ext_resource type="PackedScene" uid="uid://qhlo1ksjxlac" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Selection/level_selection.tscn" id="4_f2svu"]
 
@@ -29,7 +29,15 @@ texture_filter = 1
 [node name="EffectRoot" type="Node2D" parent="World" unique_id=691220863]
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1105216487]
+
+[node name="UI_handler" type="Control" parent="HudLayer" unique_id=1952047210 node_paths=PackedStringArray("transition_screen")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 script = ExtResource("2_f2svu")
+transition_screen = NodePath("../../TransitionLayer/TrasitionLayer#Transition_Screen")
+metadata/_custom_type_script = "uid://ijeov377fofl"
 
 [node name="TitleScreen" parent="HudLayer" unique_id=1135285401 instance=ExtResource("3_jop47")]
 visible = false
@@ -59,7 +67,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Transition_Screen" type="ColorRect" parent="TrasitionLayer" unique_id=1549416761]
+[node name="TrasitionLayer#Transition_Screen" type="ColorRect" parent="TransitionLayer" unique_id=1549416761]
 unique_name_in_owner = true
 visible = false
 anchors_preset = 15
