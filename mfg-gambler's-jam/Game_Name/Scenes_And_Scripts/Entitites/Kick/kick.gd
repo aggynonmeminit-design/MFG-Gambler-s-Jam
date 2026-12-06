@@ -11,7 +11,7 @@ class_name Kick
 @export var kick_speed     := Vector2.ZERO
 @export var walking_speed_factor  := 100.0 # px/second
 
-var can_walk := false
+var can_walk := true
 
 var wait_to_kick        := false #for _kick
 var wait_to_check_again := false #for _check_if_can_walk
@@ -53,25 +53,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _check_if_can_walk() -> void:
-	if wait_to_check_again == true:
-		return
-	
-	if !obstacle_ray.is_colliding():
-		can_walk = true
-		wait_to_check_again = false
-		return
-	else:
-		var collider = obstacle_ray.get_collider()
-		if _check_if_can_kick():
-			wait_to_check_again = true
-			can_walk = false
-			await SignalBus.roll_got_kicked
+	if _check_if_can_kick():
+		can_walk = false
+		await SignalBus.roll_got_kicked
+		if !obstacle_ray.is_colliding():
 			can_walk = true
-			wait_to_check_again = false
-			return
-		if collider is not Roll:
-			can_walk = false
-			wait_to_check_again = false
+		return
 
 
 func _check_if_can_kick() -> bool:
