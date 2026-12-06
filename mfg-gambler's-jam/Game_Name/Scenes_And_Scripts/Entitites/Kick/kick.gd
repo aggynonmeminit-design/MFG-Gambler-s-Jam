@@ -11,7 +11,7 @@ class_name Kick
 @export var kick_speed     := Vector2.ZERO
 @export var walking_speed_factor  := 100.0 # px/second
 
-var can_walk := true
+var can_walk := false
 
 var wait_to_kick        := false #for _kick
 var wait_to_check_again := false #for _check_if_can_walk
@@ -22,7 +22,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 
 func _kick(body : RigidBody2D) -> void:
-	if wait_to_kick == true:
+	if wait_to_kick:
 		return
 	
 	wait_to_kick = true
@@ -47,18 +47,18 @@ func _get_walk_speed() -> Vector2:
 
 func _physics_process(delta: float) -> void:
 	_check_if_can_walk()
-
+	
 	if _check_if_can_kick():
 		_kick(obstacle_ray.get_collider())
 
 
 func _check_if_can_walk() -> void:
-	if _check_if_can_kick():
+	if !ground_ray.is_colliding() or obstacle_ray.is_colliding():
 		can_walk = false
-		await SignalBus.roll_got_kicked
-		if !obstacle_ray.is_colliding():
-			can_walk = true
 		return
+	
+	elif ground_ray.is_colliding() and !obstacle_ray.is_colliding():
+		can_walk = true
 
 
 func _check_if_can_kick() -> bool:
