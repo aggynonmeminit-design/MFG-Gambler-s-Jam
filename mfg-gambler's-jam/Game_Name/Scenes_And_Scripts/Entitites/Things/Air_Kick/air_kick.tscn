@@ -1,18 +1,20 @@
 [gd_scene format=3 uid="uid://b5gq137rf143v"]
 
-[ext_resource type="Script" uid="uid://bjoqq1881wpnu" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Air_Kick/air_kick.gd" id="1_spqri"]
-[ext_resource type="Texture2D" uid="uid://dr6sn37k042lt" path="res://Game_Name/Assets/Visual/Kick_Sprites/0000.png" id="2_vktbr"]
-[ext_resource type="Texture2D" uid="uid://boqq6gwxcl18l" path="res://Game_Name/Assets/Visual/Kick_Sprites/0002.png" id="3_t5uih"]
-[ext_resource type="Texture2D" uid="uid://i6rqtu1aist2" path="res://Game_Name/Assets/Visual/Kick_Sprites/0006.png" id="4_3ee2d"]
-[ext_resource type="Texture2D" uid="uid://ddewl26as5hu1" path="res://Game_Name/Assets/Visual/Kick_Sprites/0008.png" id="5_0ds68"]
-[ext_resource type="Texture2D" uid="uid://bwfafsvjoyg5i" path="res://Game_Name/Assets/Visual/Kick_Sprites/0015.png" id="6_swyg6"]
-[ext_resource type="Texture2D" uid="uid://bf2w8e6767b27" path="res://Game_Name/Assets/Visual/Kick_Sprites/0017.png" id="7_6lwak"]
-[ext_resource type="Texture2D" uid="uid://ce2ecdatamhmu" path="res://Game_Name/Assets/Visual/Kick_Sprites/0018.png" id="8_sfqat"]
-[ext_resource type="Texture2D" uid="uid://2g4gg5fhqr8t" path="res://Game_Name/Assets/Visual/Kick_Sprites/0020.png" id="9_fr128"]
-[ext_resource type="Texture2D" uid="uid://b2cnir00d832w" path="res://Game_Name/Assets/Visual/Kick_Sprites/0022.png" id="10_bu4h1"]
-[ext_resource type="Texture2D" uid="uid://dam5exk1jm1le" path="res://Game_Name/Assets/Visual/Kick_Sprites/0024.png" id="11_wv3js"]
-[ext_resource type="Texture2D" uid="uid://1v5obmoqrk3s" path="res://Game_Name/Assets/Visual/Kick_Sprites/0026.png" id="12_no4pk"]
-[ext_resource type="Texture2D" uid="uid://hajhvwpp7t2b" path="res://Game_Name/Assets/Visual/Meta/Kick.svg" id="13_k872b"]
+[ext_resource type="Script" uid="uid://bjoqq1881wpnu" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Air_Kick/air_kick.gd" id="1_l3ha5"]
+[ext_resource type="Texture2D" uid="uid://dr6sn37k042lt" path="res://Game_Name/Assets/Visual/Kick_Sprites/0000.png" id="2_mvrq7"]
+[ext_resource type="Texture2D" uid="uid://boqq6gwxcl18l" path="res://Game_Name/Assets/Visual/Kick_Sprites/0002.png" id="3_o5vv2"]
+[ext_resource type="Texture2D" uid="uid://i6rqtu1aist2" path="res://Game_Name/Assets/Visual/Kick_Sprites/0006.png" id="4_xo051"]
+[ext_resource type="Texture2D" uid="uid://ddewl26as5hu1" path="res://Game_Name/Assets/Visual/Kick_Sprites/0008.png" id="5_3ro85"]
+[ext_resource type="Texture2D" uid="uid://bwfafsvjoyg5i" path="res://Game_Name/Assets/Visual/Kick_Sprites/0015.png" id="6_mh40x"]
+[ext_resource type="Texture2D" uid="uid://bf2w8e6767b27" path="res://Game_Name/Assets/Visual/Kick_Sprites/0017.png" id="7_a5b1r"]
+[ext_resource type="Texture2D" uid="uid://ce2ecdatamhmu" path="res://Game_Name/Assets/Visual/Kick_Sprites/0018.png" id="8_i3j23"]
+[ext_resource type="Texture2D" uid="uid://2g4gg5fhqr8t" path="res://Game_Name/Assets/Visual/Kick_Sprites/0020.png" id="9_yjf22"]
+[ext_resource type="Texture2D" uid="uid://b2cnir00d832w" path="res://Game_Name/Assets/Visual/Kick_Sprites/0022.png" id="10_hekle"]
+[ext_resource type="Texture2D" uid="uid://dam5exk1jm1le" path="res://Game_Name/Assets/Visual/Kick_Sprites/0024.png" id="11_8r8tg"]
+[ext_resource type="Texture2D" uid="uid://1v5obmoqrk3s" path="res://Game_Name/Assets/Visual/Kick_Sprites/0026.png" id="12_gcqhg"]
+[ext_resource type="Texture2D" uid="uid://hajhvwpp7t2b" path="res://Game_Name/Assets/Visual/Meta/Kick.svg" id="13_3due8"]
+[ext_resource type="PackedScene" uid="uid://dti2g14gybgvl" path="res://Game_Name/Scenes_And_Scripts/Entitites/Roll/roll.tscn" id="14_mvrq7"]
+[ext_resource type="PackedScene" uid="uid://5yieeta8ipj6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.tscn" id="15_o5vv2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
 size = Vector2(245, 100)
@@ -21,37 +23,37 @@ size = Vector2(245, 100)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_vktbr")
+"texture": ExtResource("2_mvrq7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_t5uih")
+"texture": ExtResource("3_o5vv2")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_3ee2d")
+"texture": ExtResource("4_xo051")
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_0ds68")
+"texture": ExtResource("5_3ro85")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_swyg6")
+"texture": ExtResource("6_mh40x")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_6lwak")
+"texture": ExtResource("7_a5b1r")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_sfqat")
+"texture": ExtResource("8_i3j23")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_fr128")
+"texture": ExtResource("9_yjf22")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_bu4h1")
+"texture": ExtResource("10_hekle")
 }, {
 "duration": 1.0,
-"texture": ExtResource("11_wv3js")
+"texture": ExtResource("11_8r8tg")
 }, {
 "duration": 1.0,
-"texture": ExtResource("12_no4pk")
+"texture": ExtResource("12_gcqhg")
 }],
 "loop": 1,
 "name": &"Air Kick",
@@ -59,7 +61,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("13_k872b")
+"texture": ExtResource("13_3due8")
 }],
 "loop": 1,
 "name": &"In Waiting",
@@ -93,6 +95,58 @@ tracks/1/keys = {
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.12, 0.12)]
+}
+
+[sub_resource type="Animation" id="Animation_o5vv2"]
+resource_name = "In Waiting"
+length = 0.009999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"In Waiting"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(10.51, 10.51)]
+}
 
 [sub_resource type="Animation" id="Animation_7cnxd"]
 length = 0.001
@@ -106,18 +160,32 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [1]
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"In Waiting"]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tdb3n"]
 _data = {
-&"Air_Kick": SubResource("Animation_xdjjd"),
+&"Air Kick": SubResource("Animation_xdjjd"),
+&"In Waiting": SubResource("Animation_o5vv2"),
 &"RESET": SubResource("Animation_7cnxd")
 }
 
-[node name="AirKick" type="Node2D" unique_id=525291167 node_paths=PackedStringArray("anim_player")]
-script = ExtResource("1_spqri")
+[node name="AirKick" type="Node2D" unique_id=711867912 node_paths=PackedStringArray("anim_player")]
+script = ExtResource("1_l3ha5")
 anim_player = NodePath("AnimationPlayer")
+metadata/_custom_type_script = "uid://0tmv038qqgft"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1005570290]
 collision_layer = 6
@@ -131,8 +199,16 @@ shape = SubResource("RectangleShape2D_riqys")
 texture_filter = 1
 scale = Vector2(0.12, 0.12)
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"Air Kick"
-frame = 1
+animation = &"In Waiting"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=316119822]
 libraries/ = SubResource("AnimationLibrary_tdb3n")
+
+[node name="Roll" parent="." unique_id=69739801 instance=ExtResource("14_mvrq7")]
+position = Vector2(106, -162)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=479952193]
+
+[node name="PlayerHand" parent="." unique_id=1270751893 instance=ExtResource("15_o5vv2")]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_los_Roll_entered"]

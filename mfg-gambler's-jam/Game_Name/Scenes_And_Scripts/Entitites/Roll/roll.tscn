@@ -57,4 +57,10 @@ debug_color = Color(0, 0.6467934, 0.23589966, 0.41960785)
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1329055587]
 target_position = Vector2(50, 0)
 
+[node name="Icon" type="Sprite2D" parent="RayCast2D" unique_id=1029901626]
+position = Vector2(44, 4.7683716e-07)
+rotation = 1.5707964
+scale = Vector2(0.0546875, 0.8125)
+texture = ExtResource("2_mjveg")
+
 [connection signal="body_entered" from="RollArea" to="." method="_on_roll_collide"]
