@@ -30,7 +30,12 @@ func _on_los_Roll_entered(new_body: Roll) -> void:
 	anim_player.play("Air Kick")
 	
 	
+	
 	await anim_player.animation_finished
+	if body == null:
+		push_error("AirKick's 'body' is null")
+		return
+	
 	if body.has_method("_get_kicked") == false:
 		push_error(body)
 		return
@@ -53,3 +58,7 @@ func _move_body_to_target_pos(delta : float) -> void:
 		body.global_position = body.global_position.move_toward(target, delta * 1000)
 	else: 
 		body_is_in_target_pos.emit()
+
+
+func _on_los_Roll_exited(body: Roll) -> void:
+	body = null

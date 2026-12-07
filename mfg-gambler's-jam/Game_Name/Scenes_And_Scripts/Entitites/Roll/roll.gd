@@ -7,6 +7,7 @@ var current_speed_multiplier  := 1
 
 @onready var roll_area: Area2D = $RollArea
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
+@export var animation_player: AnimationPlayer
 
 @export var SpeedVariations : Dictionary = {
 	"Zero"          : Vector2.ZERO,
@@ -26,10 +27,13 @@ func _ready() -> void:
 	else:
 		self.global_position = Global.main_game.current_level.roll_spawn_pos
 
+
 func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 	linear_velocity = Vector2.ZERO
 	
 	await get_tree().create_timer(0.3).timeout
+	if kick_speed != "Zero":
+		AudioHandler.handle_stream_creation(self, preload("uid://dgre6nldlv1m6"))
 	
 	current_speed_variation = kick_speed
 	
@@ -43,6 +47,12 @@ func _set_speed(vector := Vector2(1, 0)) -> void:
 	linear_velocity = vector * velocity
 
 
+func _physics_process(delta: float) -> void:
+	if linear_velocity != Vector2.ZERO:
+		animation_player.play("Spining")
+	else:
+		await animation_player.animation_finished
+		animation_player.play("RESET")
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -51,6 +61,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	
 	for i in range(state.get_contact_count()):
 		collision_normal = state.get_contact_local_normal(i)
+
 
 func _on_roll_collide(body: Node2D) -> void:
 	ray_cast_2d.look_at(collision_normal)

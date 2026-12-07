@@ -1,28 +1,173 @@
 [gd_scene format=3 uid="uid://5yieeta8ipj6"]
 
 [ext_resource type="Script" uid="uid://drekivd88b5n1" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.gd" id="1_p1whe"]
-[ext_resource type="Texture2D" uid="uid://rv1e2s1uusqj" path="res://Game_Name/Assets/Visual/Hand/Hand_Holding.png" id="2_5rrf8"]
-[ext_resource type="Texture2D" uid="uid://yenl5dm4kkqs" path="res://Game_Name/Assets/Visual/Hand/Hand_Letgo.png" id="3_g1il7"]
+[ext_resource type="Texture2D" uid="uid://bcwwg35eqmd8h" path="res://Game_Name/Assets/Visual/Hand/Holding/0000.png0000.png" id="2_e0goo"]
+[ext_resource type="Texture2D" uid="uid://dx3m22mj2uj0q" path="res://Game_Name/Assets/Visual/Hand/Holding/0000.png0001.png" id="3_t437a"]
+[ext_resource type="Texture2D" uid="uid://b2qwqql3wjxvf" path="res://Game_Name/Assets/Visual/Hand/Holding/0000.png0002.png" id="4_oe0e4"]
+[ext_resource type="Texture2D" uid="uid://cser8dqxhteom" path="res://Game_Name/Assets/Visual/Hand/Holding/0000.png0003.png" id="5_j50mt"]
+[ext_resource type="Texture2D" uid="uid://dnypi11ibicop" path="res://Game_Name/Assets/Visual/Hand/Holding/0000.png0004.png" id="6_prdoe"]
+[ext_resource type="Texture2D" uid="uid://x4pk57upev6c" path="res://Game_Name/Assets/Visual/Hand/Idle_to_holding/0000.png" id="7_j50mt"]
+[ext_resource type="Texture2D" uid="uid://o31nu2u643ne" path="res://Game_Name/Assets/Visual/Hand/Idle_to_holding/0001.png" id="8_prdoe"]
+[ext_resource type="Texture2D" uid="uid://cydcgtgdnfyts" path="res://Game_Name/Assets/Visual/Hand/Idle_to_holding/0002.png" id="9_0ohi1"]
+[ext_resource type="Texture2D" uid="uid://dm466a7q3lf1i" path="res://Game_Name/Assets/Visual/Hand/Idle_to_holding/0003.png" id="10_0imxe"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1whe"]
-size = Vector2(115, 86)
+[sub_resource type="CircleShape2D" id="CircleShape2D_y06iy"]
+radius = 37.553295
+
+[sub_resource type="Animation" id="Animation_0ohi1"]
+resource_name = "Holding"
+length = 0.8333333
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Holding"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_0imxe"]
+resource_name = "Idle_to_Holding"
+length = 0.20833333
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Idle_to_Holding"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04166667, 0.125, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_gm0vd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vayil"]
+_data = {
+&"Holding": SubResource("Animation_0ohi1"),
+&"Idle_to_Holding": SubResource("Animation_0imxe"),
+&"RESET": SubResource("Animation_gm0vd")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7562k"]
+atlas = ExtResource("2_e0goo")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqccu"]
+atlas = ExtResource("3_t437a")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vvh0l"]
+atlas = ExtResource("4_oe0e4")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pyqr"]
+atlas = ExtResource("5_j50mt")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oaux7"]
+atlas = ExtResource("6_prdoe")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gm0vd"]
+atlas = ExtResource("7_j50mt")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vayil"]
+atlas = ExtResource("8_prdoe")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcqrd"]
+atlas = ExtResource("9_0ohi1")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrqlj"]
+atlas = ExtResource("10_0imxe")
+region = Rect2(0, 0, 512, 512)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_5rrf8")
+"texture": SubResource("AtlasTexture_7562k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqccu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vvh0l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pyqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oaux7")
 }],
 "loop": 1,
 "name": &"Holding",
-"speed": 5.0
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_g1il7")
+"texture": SubResource("AtlasTexture_gm0vd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vayil")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcqrd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrqlj")
 }],
 "loop": 1,
-"name": &"Letgo",
+"name": &"Idle_to_Holding",
 "speed": 5.0
 }]
 
@@ -32,16 +177,18 @@ collision_mask = 16
 script = ExtResource("1_p1whe")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1757081805]
-position = Vector2(6.5, -15)
-shape = SubResource("RectangleShape2D_p1whe")
+position = Vector2(6.5, 1)
+shape = SubResource("CircleShape2D_y06iy")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1623425050]
+libraries/ = SubResource("AnimationLibrary_vayil")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2130938773]
 position = Vector2(-21, -23.000002)
 scale = Vector2(0.445, 0.445)
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"Holding"
+animation = &"Idle_to_Holding"
+frame = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
