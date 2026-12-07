@@ -8,9 +8,9 @@ var current_speed_multiplier  := 1
 
 @export var SpeedVariations : Dictionary = {
 	"Zero"          : Vector2.ZERO,
-	"Slow"          : Vector2.ONE * 100,
-	"Fast"          : Vector2.ONE * 1000,
-	"Cranked to 11" : Vector2.ONE * 10000
+	"Slow"          : Vector2.ONE * 150,
+	"Fast"          : Vector2.ONE * 1500,
+	"Cranked to 11" : Vector2.ONE * 3000
 }
 #+==========================================================================================================#
 #get speed and turn it into a vector, choose which speedvar it should be, send roll towards vector with set speed

@@ -71,7 +71,7 @@ size = Vector2(40, 76)
 
 [sub_resource type="Animation" id="Animation_e7ytb"]
 resource_name = "Shake"
-length = 1.0416666
+length = 0.9583333
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -92,39 +92,15 @@ tracks/1/path = NodePath("AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.08333334, 0.25, 0.33333334, 0.625, 0.7083333, 0.75, 0.8333333, 0.9166667, 1, 1.0416666),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.08333334, 0.25, 0.33333334, 0.625, 0.7083333, 0.75, 0.8333333, 0.9166667, 0.9583333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 10]
 }
 
 [sub_resource type="Animation" id="Animation_1lvv8"]
 resource_name = "Placeholder"
 step = 0.041666668
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:animation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"Placeholder"]
-}
 
 [sub_resource type="Animation" id="Animation_egdof"]
 length = 0.001
@@ -148,12 +124,12 @@ _data = {
 &"RESET": SubResource("Animation_egdof")
 }
 
-[node name="Kick" type="CharacterBody2D" unique_id=237768625 node_paths=PackedStringArray("anim_player", "obstacle_ray", "ground_ray")]
-texture_filter = 1
+[node name="Kick" type="StaticBody2D" unique_id=1447544072 node_paths=PackedStringArray("anim_player", "obstacle_ray", "ground_ray")]
 script = ExtResource("1_38kpc")
 anim_player = NodePath("AnimationPlayer")
 obstacle_ray = NodePath("ObstacleDetecRay")
 ground_ray = NodePath("GroundDetecRay")
+metadata/_custom_type_script = "uid://xeont0k5m25g"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=337276672]
 scale = Vector2(0.12, 0.12)

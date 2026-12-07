@@ -3,7 +3,7 @@ class_name UI_handler
 
 @export_category("Screen")
 ## Duration of the screen transition, in seconds
-@export var transition_duration := 1.0
+@export var transition_duration := 0.1
 ## Last screen visited.
 @export var last_screen : String
 ## Current screen being displayed.
@@ -71,7 +71,6 @@ func handle_transition(screen: Screen):
 	await tween.finished
 	
 	transition_screen.hide()
-
 
 
 func hide_screens():

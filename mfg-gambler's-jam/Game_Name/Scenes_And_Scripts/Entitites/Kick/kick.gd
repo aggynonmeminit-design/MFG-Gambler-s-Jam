@@ -1,5 +1,5 @@
 @icon("uid://hajhvwpp7t2b")
-extends CharacterBody2D
+extends StaticBody2D
 class_name Kick
 
 #Chuta o Roll
@@ -37,12 +37,13 @@ func _physics_process(delta: float) -> void:
 	_gravity()
 	if _check_if_can_kick():
 		_kick(obstacle_ray.get_collider())
-	move_and_slide()
+	#move_and_slide()
 	if !anim_player.is_playing():
 		anim_player.play("Placeholder")
+
 func _gravity():
-	if not is_on_floor():
-		velocity.y = get_gravity().y
+	if !ground_ray.is_colliding():
+		position.y += -0.1
 
 func _check_if_can_kick() -> bool:
 	# collision detected?

@@ -26,6 +26,10 @@ texture_filter = 1
 
 [node name="EntityRoot" type="Node2D" parent="World" unique_id=1132440013]
 
+[node name="Camera2D" type="Camera2D" parent="World/EntityRoot" unique_id=1074477948]
+position = Vector2(936, 313)
+zoom = Vector2(0.635, 0.635)
+
 [node name="EffectRoot" type="Node2D" parent="World" unique_id=691220863]
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1105216487]
@@ -36,7 +40,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_f2svu")
-transition_screen = NodePath("../../TransitionLayer/TrasitionLayer#Transition_Screen")
+transition_screen = NodePath("../../TransitionLayer/TransitionColor")
 metadata/_custom_type_script = "uid://ijeov377fofl"
 
 [node name="TitleScreen" parent="HudLayer" unique_id=1135285401 instance=ExtResource("3_jop47")]
@@ -67,8 +71,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="TrasitionLayer#Transition_Screen" type="ColorRect" parent="TransitionLayer" unique_id=1549416761]
-unique_name_in_owner = true
+[node name="TransitionColor" type="ColorRect" parent="TransitionLayer" unique_id=1549416761]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
