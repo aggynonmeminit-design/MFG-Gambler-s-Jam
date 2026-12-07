@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://cb5kknp8db8ax"]
+
+[ext_resource type="Script" uid="uid://btqqmhr66ooo1" path="res://Game_Name/Resources/Audio/sound_data.gd" id="1_r8kfx"]
+[ext_resource type="AudioStream" uid="uid://biqrjq6u6eq64" path="res://Game_Name/Assets/SFX/really-hard-punch.mp3" id="2_ypi2e"]
+
+[resource]
+script = ExtResource("1_r8kfx")
+stream = ExtResource("2_ypi2e")
+audio_name = "Box Breaking"
+bus = 1
+metadata/_custom_type_script = "uid://btqqmhr66ooo1"

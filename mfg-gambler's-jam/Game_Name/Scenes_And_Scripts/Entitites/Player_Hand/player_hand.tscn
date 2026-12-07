@@ -17,7 +17,6 @@ radius = 37.553295
 [sub_resource type="Animation" id="Animation_0ohi1"]
 resource_name = "Holding"
 length = 0.8333333
-loop_mode = 1
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -43,6 +42,10 @@ tracks/1/keys = {
 "update": 1,
 "values": [0, 1, 2, 3, 4]
 }
+
+[sub_resource type="Animation" id="Animation_j50mt"]
+resource_name = "Idle"
+step = 0.041666668
 
 [sub_resource type="Animation" id="Animation_0imxe"]
 resource_name = "Idle_to_Holding"
@@ -91,6 +94,7 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vayil"]
 _data = {
 &"Holding": SubResource("Animation_0ohi1"),
+&"Idle": SubResource("Animation_j50mt"),
 &"Idle_to_Holding": SubResource("Animation_0imxe"),
 &"RESET": SubResource("Animation_gm0vd")
 }
@@ -153,6 +157,11 @@ animations = [{
 "name": &"Holding",
 "speed": 24.0
 }, {
+"frames": [],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gm0vd")
@@ -187,7 +196,7 @@ libraries/ = SubResource("AnimationLibrary_vayil")
 position = Vector2(-21, -23.000002)
 scale = Vector2(0.445, 0.445)
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"Idle_to_Holding"
+animation = &"Holding"
 frame = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -5,12 +5,32 @@ extends Area2D
 
 var objects_in_area := []
 var picking_up      := false
-func _physics_process(delta: float) -> void:
+
+
+func _animation():
 	match picking_up:
 		false:
-			anim.play("Letgo")
+			if anim.animation == "Holding":
+				anim.play_backwards("Idle_to_Holding")
+				await anim.animation_finished
+				anim.play("Idle")
+			elif anim.animation == "Idle":
+				await anim.animation_finished
+				anim.play("Idle")
+			else:
+				anim.play("Idle")
 		true:
-			anim.play("Holding")
+			if anim.animation == "Idle":
+				anim.play("Idle_to_Holding")
+				await anim.animation_finished
+				anim.play("Holding")
+			elif anim.animation == "Holding":
+				anim.play("Holding")
+			else:
+				anim.play("Holding")
+
+func _physics_process(delta: float) -> void:
+	_animation()
 	
 	_update_position()
 	

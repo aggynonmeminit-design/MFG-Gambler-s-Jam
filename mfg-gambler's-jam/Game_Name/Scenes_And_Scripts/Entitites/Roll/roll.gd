@@ -32,8 +32,9 @@ func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 	linear_velocity = Vector2.ZERO
 	
 	await get_tree().create_timer(0.3).timeout
+	
 	if kick_speed != "Zero":
-		AudioHandler.handle_stream_creation(self, preload("uid://dgre6nldlv1m6"))
+		AudioHandler.handle_stream_creation(self, Lists.SFX.get("Bounce"))
 	
 	current_speed_variation = kick_speed
 	
