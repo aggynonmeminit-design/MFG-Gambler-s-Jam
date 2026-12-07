@@ -306,3 +306,4 @@ position = Vector2(1, 4)
 shape = SubResource("RectangleShape2D_bhunq")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_los_Roll_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_los_Roll_exited"]

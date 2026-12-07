@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dti2g14gybgvl"]
 
 [ext_resource type="Script" uid="uid://dseua5dnt5h5i" path="res://Game_Name/Scenes_And_Scripts/Entitites/Roll/roll.gd" id="1_4vdah"]
-[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="2_mjveg"]
+[ext_resource type="Texture2D" uid="uid://do1nlmnbmj05w" path="res://Game_Name/Assets/Visual/Roll_Sprites/Idle/Roll_Sleep1.png" id="2_5xtla"]
+[ext_resource type="Texture2D" uid="uid://b6g0du5r1d3ov" path="res://Game_Name/Assets/Visual/Roll_Sprites/Idle/Roll_Sleep2.png" id="3_4qxky"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_06248"]
 friction = 0.0
@@ -10,10 +11,69 @@ bounce = 1.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fswy4"]
 size = Vector2(40, 40)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_luavq"]
+atlas = ExtResource("2_5xtla")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6u5l1"]
+atlas = ExtResource("3_4qxky")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fswy4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_luavq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6u5l1")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_lnspv"]
 radius = 49.0
 
-[node name="Roll" type="RigidBody2D" unique_id=69739801]
+[sub_resource type="Animation" id="Animation_5xtla"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [6.2831855]
+}
+
+[sub_resource type="Animation" id="Animation_4qxky"]
+resource_name = "Spining"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_luavq"]
+_data = {
+&"RESET": SubResource("Animation_5xtla"),
+&"Spining": SubResource("Animation_4qxky")
+}
+
+[node name="Roll" type="RigidBody2D" unique_id=69739801 node_paths=PackedStringArray("animation_player")]
 collision_layer = 29
 collision_mask = 21
 physics_material_override = SubResource("PhysicsMaterial_06248")
@@ -22,30 +82,18 @@ lock_rotation = true
 contact_monitor = true
 max_contacts_reported = 3
 script = ExtResource("1_4vdah")
+animation_player = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://dseua5dnt5h5i"
-
-[node name="Sprites" type="Node2D" parent="." unique_id=81603680]
-
-[node name="Sprite2D" type="Sprite2D" parent="Sprites" unique_id=829471436]
-scale = Vector2(0.8125, 0.28125)
-texture = ExtResource("2_mjveg")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Sprites" unique_id=1550199237]
-scale = Vector2(0.43750003, 0.765625)
-texture = ExtResource("2_mjveg")
-
-[node name="Sprite2D3" type="Sprite2D" parent="Sprites" unique_id=1184337703]
-rotation = 0.77869636
-scale = Vector2(0.4375, 0.765625)
-texture = ExtResource("2_mjveg")
-
-[node name="Sprite2D4" type="Sprite2D" parent="Sprites" unique_id=1168499161]
-rotation = -0.7010749
-scale = Vector2(0.43750003, 0.76562494)
-texture = ExtResource("2_mjveg")
 
 [node name="Roll_collision" type="CollisionShape2D" parent="." unique_id=1808453626]
 shape = SubResource("RectangleShape2D_fswy4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=294339750]
+rotation = 6.2831855
+sprite_frames = SubResource("SpriteFrames_fswy4")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.76971173
 
 [node name="RollArea" type="Area2D" parent="." unique_id=1519148340]
 collision_layer = 13
@@ -58,10 +106,7 @@ debug_color = Color(0, 0.6467934, 0.23589966, 0.41960785)
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1329055587]
 target_position = Vector2(50, 0)
 
-[node name="Icon" type="Sprite2D" parent="RayCast2D" unique_id=1029901626]
-position = Vector2(44, 4.7683716e-07)
-rotation = 1.5707964
-scale = Vector2(0.0546875, 0.8125)
-texture = ExtResource("2_mjveg")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1555397472]
+libraries/ = SubResource("AnimationLibrary_luavq")
 
 [connection signal="body_entered" from="." to="." method="_on_roll_collide"]

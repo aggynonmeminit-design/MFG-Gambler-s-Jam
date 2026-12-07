@@ -1,5 +1,5 @@
 extends Node
-class_name AudioHandler
+class_name AudioPlayerHandler
 
 const default_volume := 0.0
 const default_pitch_scale := 1.0

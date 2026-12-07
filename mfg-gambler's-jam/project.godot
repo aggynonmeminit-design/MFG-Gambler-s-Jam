@@ -23,6 +23,7 @@ DialogueManager="*uid://c3rodes2l3gxb"
 SignalBus="*uid://n70kmh0lnuj8"
 Lists="*uid://xje0751dje5a"
 GameState="*uid://titiihq6131x"
+AudioHandler="*uid://bgslydq1qia8m"
 
 [debug]
 
@@ -45,6 +46,8 @@ enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 [file_customization]
 
 folder_colors={
+"res://Game_Name/Assets/": "purple",
+"res://Game_Name/Scenes_And_Scripts/": "green",
 "res://Game_Name/Scenes_And_Scripts/Singletons/": "red"
 }
 
