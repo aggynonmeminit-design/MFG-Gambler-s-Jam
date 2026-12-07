@@ -18,6 +18,8 @@ var current_level : Level = null
 @export var pause_root       : Control
 @export var transition_layer : CanvasLayer
 @export var transition_root  : Control
+const ROLL = preload("uid://dti2g14gybgvl")
+const KICK = preload("uid://ctxk3tc574of1")
 
 #===================================================================================================
 #Functions 
@@ -33,6 +35,9 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 		return
 	
 	level_root.add_child(new_level)
-	
-
-	
+	current_level = new_level
+	if !new_level.kick_spawn_pos == null:
+		var kick_ins = KICK.instantiate()
+		var roll_ins = ROLL.instantiate()
+		entity_root.add_child(kick_ins)
+		entity_root.add_child(roll_ins) 

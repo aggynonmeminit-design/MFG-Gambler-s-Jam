@@ -1,5 +1,5 @@
 @icon("uid://hajhvwpp7t2b")
-extends CharacterBody2D
+extends StaticBody2D
 class_name Kick
 
 #Chuta o Roll
@@ -15,6 +15,12 @@ var wait_to_kick        := false #for _kick
 
 @export var kick_speed     := "Fast"
 
+func _ready() -> void:
+	if Global.main_game.current_level == null:
+		return
+	else:
+		self.global_position = Global.main_game.current_level.kick_spawn_pos
+		
 func _kick(body : RigidBody2D) -> void:
 	if wait_to_kick == true:
 		return
@@ -37,12 +43,13 @@ func _physics_process(delta: float) -> void:
 	_gravity()
 	if _check_if_can_kick():
 		_kick(obstacle_ray.get_collider())
-	move_and_slide()
+	#move_and_slide()
 	if !anim_player.is_playing():
 		anim_player.play("Placeholder")
+
 func _gravity():
-	if not is_on_floor():
-		velocity.y = get_gravity().y
+	if !ground_ray.is_colliding():
+		position.y += 0.3
 
 func _check_if_can_kick() -> bool:
 	# collision detected?
