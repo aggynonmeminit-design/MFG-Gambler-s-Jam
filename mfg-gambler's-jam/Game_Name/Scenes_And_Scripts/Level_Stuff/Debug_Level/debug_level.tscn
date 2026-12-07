@@ -2,15 +2,15 @@
 
 [ext_resource type="Script" uid="uid://42cttp7aaqoc" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/Debug_Level/debug_level.gd" id="1_trn8k"]
 [ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="2_kqaig"]
+[ext_resource type="PackedScene" uid="uid://b5gq137rf143v" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Air_Kick/air_kick.tscn" id="5_icxqb"]
 [ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="5_nh5af"]
 [ext_resource type="PackedScene" uid="uid://5yieeta8ipj6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.tscn" id="6_3ancv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eudtp"]
 size = Vector2(500, 50)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5xtla"]
-radius = 36.398865
-height = 1003.82227
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fswy4"]
+size = Vector2(50, 1000)
 
 [node name="DebugLevel" type="Node2D" unique_id=1250970268 node_paths=PackedStringArray("kick_spawner", "roll_spawner")]
 script = ExtResource("1_trn8k")
@@ -42,11 +42,11 @@ scale = Vector2(3.9101555, 0.4062499)
 texture = ExtResource("2_kqaig")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="Platforms" unique_id=2133483937 groups=["Safe Ground"]]
-position = Vector2(931, 21)
+position = Vector2(886, 274)
 rotation = 0.28797933
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D3" unique_id=1262402583]
-shape = SubResource("CapsuleShape2D_5xtla")
+shape = SubResource("RectangleShape2D_fswy4")
 
 [node name="Icon2" type="Sprite2D" parent="Platforms/StaticBody2D3" unique_id=369556802]
 position = Vector2(-1.499939, 235.75)
@@ -64,3 +64,6 @@ position = Vector2(-30, 500)
 
 [node name="RollSpawner" type="Marker2D" parent="." unique_id=477104926]
 position = Vector2(30, 500)
+
+[node name="AirKick" parent="." unique_id=711867912 instance=ExtResource("5_icxqb")]
+position = Vector2(-115, 233)
