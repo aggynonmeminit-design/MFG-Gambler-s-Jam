@@ -1,30 +1,31 @@
 extends Area2D
 
 #=========================================================================================#
-@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@export var anim: AnimationPlayer
 
 var objects_in_area := []
 var picking_up      := false
 
 
 func _animation():
+	print(anim.current_animation)
 	match picking_up:
 		false:
-			if anim.animation == "Holding":
+			if anim.current_animation == "Holding":
 				anim.play_backwards("Idle_to_Holding")
 				await anim.animation_finished
 				anim.play("Idle")
-			elif anim.animation == "Idle":
+			elif anim.current_animation == "Idle":
 				await anim.animation_finished
 				anim.play("Idle")
 			else:
 				anim.play("Idle")
 		true:
-			if anim.animation == "Idle":
+			if anim.current_animation == "Idle":
 				anim.play("Idle_to_Holding")
 				await anim.animation_finished
 				anim.play("Holding")
-			elif anim.animation == "Holding":
+			elif anim.current_animation == "Holding":
 				anim.play("Holding")
 			else:
 				anim.play("Holding")

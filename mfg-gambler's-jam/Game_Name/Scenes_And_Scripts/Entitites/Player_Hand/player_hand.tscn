@@ -153,12 +153,12 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_oaux7")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Holding",
 "speed": 24.0
 }, {
 "frames": [],
-"loop": 1,
+"loop": 0,
 "name": &"Idle",
 "speed": 5.0
 }, {
@@ -175,15 +175,19 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rrqlj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Idle_to_Holding",
 "speed": 5.0
 }]
 
-[node name="PlayerHand" type="Area2D" unique_id=588024415]
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bhunq"]
+
+[node name="PlayerHand" type="Area2D" unique_id=588024415 node_paths=PackedStringArray("anim")]
+top_level = true
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_p1whe")
+anim = NodePath("AnimationPlayer")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1757081805]
 position = Vector2(6.5, 1)
@@ -196,8 +200,12 @@ libraries/ = SubResource("AnimationLibrary_vayil")
 position = Vector2(-21, -23.000002)
 scale = Vector2(0.445, 0.445)
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &"Holding"
+animation = &""
 frame = 1
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1119567838]
+tree_root = SubResource("AnimationNodeStateMachine_bhunq")
+anim_player = NodePath("../AnimationPlayer")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
