@@ -4,5 +4,6 @@
 
 [resource]
 script = ExtResource("1_45nl5")
-bus = 1
+audio_name = "Swoosh"
+bus = "SFX"
 metadata/_custom_type_script = "uid://btqqmhr66ooo1"

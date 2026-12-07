@@ -31,6 +31,8 @@ func _ready() -> void:
 func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 	linear_velocity = Vector2.ZERO
 	
+	if current_speed_variation != "Zero":
+		AudioHandler.handle_stream_creation(self, Lists.SFX.get("Plin"))
 	await get_tree().create_timer(0.3).timeout
 	
 	if kick_speed != "Zero":

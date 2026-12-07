@@ -7,5 +7,5 @@
 script = ExtResource("1_r8kfx")
 stream = ExtResource("2_ypi2e")
 audio_name = "Box Breaking"
-bus = 1
+bus = "SFX"
 metadata/_custom_type_script = "uid://btqqmhr66ooo1"

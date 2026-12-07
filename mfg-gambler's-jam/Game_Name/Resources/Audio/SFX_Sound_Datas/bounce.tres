@@ -7,5 +7,5 @@
 script = ExtResource("1_s6l0e")
 stream = ExtResource("2_18wav")
 audio_name = "Bounce"
-bus = 1
+bus = "SFX"
 metadata/_custom_type_script = "uid://btqqmhr66ooo1"
