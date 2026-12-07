@@ -1,4 +1,4 @@
-@icon("uid://hajhvwpp7t2b")
+@icon("uid://d0n0mky7tir4r")
 extends StaticBody2D
 class_name Kick
 

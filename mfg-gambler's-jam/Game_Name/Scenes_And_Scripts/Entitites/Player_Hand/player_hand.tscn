@@ -1,53 +1,47 @@
 [gd_scene format=3 uid="uid://5yieeta8ipj6"]
 
-[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="1_jbf5g"]
 [ext_resource type="Script" uid="uid://drekivd88b5n1" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.gd" id="1_p1whe"]
+[ext_resource type="Texture2D" uid="uid://rv1e2s1uusqj" path="res://Game_Name/Assets/Visual/Hand/Hand_Holding.png" id="2_5rrf8"]
+[ext_resource type="Texture2D" uid="uid://yenl5dm4kkqs" path="res://Game_Name/Assets/Visual/Hand/Hand_Letgo.png" id="3_g1il7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p1whe"]
-size = Vector2(212, 46)
+size = Vector2(115, 86)
 
-[node name="PlayerHand" type="StaticBody2D" unique_id=1270751893]
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5rrf8")
+}],
+"loop": 1,
+"name": &"Holding",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_g1il7")
+}],
+"loop": 1,
+"name": &"Letgo",
+"speed": 5.0
+}]
+
+[node name="PlayerHand" type="Area2D" unique_id=588024415]
+collision_layer = 16
+collision_mask = 16
 script = ExtResource("1_p1whe")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1757081805]
+position = Vector2(6.5, -15)
 shape = SubResource("RectangleShape2D_p1whe")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=764688919]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1623425050]
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1173710522]
-modulate = Color(0.39215687, 0.4392157, 0.4392157, 0.7019608)
-scale = Vector2(1.6782831, 0.38511488)
-texture = ExtResource("1_jbf5g")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2130938773]
+position = Vector2(-21, -23.000002)
+scale = Vector2(0.445, 0.445)
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"Holding"
 
-[node name="Sprite2D2" type="Sprite2D" parent="Node2D" unique_id=875227831]
-modulate = Color(0.39215687, 0.4392157, 0.4392157, 0.7019608)
-position = Vector2(-110.999985, -23.000002)
-rotation = 0.11022654
-scale = Vector2(0.5490181, 0.11389615)
-texture = ExtResource("1_jbf5g")
-
-[node name="Sprite2D3" type="Sprite2D" parent="Node2D" unique_id=2002737173]
-modulate = Color(0.39215687, 0.4392157, 0.4392157, 0.7019608)
-position = Vector2(-136.43143, -8)
-scale = Vector2(0.602634, 0.11389615)
-texture = ExtResource("1_jbf5g")
-
-[node name="Sprite2D4" type="Sprite2D" parent="Node2D" unique_id=1823979006]
-modulate = Color(0.39215687, 0.4392157, 0.4392157, 0.7019608)
-position = Vector2(-144.43141, 9.999999)
-scale = Vector2(0.7276339, 0.11389615)
-texture = ExtResource("1_jbf5g")
-
-[node name="Sprite2D5" type="Sprite2D" parent="Node2D" unique_id=1338865191]
-modulate = Color(0.39215687, 0.4392157, 0.4392157, 0.7019608)
-position = Vector2(-125.000015, 27)
-rotation = -0.19757153
-scale = Vector2(0.6675145, 0.09419016)
-texture = ExtResource("1_jbf5g")
-
-[node name="Sprite2D6" type="Sprite2D" parent="Node2D" unique_id=1860650543]
-modulate = Color(0.39215687, 0.4392157, 0.4392157, 0.7019608)
-position = Vector2(-89, 38.000004)
-rotation = -0.759473
-scale = Vector2(0.5490181, 0.11389614)
-texture = ExtResource("1_jbf5g")
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

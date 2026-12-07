@@ -2,7 +2,7 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hajhvwpp7t2b"
+uid="uid://d0n0mky7tir4r"
 path="res://.godot/imported/Kick.svg-1e4e4e9f1434d9eb2fa0234bab83f7d8.ctex"
 metadata={
 "vram_texture": false
@@ -38,6 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
+svg/scale=18.0
 editor/scale_with_editor_scale=false
 editor/convert_colors_with_editor_theme=false
