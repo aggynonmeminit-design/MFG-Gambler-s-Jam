@@ -146,6 +146,7 @@ collision_mask = 6
 hit_from_inside = true
 
 [node name="GroundDetecRay" type="RayCast2D" parent="." unique_id=429755996]
+target_position = Vector2(2, 44)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1435611633]
 libraries/ = SubResource("AnimationLibrary_egdof")

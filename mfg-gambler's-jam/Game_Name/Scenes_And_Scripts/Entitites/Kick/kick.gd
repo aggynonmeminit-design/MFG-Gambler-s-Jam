@@ -15,6 +15,12 @@ var wait_to_kick        := false #for _kick
 
 @export var kick_speed     := "Fast"
 
+func _ready() -> void:
+	if Global.main_game.current_level == null:
+		return
+	else:
+		self.global_position = Global.main_game.current_level.kick_spawn_pos
+		
 func _kick(body : RigidBody2D) -> void:
 	if wait_to_kick == true:
 		return
@@ -43,7 +49,7 @@ func _physics_process(delta: float) -> void:
 
 func _gravity():
 	if !ground_ray.is_colliding():
-		position.y += -0.1
+		position.y += 0.3
 
 func _check_if_can_kick() -> bool:
 	# collision detected?

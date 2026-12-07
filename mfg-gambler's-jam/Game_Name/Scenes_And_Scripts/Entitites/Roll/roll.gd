@@ -14,6 +14,12 @@ var current_speed_multiplier  := 1
 }
 #+==========================================================================================================#
 #get speed and turn it into a vector, choose which speedvar it should be, send roll towards vector with set speed
+
+func _ready() -> void:
+	if Global.main_game.current_level == null:
+		return
+	else:
+		self.global_position = Global.main_game.current_level.roll_spawn_pos
 func _get_kicked(kick_speed := "Zero") -> void:
 	linear_velocity = Vector2.ZERO
 	
