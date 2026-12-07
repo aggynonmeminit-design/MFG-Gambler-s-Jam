@@ -8,4 +8,5 @@ class_name Thing
 func _on_los_Roll_entered(body: Roll) -> void:
 	anim_player.play("Air Kick")
 	await anim_player.animation_finished
-	body._get_kicked("Fast")
+	var vec := global_position *2 - global_position
+	body._get_kicked("Fast", vec.normalized())

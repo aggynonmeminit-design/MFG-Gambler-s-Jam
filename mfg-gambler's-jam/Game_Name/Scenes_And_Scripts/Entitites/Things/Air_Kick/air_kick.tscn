@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5gq137rf143v"]
 
-[ext_resource type="Script" uid="uid://bjoqq1881wpnu" path="res://Game_Name/Scenes_And_Scripts/Things/Air_Kick/air_kick.gd" id="1_spqri"]
+[ext_resource type="Script" uid="uid://bjoqq1881wpnu" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Air_Kick/air_kick.gd" id="1_spqri"]
 [ext_resource type="Texture2D" uid="uid://dr6sn37k042lt" path="res://Game_Name/Assets/Visual/Kick_Sprites/0000.png" id="2_vktbr"]
 [ext_resource type="Texture2D" uid="uid://boqq6gwxcl18l" path="res://Game_Name/Assets/Visual/Kick_Sprites/0002.png" id="3_t5uih"]
 [ext_resource type="Texture2D" uid="uid://i6rqtu1aist2" path="res://Game_Name/Assets/Visual/Kick_Sprites/0006.png" id="4_3ee2d"]

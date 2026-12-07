@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://duknevmdmgrtx"]
 
 [ext_resource type="Texture2D" uid="uid://bkikn5yki7pbl" path="res://Game_Name/Assets/Visual/Placeholder/images.jpg" id="1_5s76h"]
-[ext_resource type="Script" uid="uid://b0q36xotul2qj" path="res://Game_Name/Scenes_And_Scripts/Entitites/Objects/Spring/spring.gd" id="1_cqn5i"]
+[ext_resource type="Script" uid="uid://b0q36xotul2qj" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Spring/spring.gd" id="1_cqn5i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cqn5i"]
 size = Vector2(20, 11.5)
