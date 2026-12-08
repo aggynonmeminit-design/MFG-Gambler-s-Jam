@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://0kuc0yiqgju6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Camera/shakey_camera.gd" id="2_jop47"]
 [ext_resource type="PackedScene" uid="uid://bjjux7v6mkshr" path="res://Game_Name/Scenes_And_Scripts/Screens/Title_Screen/Title_Screen.tscn" id="3_jop47"]
 [ext_resource type="PackedScene" uid="uid://qhlo1ksjxlac" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Selection/level_selection.tscn" id="4_f2svu"]
+[ext_resource type="PackedScene" uid="uid://5yieeta8ipj6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.tscn" id="6_cdkjs"]
 
 [node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "camera2D", "effect_root", "hud_layer", "pause_layer", "pause_root", "transition_layer", "transition_root")]
 process_mode = 3
@@ -52,8 +53,13 @@ visible = false
 [node name="LevelSelection" parent="HudLayer" unique_id=1773164764 instance=ExtResource("4_f2svu")]
 visible = false
 
-[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1808756679]
+[node name="PlayerHandLayer" type="CanvasLayer" parent="." unique_id=1916145962]
 layer = 2
+
+[node name="PlayerHand" parent="PlayerHandLayer" unique_id=588024415 instance=ExtResource("6_cdkjs")]
+
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1808756679]
+layer = 3
 
 [node name="PauseRoot" type="Control" parent="PauseLayer" unique_id=897101568]
 process_mode = 2
