@@ -193,12 +193,13 @@ advance_expression = "linear_velocity.x < 0"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_vy7mr"]
 states/Idle/node = SubResource("AnimationNodeAnimation_vy7mr")
-states/Idle/position = Vector2(375, 35)
+states/Idle/position = Vector2(375, 34)
 states/Spining/node = SubResource("AnimationNodeAnimation_5xtla")
 states/Spining/position = Vector2(364, 159)
 states/Spining_backwards/node = SubResource("AnimationNodeAnimation_4qxky")
 states/Spining_backwards/position = Vector2(576, 120)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_5xtla"), "Start", "Spining", SubResource("AnimationNodeStateMachineTransition_4qxky"), "Idle", "Spining", SubResource("AnimationNodeStateMachineTransition_luavq"), "Spining", "Idle", SubResource("AnimationNodeStateMachineTransition_6u5l1"), "Spining_backwards", "Idle", SubResource("AnimationNodeStateMachineTransition_lijvy"), "Idle", "Spining_backwards", SubResource("AnimationNodeStateMachineTransition_5rf38")]
+graph_offset = Vector2(-483.10995, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fswy4"]
 size = Vector2(40, 40)
