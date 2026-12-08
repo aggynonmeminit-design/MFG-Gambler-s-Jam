@@ -17,7 +17,8 @@ var current_speed_multiplier  := 1
 }
 var collision_normal := Vector2.ZERO
 var playing_plin := false
-#+==========================================================================================================#
+
+#================================================================================================================#
 #get speed and turn it into a vector, choose which speedvar it should be, send roll towards vector with set speed
 
 func _ready() -> void:
