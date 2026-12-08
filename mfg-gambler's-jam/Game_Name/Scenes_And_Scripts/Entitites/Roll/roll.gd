@@ -7,7 +7,8 @@ var current_speed_multiplier  := 1
 
 @onready var roll_area: Area2D = $RollArea
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
-@export var animation_player: AnimationPlayer
+@export var anim: AnimationPlayer
+@export var anim_sprite: AnimatedSprite2D 
 
 @export var SpeedVariations : Dictionary = {
 	"Zero"          : Vector2.ZERO,
@@ -18,16 +19,28 @@ var current_speed_multiplier  := 1
 var collision_normal := Vector2.ZERO
 var playing_plin := false
 
-#================================================================================================================#
-#get speed and turn it into a vector, choose which speedvar it should be, send roll towards vector with set speed
+
+const REST_SCALE := Vector2.ONE
+const HOVER_SCALE := Vector2(1.1, 1.1)
+const SQUASH_SCALE := Vector2(1.15, 0.9)
+
+const HOVER_TIME := 0.4
+const SQUASH_TIME := 0.2
+var _tween: Tween = null
+
+#===================================================================================================
 
 func _ready() -> void:
-	if Global.main_game == null:
-		return
-	if Global.main_game.current_level == null:
-		return
-	else:
+	if Global.main_game == null: return
+	if Global.main_game.current_level == null: return
+	else: 
 		self.global_position = Global.main_game.current_level.roll_spawn_pos
+
+
+func _juicy_kick():
+	var tween: Tween = Utils._restart_tween(_tween)
+	tween.tween_property(anim_sprite, ^"scale", SQUASH_SCALE, SQUASH_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(anim_sprite, ^"scale", HOVER_SCALE, HOVER_TIME).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT) 
 
 
 func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
@@ -42,6 +55,7 @@ func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 	if kick_speed != "Zero":
 		SignalBus.emit_signal("shake_camera", 4, 0.2) #cameraShakeOnBounce; Make it an export var?
 		AudioHandler.handle_stream_creation(self, Lists.SFX.get("Bounce"))
+		_juicy_kick()
 	
 	playing_plin = false
 	

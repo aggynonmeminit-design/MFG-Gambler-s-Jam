@@ -33,14 +33,11 @@ func _input_event(viewport: Viewport, event: InputEvent, shape_idx: int) -> void
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if picking_up == null:
-		return
-	if picking_up == true and objects_in_area.size() > 0:
-		return
+	if picking_up == null: return
+	if picking_up == true and objects_in_area.size() > 0: return
 	objects_in_area.append(body)
 
 
 func _on_body_exited(body: Node2D) -> void:
-	if picking_up == null or picking_up == true:
-		return
+	if picking_up == null or picking_up == true: return
 	objects_in_area.erase(body)

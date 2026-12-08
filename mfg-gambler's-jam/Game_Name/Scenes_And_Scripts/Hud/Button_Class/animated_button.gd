@@ -1,0 +1,34 @@
+extends Button
+class_name AnimatedButton
+
+const REST_SCALE := Vector2.ONE
+const HOVER_SCALE := Vector2(1.1, 1.1)
+const SQUASH_SCALE := Vector2(1.15, 0.9)
+
+const HOVER_TIME := 0.2
+const SQUASH_TIME := 0.1
+var _tween: Tween = null
+
+
+func _ready() -> void:
+	offset_transform_enabled = true 
+	mouse_entered.connect(_on_anim_button_mouse_entered)
+	mouse_exited.connect(_on_anim_button_mouse_exited)
+	button_down.connect(_on_anim_button_down)
+	button_up.connect(_on_anim_button_up)
+
+
+func _on_anim_button_mouse_entered() -> void:
+	Utils._restart_tween(_tween).tween_property(self, ^"offset_transform_scale", HOVER_SCALE, HOVER_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+
+func _on_anim_button_mouse_exited() -> void:
+	Utils._restart_tween(_tween).tween_property(self, ^"offset_transform_scale", REST_SCALE, HOVER_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+
+func _on_anim_button_down() -> void:
+	var tween: Tween = Utils._restart_tween(_tween)
+	tween.tween_property(self, ^"offset_transform_scale", SQUASH_SCALE, SQUASH_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+
+
+func _on_anim_button_up() -> void:
+	var tween: Tween = Utils._restart_tween(_tween)
+	tween.tween_property(self, ^"offset_transform_scale", HOVER_SCALE, HOVER_TIME).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT) 

@@ -8,8 +8,7 @@ const default_bus_channel := "Master"
 #==========================================================================================================================================#
 
 func playlist_to_stream_player(target: Node, playlist : Playlist) -> void:
-	if target.get_node_or_null("Playlist"):
-		return
+	if target.get_node_or_null("Playlist"): return
 	
 	var sound_order := playlist.playlist.keys()
 	for i in sound_order:
@@ -47,8 +46,7 @@ func sound_data_to_stream_player(audio: SoundData) -> AudioPlayer:
 
 func handle_stream_creation(target : Node, audio : SoundData) -> void:
 	for i in target.get_children():
-		if i is AudioPlayer and i.audio_name == audio.audio_name and !audio.multiple_instances:
-				return 
+		if i is AudioPlayer and i.audio_name == audio.audio_name and !audio.multiple_instances: return 
 			
 	
 	var stream_player := sound_data_to_stream_player(audio)
