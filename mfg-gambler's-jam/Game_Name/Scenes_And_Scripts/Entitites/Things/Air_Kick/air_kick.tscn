@@ -294,8 +294,6 @@ animation = &"Kick"
 libraries/ = SubResource("AnimationLibrary_aya0q")
 autoplay = &"In Waiting"
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=479952193]
-
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=2058358020]
 target_position = Vector2(50, 0)
 

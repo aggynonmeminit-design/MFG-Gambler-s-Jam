@@ -60,5 +60,5 @@ func _move_body_to_target_pos(delta : float) -> void:
 		body_is_in_target_pos.emit()
 
 
-func _on_los_Roll_exited() -> void:
+func _on_los_Roll_exited(_body : Roll) -> void:
 	body = null
