@@ -21,10 +21,9 @@ var playing_plin := false
 
 
 const REST_SCALE := Vector2.ONE
-const HOVER_SCALE := Vector2(1.1, 1.1)
-const SQUASH_SCALE := Vector2(1.15, 0.9)
+const SQUASH_SCALE := Vector2(1.7, 0.6)
 
-const HOVER_TIME := 0.4
+const HOVER_TIME := 0.3
 const SQUASH_TIME := 0.2
 var _tween: Tween = null
 
@@ -40,7 +39,7 @@ func _ready() -> void:
 func _juicy_kick():
 	var tween: Tween = Utils._restart_tween(_tween)
 	tween.tween_property(anim_sprite, ^"scale", SQUASH_SCALE, SQUASH_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	tween.tween_property(anim_sprite, ^"scale", HOVER_SCALE, HOVER_TIME).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT) 
+	tween.tween_property(anim_sprite, ^"scale", REST_SCALE, HOVER_TIME).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT) 
 
 
 func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
@@ -50,7 +49,7 @@ func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 		AudioHandler.handle_stream_creation(self, Lists.SFX.get("Plin"))
 		playing_plin = true
 		
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.2).timeout
 	
 	if kick_speed != "Zero":
 		SignalBus.emit_signal("shake_camera", 4, 0.2) #cameraShakeOnBounce; Make it an export var?
@@ -80,6 +79,6 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 
 func _on_roll_collide(body: Node2D) -> void:
-	ray_cast_2d.look_at(collision_normal)
+	anim_sprite.look_at(collision_normal)
 	_get_kicked(current_speed_variation, collision_normal.normalized())
 	print(collision_normal, collision_normal.normalized())
