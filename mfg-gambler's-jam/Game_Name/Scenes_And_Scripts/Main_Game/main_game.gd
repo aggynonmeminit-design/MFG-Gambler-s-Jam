@@ -22,12 +22,14 @@ var current_level : Level = null
 
 const ROLL = preload("uid://dti2g14gybgvl")
 const KICK = preload("uid://ctxk3tc574of1")
+const STUFF_BOX_HUD = preload("uid://eon8t1dq4i2x")
 
 #===================================================================================================
 #Functions 
 
 func _ready() -> void:
 	Global.main_game = self
+
 
 func _load_level(new_level_name: String = "Debug Level") -> void:
 	var new_level_pckd_scene : PackedScene = Lists.Levels.get(new_level_name)
@@ -43,3 +45,9 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 		var roll_ins = ROLL.instantiate()
 		entity_root.add_child(kick_ins)
 		entity_root.add_child(roll_ins) 
+	
+	if !new_level.instantiate_stuff_box_hud == null:
+		var stuff_box_hud_ins := STUFF_BOX_HUD.instantiate()
+		hud_layer.add_child(stuff_box_hud_ins)
+		
+		

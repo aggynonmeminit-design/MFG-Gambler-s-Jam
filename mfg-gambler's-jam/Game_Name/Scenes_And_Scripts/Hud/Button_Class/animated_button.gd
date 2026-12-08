@@ -1,14 +1,15 @@
 extends Button
 class_name AnimatedButton
 
-const REST_SCALE := Vector2.ONE
-const HOVER_SCALE := Vector2(1.1, 1.1)
-const SQUASH_SCALE := Vector2(1.15, 0.9)
+@export var REST_SCALE := Vector2.ONE
+@export var HOVER_SCALE := Vector2(1.1, 1.1)
+@export var SQUASH_SCALE := Vector2(1.15, 0.9)
 
-const HOVER_TIME := 0.2
-const SQUASH_TIME := 0.1
+@export var HOVER_TIME := 0.2
+@export var SQUASH_TIME := 0.1
 var _tween: Tween = null
 
+#===============================================================================================================#
 
 func _ready() -> void:
 	offset_transform_enabled = true 
@@ -21,8 +22,10 @@ func _ready() -> void:
 func _on_anim_button_mouse_entered() -> void:
 	Utils._restart_tween(_tween).tween_property(self, ^"offset_transform_scale", HOVER_SCALE, HOVER_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 
+
 func _on_anim_button_mouse_exited() -> void:
 	Utils._restart_tween(_tween).tween_property(self, ^"offset_transform_scale", REST_SCALE, HOVER_TIME).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+
 
 func _on_anim_button_down() -> void:
 	var tween: Tween = Utils._restart_tween(_tween)
