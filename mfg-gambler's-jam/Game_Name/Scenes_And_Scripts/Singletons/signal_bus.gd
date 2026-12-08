@@ -4,3 +4,4 @@ signal screen_transition
 signal middle_of_screen_transition
 signal level_finished
 signal roll_got_kicked
+signal shake_camera

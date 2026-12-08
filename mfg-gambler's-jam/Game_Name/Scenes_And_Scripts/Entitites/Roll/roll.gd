@@ -40,6 +40,7 @@ func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 	await get_tree().create_timer(0.3).timeout
 	
 	if kick_speed != "Zero":
+		SignalBus.emit_signal("shake_camera", 4, 0.2) #cameraShakeOnBounce; Make it an export var?
 		AudioHandler.handle_stream_creation(self, Lists.SFX.get("Bounce"))
 	
 	playing_plin = false

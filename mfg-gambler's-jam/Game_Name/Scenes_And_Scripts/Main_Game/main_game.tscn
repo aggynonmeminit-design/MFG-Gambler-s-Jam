@@ -2,15 +2,17 @@
 
 [ext_resource type="Script" uid="uid://2hms4kxgrqtn" path="res://Game_Name/Scenes_And_Scripts/Main_Game/main_game.gd" id="1_njs6d"]
 [ext_resource type="Script" uid="uid://ijeov377fofl" path="res://Game_Name/Scenes_And_Scripts/Screens/Class/UI_Handler.gd" id="2_f2svu"]
+[ext_resource type="Script" uid="uid://0kuc0yiqgju6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Camera/shakey_camera.gd" id="2_jop47"]
 [ext_resource type="PackedScene" uid="uid://bjjux7v6mkshr" path="res://Game_Name/Scenes_And_Scripts/Screens/Title_Screen/Title_Screen.tscn" id="3_jop47"]
 [ext_resource type="PackedScene" uid="uid://qhlo1ksjxlac" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Selection/level_selection.tscn" id="4_f2svu"]
 
-[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "effect_root", "hud_layer", "pause_layer", "pause_root", "transition_layer", "transition_root")]
+[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "camera2D", "effect_root", "hud_layer", "pause_layer", "pause_root", "transition_layer", "transition_root")]
 process_mode = 3
 script = ExtResource("1_njs6d")
 world = NodePath("World")
 level_root = NodePath("World/LevelRoot")
 entity_root = NodePath("World/EntityRoot")
+camera2D = NodePath("World/EntityRoot/Camera2D")
 effect_root = NodePath("World/EffectRoot")
 hud_layer = NodePath("HudLayer")
 pause_layer = NodePath("PauseLayer")
@@ -29,6 +31,7 @@ texture_filter = 1
 [node name="Camera2D" type="Camera2D" parent="World/EntityRoot" unique_id=1074477948]
 position = Vector2(936, 313)
 zoom = Vector2(0.635, 0.635)
+script = ExtResource("2_jop47")
 
 [node name="EffectRoot" type="Node2D" parent="World" unique_id=691220863]
 
