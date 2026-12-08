@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bypr145f3jcgb"]
+
+[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="1_o4amw"]
+
+[node name="UFO" type="Node2D" unique_id=477114410]
+
+[node name="Sprites" type="Node2D" parent="." unique_id=1381899576]
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprites" unique_id=761149187]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(1.75, 0.375)
+texture = ExtResource("1_o4amw")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Sprites" unique_id=2055246990]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(80, 48)
+rotation = 1.2924191
+scale = Vector2(0.6250001, 0.12500006)
+texture = ExtResource("1_o4amw")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Sprites" unique_id=1469554022]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-80, 39.999992)
+rotation = 1.8412837
+scale = Vector2(0.6250001, 0.12500006)
+texture = ExtResource("1_o4amw")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sprites" unique_id=304629426]
+modulate = Color(1, 1, 1, 0.38000003)
+self_modulate = Color(0, 1, 0, 1)
+position = Vector2(0, 196)
+scale = Vector2(1.125, 2.6875)
+texture = ExtResource("1_o4amw")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprites" unique_id=159148102]
+modulate = Color(1, 1, 1, 0.289)
+position = Vector2(0, -32)
+scale = Vector2(1.1250001, 0.375)
+texture = ExtResource("1_o4amw")

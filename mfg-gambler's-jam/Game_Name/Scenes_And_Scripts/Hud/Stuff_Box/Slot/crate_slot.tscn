@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://4loxop0jck35"]
+
+[ext_resource type="Texture2D" uid="uid://cj8av42v1h4g1" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box_button_bg.svg" id="1_03rw8"]
+
+[node name="Crate_slot" type="Control" unique_id=1808212697]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureButton" type="Button" parent="." unique_id=614286487]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+
+[node name="Icon" type="TextureRect" parent="TextureButton" unique_id=655665356]
+custom_minimum_size = Vector2(112, 112)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.0
+offset_right = 20.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_03rw8")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Marker" type="Control" parent="TextureButton" unique_id=635035392]
+custom_maximum_size = Vector2(0, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2

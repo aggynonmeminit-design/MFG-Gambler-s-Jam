@@ -11,3 +11,8 @@ var SFX    : Dictionary[String, SoundData] = {
 	"Swoosh"          : preload("uid://dr8a8c7xg7o0m")
 	
 }
+
+var Objects : Dictionary[String, PackedScene] = {
+	"UFO":            preload("uid://bypr145f3jcgb"),
+	"Spring":         preload("uid://duknevmdmgrtx"),
+}

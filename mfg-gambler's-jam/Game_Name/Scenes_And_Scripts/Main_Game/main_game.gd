@@ -29,6 +29,7 @@ const KICK = preload("uid://ctxk3tc574of1")
 func _ready() -> void:
 	Global.main_game = self
 
+
 func _load_level(new_level_name: String = "Debug Level") -> void:
 	var new_level_pckd_scene : PackedScene = Lists.Levels.get(new_level_name)
 	var new_level := new_level_pckd_scene.instantiate()
