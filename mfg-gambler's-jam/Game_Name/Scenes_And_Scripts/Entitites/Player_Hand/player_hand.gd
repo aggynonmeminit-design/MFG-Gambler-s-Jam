@@ -1,9 +1,8 @@
 extends Area2D
 
 #=========================================================================================#
-@export var anim: AnimationPlayer
-
 @export var picking_up := false
+@export var hovering := false # NÃO SEI COMO FAZER ESSA P#RR4 MUDAR. Fiz com que todos os botões interagíveis que permitem a mudança dessa variável estejam no grupo global "hover_buttons", ai eu to pegando esses botões, conectando um sinal e ai sim trocando o hovering.
 var objects_in_area := []
 
 #====================================================================================================================#
@@ -19,6 +18,11 @@ func _physics_process(delta: float) -> void:
 				object.velocity = Vector2.ZERO
 			
 			object.global_position = self.global_position
+	
+	for btn in get_tree().get_nodes_in_group("botoes_hover"):
+		if btn is BaseButton:
+			btn.mouse_entered.connect(_on_mouse_entered_btn)
+			btn.mouse_exited.connect(_on_mouse_exited_btn)
 
 
 func _update_position() -> void:
@@ -30,6 +34,15 @@ func _input_event(viewport: Viewport, event: InputEvent, shape_idx: int) -> void
 		picking_up = true
 	if event.is_action_released("Pick Up"):
 		picking_up = false
+
+
+func _on_mouse_entered_btn() -> void:
+	print("fah")
+	hovering = true
+
+func _on_mouse_exited_btn() -> void:
+	print("not fah")
+	hovering = false
 
 
 func _on_body_entered(body: Node2D) -> void:
