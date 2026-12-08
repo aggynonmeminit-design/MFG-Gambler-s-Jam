@@ -37,7 +37,7 @@ text = "<TITLE><TITLE><TITLE>"
 [node name="Separator" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1937827905]
 layout_mode = 2
 
-[node name="Play" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1420084583]
+[node name="Play" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1420084583 groups=["hover_buttons"]]
 custom_minimum_size = Vector2(360, 120)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -48,7 +48,7 @@ alignment = 0
 script = ExtResource("2_4cum4")
 metadata/_custom_type_script = "uid://w5g33klujkap"
 
-[node name="Credits" type="Button" parent="MarginContainer/VBoxContainer" unique_id=262813666]
+[node name="Credits" type="Button" parent="MarginContainer/VBoxContainer" unique_id=262813666 groups=["hover_buttons"]]
 custom_minimum_size = Vector2(360, 120)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -60,7 +60,7 @@ alignment = 0
 script = ExtResource("2_4cum4")
 metadata/_custom_type_script = "uid://w5g33klujkap"
 
-[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1083190305]
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1083190305 groups=["hover_buttons"]]
 custom_minimum_size = Vector2(360, 120)
 layout_mode = 2
 size_flags_horizontal = 0
