@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://ctgevthx7muxl"]
 
 [ext_resource type="Script" uid="uid://btqqmhr66ooo1" path="res://Game_Name/Resources/Audio/sound_data.gd" id="1_agmte"]
-[ext_resource type="AudioStream" uid="uid://ct7gj3k2tskjo" path="res://Game_Name/Assets/SFX/metal cling pro filha duma boa mãe.mp3" id="2_8hbk8"]
+[ext_resource type="AudioStream" uid="uid://ddpdbsgetu5rv" path="res://Game_Name/Assets/SFX/metal cling pro filha duma boa mãe.mp3" id="2_8hbk8"]
 
 [resource]
 script = ExtResource("1_agmte")
 stream = ExtResource("2_8hbk8")
 audio_name = "Plin"
+volume = -10.0
 pitch_scale = 1.5
 bus = "SFX"
 multiple_instances = true

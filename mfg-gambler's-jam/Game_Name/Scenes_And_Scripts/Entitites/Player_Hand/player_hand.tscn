@@ -7,12 +7,125 @@
 [ext_resource type="Texture2D" uid="uid://cser8dqxhteom" path="res://Game_Name/Assets/Visual/Hand/Holding/0000.png0003.png" id="5_j50mt"]
 [ext_resource type="Texture2D" uid="uid://dnypi11ibicop" path="res://Game_Name/Assets/Visual/Hand/Holding/0000.png0004.png" id="6_prdoe"]
 [ext_resource type="Texture2D" uid="uid://x4pk57upev6c" path="res://Game_Name/Assets/Visual/Hand/Idle_to_holding/0000.png" id="7_j50mt"]
+[ext_resource type="Texture2D" uid="uid://3ekndfsbafyh" path="res://Game_Name/Assets/Visual/Hand/Idle/0000.png" id="7_vayil"]
+[ext_resource type="Texture2D" uid="uid://dt820sugoiysm" path="res://Game_Name/Assets/Visual/Hand/Idle/0001.png" id="8_7562k"]
 [ext_resource type="Texture2D" uid="uid://o31nu2u643ne" path="res://Game_Name/Assets/Visual/Hand/Idle_to_holding/0001.png" id="8_prdoe"]
 [ext_resource type="Texture2D" uid="uid://cydcgtgdnfyts" path="res://Game_Name/Assets/Visual/Hand/Idle_to_holding/0002.png" id="9_0ohi1"]
+[ext_resource type="Texture2D" uid="uid://clekmq5750nn8" path="res://Game_Name/Assets/Visual/Hand/Idle/0002.png" id="9_uqccu"]
 [ext_resource type="Texture2D" uid="uid://dm466a7q3lf1i" path="res://Game_Name/Assets/Visual/Hand/Idle_to_holding/0003.png" id="10_0imxe"]
+[ext_resource type="Texture2D" uid="uid://bat67r62jniud" path="res://Game_Name/Assets/Visual/Hand/Idle/0003.png" id="10_vvh0l"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y06iy"]
 radius = 37.553295
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7562k"]
+atlas = ExtResource("2_e0goo")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqccu"]
+atlas = ExtResource("3_t437a")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vvh0l"]
+atlas = ExtResource("4_oe0e4")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pyqr"]
+atlas = ExtResource("5_j50mt")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oaux7"]
+atlas = ExtResource("6_prdoe")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s33hs"]
+atlas = ExtResource("7_vayil")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lntxa"]
+atlas = ExtResource("8_7562k")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hwkm"]
+atlas = ExtResource("9_uqccu")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33nwl"]
+atlas = ExtResource("10_vvh0l")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gm0vd"]
+atlas = ExtResource("7_j50mt")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vayil"]
+atlas = ExtResource("8_prdoe")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcqrd"]
+atlas = ExtResource("9_0ohi1")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrqlj"]
+atlas = ExtResource("10_0imxe")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7562k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqccu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vvh0l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pyqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oaux7")
+}],
+"loop": 1,
+"name": &"Holding",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s33hs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lntxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hwkm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_33nwl")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gm0vd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vayil")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcqrd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrqlj")
+}],
+"loop": 1,
+"name": &"Idle_to_Holding",
+"speed": 5.0
+}]
 
 [sub_resource type="Animation" id="Animation_0ohi1"]
 resource_name = "Holding"
@@ -45,7 +158,32 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_j50mt"]
 resource_name = "Idle"
+loop_mode = 1
 step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
 
 [sub_resource type="Animation" id="Animation_0imxe"]
 resource_name = "Idle_to_Holding"
@@ -99,91 +237,50 @@ _data = {
 &"RESET": SubResource("Animation_gm0vd")
 }
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7562k"]
-atlas = ExtResource("2_e0goo")
-region = Rect2(0, 0, 512, 512)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j50mt"]
+animation = &"Holding"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_uqccu"]
-atlas = ExtResource("3_t437a")
-region = Rect2(0, 0, 512, 512)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_prdoe"]
+animation = &"Idle"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vvh0l"]
-atlas = ExtResource("4_oe0e4")
-region = Rect2(0, 0, 512, 512)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0ohi1"]
+animation = &"Idle_to_Holding"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0pyqr"]
-atlas = ExtResource("5_j50mt")
-region = Rect2(0, 0, 512, 512)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gm0vd"]
+animation = &"Idle_to_Holding"
+play_mode = 1
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_oaux7"]
-atlas = ExtResource("6_prdoe")
-region = Rect2(0, 0, 512, 512)
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0imxe"]
+advance_mode = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gm0vd"]
-atlas = ExtResource("7_j50mt")
-region = Rect2(0, 0, 512, 512)
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gm0vd"]
+advance_mode = 2
+advance_expression = "picking_up"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vayil"]
-atlas = ExtResource("8_prdoe")
-region = Rect2(0, 0, 512, 512)
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vayil"]
+switch_mode = 2
+advance_mode = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kcqrd"]
-atlas = ExtResource("9_0ohi1")
-region = Rect2(0, 0, 512, 512)
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7562k"]
+advance_mode = 2
+advance_expression = "!picking_up"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rrqlj"]
-atlas = ExtResource("10_0imxe")
-region = Rect2(0, 0, 512, 512)
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uqccu"]
+switch_mode = 2
+advance_mode = 2
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7562k")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uqccu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vvh0l")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0pyqr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oaux7")
-}],
-"loop": 0,
-"name": &"Holding",
-"speed": 24.0
-}, {
-"frames": [],
-"loop": 0,
-"name": &"Idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gm0vd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vayil")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kcqrd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rrqlj")
-}],
-"loop": 0,
-"name": &"Idle_to_Holding",
-"speed": 5.0
-}]
-
-[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_bhunq"]
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_s1fef"]
+states/Holding/node = SubResource("AnimationNodeAnimation_j50mt")
+states/Holding/position = Vector2(576, 69)
+states/Idle/node = SubResource("AnimationNodeAnimation_prdoe")
+states/Idle/position = Vector2(321, 162)
+states/Idle_to_Holding/node = SubResource("AnimationNodeAnimation_0ohi1")
+states/Idle_to_Holding/position = Vector2(392, 42)
+states/Idle_to_Holding_backwards/node = SubResource("AnimationNodeAnimation_gm0vd")
+states/Idle_to_Holding_backwards/position = Vector2(582, 171)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_0imxe"), "Idle", "Idle_to_Holding", SubResource("AnimationNodeStateMachineTransition_gm0vd"), "Idle_to_Holding", "Holding", SubResource("AnimationNodeStateMachineTransition_vayil"), "Holding", "Idle_to_Holding_backwards", SubResource("AnimationNodeStateMachineTransition_7562k"), "Idle_to_Holding_backwards", "Idle", SubResource("AnimationNodeStateMachineTransition_uqccu")]
 
 [node name="PlayerHand" type="Area2D" unique_id=588024415 node_paths=PackedStringArray("anim")]
-top_level = true
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_p1whe")
@@ -193,18 +290,19 @@ anim = NodePath("AnimationPlayer")
 position = Vector2(6.5, 1)
 shape = SubResource("CircleShape2D_y06iy")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1623425050]
-libraries/ = SubResource("AnimationLibrary_vayil")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2130938773]
 position = Vector2(-21, -23.000002)
 scale = Vector2(0.445, 0.445)
 sprite_frames = SubResource("SpriteFrames_bhunq")
-animation = &""
+animation = &"Idle"
 frame = 1
 
-[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1119567838]
-tree_root = SubResource("AnimationNodeStateMachine_bhunq")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1623425050]
+libraries/ = SubResource("AnimationLibrary_vayil")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=2014895066]
+tree_root = SubResource("AnimationNodeStateMachine_s1fef")
+advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
