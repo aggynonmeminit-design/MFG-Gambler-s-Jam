@@ -3,13 +3,12 @@
 [ext_resource type="Script" uid="uid://dseua5dnt5h5i" path="res://Game_Name/Scenes_And_Scripts/Entitites/Roll/roll.gd" id="1_4vdah"]
 [ext_resource type="Texture2D" uid="uid://do1nlmnbmj05w" path="res://Game_Name/Assets/Visual/Roll_Sprites/Idle/Roll_Sleep1.png" id="2_5xtla"]
 [ext_resource type="Texture2D" uid="uid://b6g0du5r1d3ov" path="res://Game_Name/Assets/Visual/Roll_Sprites/Idle/Roll_Sleep2.png" id="3_4qxky"]
+[ext_resource type="Texture2D" uid="uid://chp720f2dfbhg" path="res://Game_Name/Assets/Visual/Roll_Sprites/Roll/Roll_Dizzy1.png" id="4_4qxky"]
+[ext_resource type="Texture2D" uid="uid://c6uodncv5gqxf" path="res://Game_Name/Assets/Visual/Roll_Sprites/Roll/Roll_Dizzy2.png" id="5_luavq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_06248"]
 friction = 0.0
 bounce = 1.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fswy4"]
-size = Vector2(40, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_luavq"]
 atlas = ExtResource("2_5xtla")
@@ -17,6 +16,14 @@ region = Rect2(0, 0, 200, 200)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6u5l1"]
 atlas = ExtResource("3_4qxky")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lijvy"]
+atlas = ExtResource("4_4qxky")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rf38"]
+atlas = ExtResource("5_luavq")
 region = Rect2(0, 0, 200, 200)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fswy4"]
@@ -28,13 +35,51 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6u5l1")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lijvy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rf38")
+}],
+"loop": 1,
+"name": &"Spinning",
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_lnspv"]
-radius = 49.0
+[sub_resource type="Animation" id="Animation_vy7mr"]
+resource_name = "Idle"
+length = 0.40002000596076254
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
 
 [sub_resource type="Animation" id="Animation_5xtla"]
 length = 0.001
@@ -50,10 +95,24 @@ tracks/0/keys = {
 "update": 0,
 "values": [6.2831855]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
 
 [sub_resource type="Animation" id="Animation_4qxky"]
 resource_name = "Spining"
 length = 0.4
+loop_mode = 1
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -66,12 +125,86 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0, 6.2831855]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Spinning"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 0, 1]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_luavq"]
 _data = {
+&"Idle": SubResource("Animation_vy7mr"),
 &"RESET": SubResource("Animation_5xtla"),
 &"Spining": SubResource("Animation_4qxky")
 }
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vy7mr"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5xtla"]
+animation = &"Spining"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4qxky"]
+animation = &"Spining"
+play_mode = 1
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5xtla"]
+advance_mode = 2
+advance_expression = "!linear_velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4qxky"]
+advance_mode = 2
+advance_expression = "linear_velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_luavq"]
+advance_mode = 2
+advance_expression = "linear_velocity.x > 0"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6u5l1"]
+advance_mode = 2
+advance_expression = "!linear_velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lijvy"]
+advance_mode = 2
+advance_expression = "!linear_velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5rf38"]
+advance_mode = 2
+advance_expression = "linear_velocity.x < 0"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_vy7mr"]
+states/Idle/node = SubResource("AnimationNodeAnimation_vy7mr")
+states/Idle/position = Vector2(375, 35)
+states/Spining/node = SubResource("AnimationNodeAnimation_5xtla")
+states/Spining/position = Vector2(364, 159)
+states/Spining_backwards/node = SubResource("AnimationNodeAnimation_4qxky")
+states/Spining_backwards/position = Vector2(576, 120)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_5xtla"), "Start", "Spining", SubResource("AnimationNodeStateMachineTransition_4qxky"), "Idle", "Spining", SubResource("AnimationNodeStateMachineTransition_luavq"), "Spining", "Idle", SubResource("AnimationNodeStateMachineTransition_6u5l1"), "Spining_backwards", "Idle", SubResource("AnimationNodeStateMachineTransition_lijvy"), "Idle", "Spining_backwards", SubResource("AnimationNodeStateMachineTransition_5rf38")]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fswy4"]
+size = Vector2(40, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lnspv"]
+radius = 49.0
 
 [node name="Roll" type="RigidBody2D" unique_id=69739801 node_paths=PackedStringArray("animation_player")]
 collision_layer = 29
@@ -85,15 +218,22 @@ script = ExtResource("1_4vdah")
 animation_player = NodePath("AnimationPlayer")
 metadata/_custom_type_script = "uid://dseua5dnt5h5i"
 
-[node name="Roll_collision" type="CollisionShape2D" parent="." unique_id=1808453626]
-shape = SubResource("RectangleShape2D_fswy4")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=294339750]
 rotation = 6.2831855
 sprite_frames = SubResource("SpriteFrames_fswy4")
 animation = &"Idle"
-autoplay = "Idle"
-frame_progress = 0.76971173
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1555397472]
+libraries/ = SubResource("AnimationLibrary_luavq")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=277169402]
+tree_root = SubResource("AnimationNodeStateMachine_vy7mr")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="Roll_collision" type="CollisionShape2D" parent="." unique_id=1808453626]
+shape = SubResource("RectangleShape2D_fswy4")
 
 [node name="RollArea" type="Area2D" parent="." unique_id=1519148340]
 collision_layer = 13
@@ -105,8 +245,5 @@ debug_color = Color(0, 0.6467934, 0.23589966, 0.41960785)
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1329055587]
 target_position = Vector2(50, 0)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1555397472]
-libraries/ = SubResource("AnimationLibrary_luavq")
 
 [connection signal="body_entered" from="." to="." method="_on_roll_collide"]

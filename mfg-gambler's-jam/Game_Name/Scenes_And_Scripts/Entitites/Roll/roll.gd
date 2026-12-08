@@ -16,6 +16,7 @@ var current_speed_multiplier  := 1
 	"Cranked to 11" : Vector2.ONE * 3000
 }
 var collision_normal := Vector2.ZERO
+var playing_plin := false
 #+==========================================================================================================#
 #get speed and turn it into a vector, choose which speedvar it should be, send roll towards vector with set speed
 
@@ -31,9 +32,16 @@ func _ready() -> void:
 func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 	linear_velocity = Vector2.ZERO
 	
+	if current_speed_variation != "Zero" and !playing_plin:
+		AudioHandler.handle_stream_creation(self, Lists.SFX.get("Plin"))
+		playing_plin = true
+		
 	await get_tree().create_timer(0.3).timeout
+	
 	if kick_speed != "Zero":
-		AudioHandler.handle_stream_creation(self, preload("uid://dgre6nldlv1m6"))
+		AudioHandler.handle_stream_creation(self, Lists.SFX.get("Bounce"))
+	
+	playing_plin = false
 	
 	current_speed_variation = kick_speed
 	
@@ -45,14 +53,6 @@ func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 func _set_speed(vector := Vector2(1, 0)) -> void:
 	var velocity = SpeedVariations.get(current_speed_variation) * current_speed_multiplier
 	linear_velocity = vector * velocity
-
-
-func _physics_process(delta: float) -> void:
-	if linear_velocity != Vector2.ZERO:
-		animation_player.play("Spining")
-	else:
-		await animation_player.animation_finished
-		animation_player.play("RESET")
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:

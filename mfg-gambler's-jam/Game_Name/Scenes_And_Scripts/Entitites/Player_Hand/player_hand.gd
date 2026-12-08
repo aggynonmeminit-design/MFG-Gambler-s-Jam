@@ -1,17 +1,14 @@
 extends Area2D
 
 #=========================================================================================#
-@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@export var anim: AnimationPlayer
 
+@export var picking_up := false
 var objects_in_area := []
-var picking_up      := false
+
+#====================================================================================================================#
+
 func _physics_process(delta: float) -> void:
-	match picking_up:
-		false:
-			anim.play("Letgo")
-		true:
-			anim.play("Holding")
-	
 	_update_position()
 	
 	if picking_up:
@@ -20,12 +17,13 @@ func _physics_process(delta: float) -> void:
 				object._get_kicked("Zero")
 			if "velocity" in object:
 				object.velocity = Vector2.ZERO
-
+			
 			object.global_position = self.global_position
 
 
 func _update_position() -> void:
 	global_position = get_global_mouse_position()
+
 
 func _input_event(viewport: Viewport, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed("Pick Up"):
@@ -33,12 +31,14 @@ func _input_event(viewport: Viewport, event: InputEvent, shape_idx: int) -> void
 	if event.is_action_released("Pick Up"):
 		picking_up = false
 
+
 func _on_body_entered(body: Node2D) -> void:
 	if picking_up == null:
 		return
 	if picking_up == true and objects_in_area.size() > 0:
 		return
 	objects_in_area.append(body)
+
 
 func _on_body_exited(body: Node2D) -> void:
 	if picking_up == null or picking_up == true:
