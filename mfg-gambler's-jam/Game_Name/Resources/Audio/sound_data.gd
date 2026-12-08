@@ -1,3 +1,4 @@
+@tool
 extends Resource
 class_name SoundData
 
@@ -12,8 +13,7 @@ class_name SoundData
 ## The pitch of the sound.
 @export_range(0.01, 100.0, 0.01) var pitch_scale := 1.0
 ## The bus of which the sound will be played on.
-@export var bus := "Master"
-
+@export_enum("Master", "SFX", "Music") var bus : String
 @export_category("Conditions")
 ## Allow the creation of multiple AudioPlayers with that sound. If set to false (default), will only allow one AudioPlayer of that specific name to be created at a time. 
 ## If the name is empty, it will ignore this variable.
