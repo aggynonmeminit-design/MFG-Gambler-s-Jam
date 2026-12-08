@@ -3,49 +3,55 @@
 [ext_resource type="Script" uid="uid://cqjx6uoha7h4c" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/stuff_box_hud.gd" id="1_mkgjx"]
 [ext_resource type="Texture2D" uid="uid://cj8av42v1h4g1" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box_button_bg.svg" id="2_la4iy"]
 [ext_resource type="Texture2D" uid="uid://bd8ksn0ufx043" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box.png" id="3_odli1"]
+[ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="3_p56hb"]
 
 [node name="StuffBoxHud" type="Control" unique_id=1151418584]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1536.0
+offset_top = 704.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mkgjx")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=462004806]
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1524302559]
+show_behind_parent = true
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 1540
-theme_override_constants/margin_top = 700
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+size_flags_horizontal = 8
+size_flags_vertical = 8
+offset_transform_enabled = true
+theme_override_constants/margin_left = -50
+theme_override_constants/margin_top = -50
+theme_override_constants/margin_right = -50
+theme_override_constants/margin_bottom = -50
 
-[node name="Button" type="Button" parent="MarginContainer" unique_id=876798642]
+[node name="Button" type="TextureRect" parent="MarginContainer2" unique_id=1058821300]
+show_behind_parent = true
 layout_mode = 2
-icon = ExtResource("2_la4iy")
-flat = true
-icon_alignment = 1
-expand_icon = true
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Button" unique_id=1524302559]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 50
-theme_override_constants/margin_top = 50
-theme_override_constants/margin_right = 50
-theme_override_constants/margin_bottom = 50
-
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/Button/MarginContainer" unique_id=2055692885]
-layout_mode = 2
-texture = ExtResource("3_odli1")
+texture = ExtResource("2_la4iy")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="AnimatedButton" type="Button" parent="." unique_id=580636535]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+icon = ExtResource("3_odli1")
+flat = true
+script = ExtResource("3_p56hb")
+HOVER_TIME = 0.1
+SQUASH_TIME = 0.05
+metadata/_custom_type_script = "uid://w5g33klujkap"

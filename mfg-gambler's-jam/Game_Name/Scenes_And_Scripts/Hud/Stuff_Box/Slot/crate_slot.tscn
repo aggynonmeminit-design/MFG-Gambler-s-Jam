@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cj8av42v1h4g1" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box_button_bg.svg" id="1_03rw8"]
 
-[node name="Crate_slot" type="Control" unique_id=1808212697]
+[node name="StuffBoxSlot" type="Control" unique_id=1808212697]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
