@@ -130,7 +130,6 @@ animations = [{
 [sub_resource type="Animation" id="Animation_0ohi1"]
 resource_name = "Holding"
 length = 0.8333333
-loop_mode = 1
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
