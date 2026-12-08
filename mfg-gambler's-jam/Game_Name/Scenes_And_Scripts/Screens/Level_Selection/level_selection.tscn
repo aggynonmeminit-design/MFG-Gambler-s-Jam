@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://qhlo1ksjxlac"]
 
-[ext_resource type="Script" uid="uid://bg286yy636cuc" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Selection/level_selection.gd" id="1_cxib4"]
-[ext_resource type="Script" uid="uid://b46uwc03ntov7" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Selection/generate_level_buttons.gd" id="2_yl0s3"]
+[ext_resource type="Script" uid="uid://crsrqrck5nhj" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Selection/level_selection.gd" id="1_cxib4"]
+[ext_resource type="Script" uid="uid://b46uwc03ntov7" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Selection/Generate_Level_Buttons/generate_level_buttons.gd" id="2_yl0s3"]
+[ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="3_h6fey"]
 
 [node name="LevelSelection" type="Control" unique_id=1773164764]
 layout_mode = 3
@@ -20,9 +21,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 32
+theme_override_constants/margin_left = 64
 theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 32
+theme_override_constants/margin_right = 64
 theme_override_constants/margin_bottom = 32
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=607587072]
@@ -48,20 +49,24 @@ size_flags_vertical = 3
 theme_override_constants/separation = 32
 script = ExtResource("2_yl0s3")
 
-[node name="Level1" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=1358452927]
+[node name="Level1" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=1281259310]
 custom_minimum_size = Vector2(480, 160)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 6
 theme_override_font_sizes/font_size = 36
 text = "Level1"
+script = ExtResource("3_h6fey")
+metadata/_custom_type_script = "uid://w5g33klujkap"
 
-[node name="Return" type="Button" parent="MarginContainer" unique_id=1774784061]
+[node name="Return" type="Button" parent="MarginContainer" unique_id=779921936]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 48
 text = "X"
+script = ExtResource("3_h6fey")
+metadata/_custom_type_script = "uid://w5g33klujkap"
 
 [connection signal="pressed" from="MarginContainer/Return" to="." method="_on_button_pressed" binds= ["return"]]

@@ -281,6 +281,7 @@ states/Idle_to_Holding_backwards/position = Vector2(582, 171)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_0imxe"), "Idle", "Idle_to_Holding", SubResource("AnimationNodeStateMachineTransition_gm0vd"), "Idle_to_Holding", "Holding", SubResource("AnimationNodeStateMachineTransition_vayil"), "Holding", "Idle_to_Holding_backwards", SubResource("AnimationNodeStateMachineTransition_7562k"), "Idle_to_Holding_backwards", "Idle", SubResource("AnimationNodeStateMachineTransition_uqccu")]
 
 [node name="PlayerHand" type="Area2D" unique_id=588024415 node_paths=PackedStringArray("anim")]
+top_level = true
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_p1whe")

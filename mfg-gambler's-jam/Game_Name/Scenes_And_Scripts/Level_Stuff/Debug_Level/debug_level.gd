@@ -11,8 +11,7 @@ func _ready() -> void:
 	_set_spawn_pos()
 
 func _set_spawn_pos() -> void:
-	if kick_spawner == null or roll_spawner == null:
-		return
+	if kick_spawner == null or roll_spawner == null: return
 	else:
 		roll_spawn_pos = roll_spawner.global_position
 		kick_spawn_pos = kick_spawner.global_position

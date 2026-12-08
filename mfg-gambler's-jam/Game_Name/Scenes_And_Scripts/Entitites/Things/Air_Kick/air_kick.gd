@@ -16,8 +16,7 @@ func _ready() -> void:
 	anim_player.play("In Waiting")
 
 func _on_los_Roll_entered(new_body: Roll) -> void:
-	if wait_to_activate == true:
-		return
+	if wait_to_activate == true: return
 	body = new_body
 	if body == null:
 		push_error("AirKick's 'body' is null")
@@ -60,5 +59,5 @@ func _move_body_to_target_pos(delta : float) -> void:
 		body_is_in_target_pos.emit()
 
 
-func _on_los_Roll_exited() -> void:
+func _on_los_Roll_exited(_body : Roll) -> void:
 	body = null

@@ -14,7 +14,7 @@ func _ready() -> void:
 
 func generate_buttons() -> void:
 	for i in Lists.Levels.keys():
-		var button := Button.new()
+		var button := AnimatedButton.new()
 		button.custom_minimum_size = Vector2(480, 160)
 		button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		button.size_flags_vertical = Control.SIZE_SHRINK_CENTER

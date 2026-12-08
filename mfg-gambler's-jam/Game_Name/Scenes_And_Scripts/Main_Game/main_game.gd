@@ -10,14 +10,16 @@ var current_level : Level = null
 @export var world            : Node2D
 @export var level_root       : Node2D
 @export var entity_root      : Node2D
+@export var camera2D         : Camera2D
 @export var effect_root      : Node2D
 @export_subgroup("Canvas")
 @export var hud_layer        : CanvasLayer
-@export var hud_root         : Control
+#@export var hud_root         : Control
 @export var pause_layer      : CanvasLayer
 @export var pause_root       : Control
 @export var transition_layer : CanvasLayer
 @export var transition_root  : Control
+
 const ROLL = preload("uid://dti2g14gybgvl")
 const KICK = preload("uid://ctxk3tc574of1")
 

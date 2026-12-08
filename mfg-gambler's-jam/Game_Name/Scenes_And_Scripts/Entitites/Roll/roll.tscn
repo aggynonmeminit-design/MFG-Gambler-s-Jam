@@ -207,7 +207,7 @@ size = Vector2(40, 40)
 [sub_resource type="CircleShape2D" id="CircleShape2D_lnspv"]
 radius = 49.0
 
-[node name="Roll" type="RigidBody2D" unique_id=69739801 node_paths=PackedStringArray("animation_player")]
+[node name="Roll" type="RigidBody2D" unique_id=69739801 node_paths=PackedStringArray("anim", "anim_sprite")]
 collision_layer = 29
 collision_mask = 21
 physics_material_override = SubResource("PhysicsMaterial_06248")
@@ -216,7 +216,8 @@ lock_rotation = true
 contact_monitor = true
 max_contacts_reported = 3
 script = ExtResource("1_4vdah")
-animation_player = NodePath("AnimationPlayer")
+anim = NodePath("AnimationPlayer")
+anim_sprite = NodePath("AnimatedSprite2D")
 metadata/_custom_type_script = "uid://dseua5dnt5h5i"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=294339750]

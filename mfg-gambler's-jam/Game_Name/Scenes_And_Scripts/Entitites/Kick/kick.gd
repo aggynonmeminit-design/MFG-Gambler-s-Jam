@@ -16,17 +16,16 @@ var wait_to_kick        := false #for _kick
 @export var kick_speed     := "Fast"
 
 func _ready() -> void:
-	if Global.main_game.current_level == null:
-		return
+	if Global.main_game.current_level == null: return
+	
 	else:
 		self.global_position = Global.main_game.current_level.kick_spawn_pos
 		
 func _kick(body : RigidBody2D) -> void:
-	if wait_to_kick == true:
-		return
+	if wait_to_kick == true: return
 	wait_to_kick = true
 	if !body.has_method("_get_kicked"):
-		push_error("The body ", body, " Doesn't have the method _get_kicked")
+		push_error("The body ", body, " Doesn't have the method _get_kicked") 
 		return
 	
 	anim_player.play("Kick")
@@ -53,15 +52,12 @@ func _gravity():
 
 func _check_if_can_kick() -> bool:
 	# collision detected?
-	if !ground_ray.is_colliding() or !obstacle_ray.is_colliding(): 
-		return false
+	if !ground_ray.is_colliding() or !obstacle_ray.is_colliding(): return false
 	
 	# collider detected?
-	if obstacle_ray.get_collider() is not Roll:
-		return false
+	if obstacle_ray.get_collider() is not Roll: return false
 	
 	# ground_type allows kick?
-	if ground_ray.get_collider().is_in_group("Safe Ground"): # "Safe Ground" defines areas that the kick CAN happen.
-		return true
-	else: 
-		return false
+	if ground_ray.get_collider().is_in_group("Safe Ground"): return true 
+	# "Safe Ground" defines areas that the kick CAN happen. return
+	else: return false

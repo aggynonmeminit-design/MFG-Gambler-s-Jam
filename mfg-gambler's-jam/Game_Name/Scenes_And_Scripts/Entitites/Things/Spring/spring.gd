@@ -9,8 +9,7 @@ extends StaticBody2D
 #===================================================================================================
 
 func _on_body_entered_area(body: Node2D) -> void:
-	if body is not Roll:
-		return
+	if body is not Roll: return
 	
 	anim_player.stop()
 	anim_player.play("Boing")

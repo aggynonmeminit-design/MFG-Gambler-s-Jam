@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b7piuuwm75sah"]
+
+[ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="1_7l7rl"]
+
+[node name="Control" type="Control" unique_id=1542599490]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=773433127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 675
+theme_override_constants/margin_top = 522
+theme_override_constants/margin_right = 724
+theme_override_constants/margin_bottom = 377
+
+[node name="Button" type="Button" parent="MarginContainer" unique_id=621587614]
+layout_mode = 2
+script = ExtResource("1_7l7rl")
+
+[connection signal="mouse_exited" from="MarginContainer/Button" to="MarginContainer/Button" method="_await_x_or_y"]

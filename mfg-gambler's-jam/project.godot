@@ -24,6 +24,7 @@ SignalBus="*uid://n70kmh0lnuj8"
 Lists="*uid://xje0751dje5a"
 GameState="*uid://titiihq6131x"
 AudioHandler="*uid://bgslydq1qia8m"
+Utils="*uid://bcuyrwoar1wt1"
 
 [debug]
 
