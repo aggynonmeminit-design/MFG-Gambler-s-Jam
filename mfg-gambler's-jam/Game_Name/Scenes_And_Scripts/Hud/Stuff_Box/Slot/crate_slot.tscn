@@ -10,19 +10,19 @@ load_path = "res://.godot/imported/Roll_Sleep1.png-3105a9cfe33e924fb9b5aca9e6286
 [node name="StuffBoxSlot" type="Control" unique_id=1808212697 node_paths=PackedStringArray("animated_button", "marker", "bg", "margin_container", "amount_tag")]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -1792.0
-offset_bottom = -952.0
+anchor_right = 0.06666667
+anchor_bottom = 0.11851852
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
 script = ExtResource("1_26jxi")
 animated_button = NodePath("MarginContainer/AnimatedButton")
 marker = NodePath("MarginContainer/Marker")
 bg = NodePath("Icon")
 margin_container = NodePath("MarginContainer")
 amount_tag = NodePath("AmountTag")
+metadata/_edit_use_anchors_ = true
 
 [node name="Icon" type="TextureRect" parent="." unique_id=655665356]
 custom_minimum_size = Vector2(128, 128)
@@ -76,9 +76,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -21.5
-offset_top = -50.0
-offset_right = 21.5
+offset_left = -19.0
+offset_top = -45.0
+offset_right = 19.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 8

@@ -4,12 +4,14 @@ extends Area2D
 @export var picking_up := false
 @export var hovering := false
 var objects_in_area := []
-
+var click := false
 #====================================================================================================================#
 
 func _ready() -> void:
 	SignalBus.connect("player_hand_hover_on", _on_mouse_entered_btn)
 	SignalBus.connect("player_hand_hover_off", _on_mouse_exited_btn)
+	SignalBus.connect("player_hand_click", _on_mouse_click_btn)
+	SignalBus.connect("player_hand_click_off", _on_mouse_click_btn_off)
 
 func _physics_process(delta: float) -> void:
 	_update_position()
@@ -43,10 +45,17 @@ func _get_intended_relative_render_position() -> Vector2:
 func _on_mouse_entered_btn() -> void:
 	hovering = true
 
+
 func _on_mouse_exited_btn() -> void:
 	#delay the anim so it doesn't change on a quick motion
 	hovering = false	
 
+
+func _on_mouse_click_btn() -> void:
+	click = true
+
+func _on_mouse_click_btn_off() -> void:
+	click = false
 
 
 func _on_body_entered(body: Node2D) -> void:
