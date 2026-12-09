@@ -44,7 +44,9 @@ func _on_mouse_entered_btn() -> void:
 	hovering = true
 
 func _on_mouse_exited_btn() -> void:
-	hovering = false
+	#delay the anim so it doesn't change on a quick motion
+	hovering = false	
+
 
 
 func _on_body_entered(body: Node2D) -> void:

@@ -182,7 +182,6 @@ animation_tree = NodePath("AnimationTree")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=98859229]
 position = Vector2(-3.8146973e-06, -27.000011)
-rotation = 2.4801128
 scale = Vector2(0.44, 0.44)
 sprite_frames = SubResource("SpriteFrames_3q04p")
 animation = &"Idle_to_Hovering"
