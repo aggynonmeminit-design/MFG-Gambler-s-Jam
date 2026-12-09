@@ -7,14 +7,11 @@
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6oh7o"]
 load_path = "res://.godot/imported/Roll_Sleep1.png-3105a9cfe33e924fb9b5aca9e6286d70.ctex"
 
-[node name="StuffBoxSlot" type="Control" unique_id=1808212697 node_paths=PackedStringArray("animated_button", "marker", "bg")]
+[node name="StuffBoxSlot" type="Control" unique_id=1808212697]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_26jxi")
-animated_button = NodePath("MarginContainer/AnimatedButton")
-marker = NodePath("MarginContainer/Marker")
-bg = NodePath("Icon")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=655665356]
 custom_minimum_size = Vector2(128, 128)
