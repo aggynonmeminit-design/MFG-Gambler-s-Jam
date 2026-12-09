@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbdmilcyacqhw"
-path="res://.godot/imported/0001.png-19c02fe1fa646ed40ccaf2972d190ec8.ctex"
+uid="uid://d0eij2pcoagdn"
+path="res://.godot/imported/point0004.png-135af7f2cf35adabd954adfbb314d8ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game_Name/Assets/Visual/Hand/Idle_to_Clicking/0001.png"
-dest_files=["res://.godot/imported/0001.png-19c02fe1fa646ed40ccaf2972d190ec8.ctex"]
+source_file="res://Game_Name/Assets/Visual/Hand/Idle_to_Hovering/point0004.png"
+dest_files=["res://.godot/imported/point0004.png-135af7f2cf35adabd954adfbb314d8ac.ctex"]
 
 [params]
 

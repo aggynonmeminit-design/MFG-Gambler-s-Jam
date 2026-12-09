@@ -1,6 +1,6 @@
 extends Area2D
 
-#=========================================================================================#
+@export var hand_render_pos_marker: Marker2D
 @export var picking_up := false
 @export var hovering := false # NÃO SEI COMO FAZER ESSA P#RR4 MUDAR. Fiz com que todos os botões interagíveis que permitem a mudança dessa variável estejam no grupo global "hover_buttons", ai eu to pegando esses botões, conectando um sinal e ai sim trocando o hovering.
 var objects_in_area := []
@@ -36,6 +36,11 @@ func _input_event(viewport: Viewport, event: InputEvent, shape_idx: int) -> void
 		picking_up = true
 	if event.is_action_released("Pick Up"):
 		picking_up = false
+
+
+## Returns the local_position of the the intended render position (returns the marker position).
+func _get_intended_relative_render_position() -> Vector2:
+	return hand_render_pos_marker.position
 
 
 func _on_mouse_entered_btn() -> void:

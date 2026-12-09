@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dxyirdjo4gamb" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand_render.tscn" id="4_qslft"]
 [ext_resource type="PackedScene" uid="uid://5yieeta8ipj6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.tscn" id="6_cdkjs"]
 
-[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "player_hand_render", "player_hand", "camera2D", "effect_root", "hud_layer", "pause_layer", "pause_root", "transition_layer", "transition_root")]
+[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "hud_layer", "pause_layer", "pause_root", "transition_layer", "transition_root")]
 process_mode = 3
 script = ExtResource("1_njs6d")
 world = NodePath("World")
@@ -16,8 +16,9 @@ level_root = NodePath("World/LevelRoot")
 entity_root = NodePath("World/EntityRoot")
 player_hand_render = NodePath("PlayerHandLayer/PlayerHandRender")
 player_hand = NodePath("World/EntityRoot/PlayerHand")
-camera2D = NodePath("World/EntityRoot/Camera2D")
 effect_root = NodePath("World/EffectRoot")
+camera2D = NodePath("World/EntityRoot/Camera2D")
+stuff_screen_pos = NodePath("HudLayer/StuffScreenPos")
 hud_layer = NodePath("HudLayer")
 pause_layer = NodePath("PauseLayer")
 pause_root = NodePath("PauseLayer/PauseRoot")
@@ -57,6 +58,9 @@ visible = false
 
 [node name="LevelSelection" parent="HudLayer" unique_id=1773164764 instance=ExtResource("4_f2svu")]
 visible = false
+
+[node name="StuffScreenPos" type="Marker2D" parent="HudLayer" unique_id=1531670326]
+position = Vector2(6000, -3000)
 
 [node name="PlayerHandLayer" type="CanvasLayer" parent="." unique_id=1916145962]
 layer = 2

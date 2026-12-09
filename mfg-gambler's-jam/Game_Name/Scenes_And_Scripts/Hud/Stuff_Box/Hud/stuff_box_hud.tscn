@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://eon8t1dq4i2x"]
 
-[ext_resource type="Script" uid="uid://cqjx6uoha7h4c" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/stuff_box_hud.gd" id="1_mkgjx"]
+[ext_resource type="Script" uid="uid://cqjx6uoha7h4c" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Hud/stuff_box_hud.gd" id="1_mkgjx"]
 [ext_resource type="Texture2D" uid="uid://cj8av42v1h4g1" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box_button_bg.svg" id="2_la4iy"]
 [ext_resource type="Texture2D" uid="uid://bd8ksn0ufx043" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box.png" id="3_odli1"]
 [ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="3_p56hb"]
@@ -58,3 +58,5 @@ script = ExtResource("3_p56hb")
 HOVER_TIME = 0.1
 SQUASH_TIME = 0.05
 metadata/_custom_type_script = "uid://w5g33klujkap"
+
+[connection signal="pressed" from="MarginContainer/MarginContainer/AnimatedButton" to="." method="_on_stuff_box_btn_pressed"]

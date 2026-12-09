@@ -8,17 +8,22 @@
 [ext_resource type="Texture2D" uid="uid://dnypi11ibicop" path="res://Game_Name/Assets/Visual/Hand/Holding/0000.png0004.png" id="5_0wr60"]
 [ext_resource type="Texture2D" uid="uid://3ekndfsbafyh" path="res://Game_Name/Assets/Visual/Hand/Idle/0000.png" id="6_51xee"]
 [ext_resource type="Texture2D" uid="uid://dt820sugoiysm" path="res://Game_Name/Assets/Visual/Hand/Idle/0001.png" id="7_46djk"]
-[ext_resource type="Texture2D" uid="uid://dn0f0oapfi3p6" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Clicking/0000.png" id="7_nfe7m"]
+[ext_resource type="Texture2D" uid="uid://dn0f0oapfi3p6" path="res://Game_Name/Assets/Visual/Hand/Hovering/0000.png" id="7_nfe7m"]
 [ext_resource type="Texture2D" uid="uid://clekmq5750nn8" path="res://Game_Name/Assets/Visual/Hand/Idle/0002.png" id="8_nfe7m"]
-[ext_resource type="Texture2D" uid="uid://cbdmilcyacqhw" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Clicking/0001.png" id="8_pscjc"]
-[ext_resource type="Texture2D" uid="uid://vwyp5h68d7u5" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Clicking/0002.png" id="9_0eui2"]
+[ext_resource type="Texture2D" uid="uid://cbdmilcyacqhw" path="res://Game_Name/Assets/Visual/Hand/Hovering/0001.png" id="8_pscjc"]
+[ext_resource type="Texture2D" uid="uid://vwyp5h68d7u5" path="res://Game_Name/Assets/Visual/Hand/Hovering/0002.png" id="9_0eui2"]
 [ext_resource type="Texture2D" uid="uid://bat67r62jniud" path="res://Game_Name/Assets/Visual/Hand/Idle/0003.png" id="9_pscjc"]
 [ext_resource type="Texture2D" uid="uid://x4pk57upev6c" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Holding/0000.png" id="10_0eui2"]
-[ext_resource type="Texture2D" uid="uid://55gobn0rfx2r" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Clicking/0003.png" id="10_2aeh2"]
+[ext_resource type="Texture2D" uid="uid://55gobn0rfx2r" path="res://Game_Name/Assets/Visual/Hand/Hovering/0003.png" id="10_2aeh2"]
 [ext_resource type="Texture2D" uid="uid://o31nu2u643ne" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Holding/0001.png" id="11_2aeh2"]
-[ext_resource type="Texture2D" uid="uid://dbhwjs8i2slww" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Clicking/0004.png" id="11_i48im"]
+[ext_resource type="Texture2D" uid="uid://dbhwjs8i2slww" path="res://Game_Name/Assets/Visual/Hand/Hovering/0004.png" id="11_i48im"]
 [ext_resource type="Texture2D" uid="uid://cydcgtgdnfyts" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Holding/0002.png" id="12_i48im"]
 [ext_resource type="Texture2D" uid="uid://dm466a7q3lf1i" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Holding/0003.png" id="13_bs0v1"]
+[ext_resource type="Texture2D" uid="uid://cwipd4h8yehta" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Hovering/point0000.png" id="20_i48im"]
+[ext_resource type="Texture2D" uid="uid://cet8ov7yihebl" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Hovering/point0001.png" id="21_bs0v1"]
+[ext_resource type="Texture2D" uid="uid://brglnyukebi4s" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Hovering/point0002.png" id="22_3q04p"]
+[ext_resource type="Texture2D" uid="uid://do68c8t50kdy1" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Hovering/point0003.png" id="23_km1fq"]
+[ext_resource type="Texture2D" uid="uid://d0eij2pcoagdn" path="res://Game_Name/Assets/Visual/Hand/Idle_to_Hovering/point0004.png" id="24_hws0o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7562k"]
 atlas = ExtResource("1_o5acb")
@@ -131,11 +136,6 @@ animations = [{
 "name": &"Idle",
 "speed": 5.0
 }, {
-"frames": [],
-"loop": 1,
-"name": &"Idle_to_Clicking",
-"speed": 5.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gm0vd")
@@ -149,14 +149,35 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rrqlj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Idle_to_Holding",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_i48im")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_bs0v1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_3q04p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_km1fq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_hws0o")
+}],
+"loop": 0,
+"name": &"Idle_to_Hovering",
 "speed": 5.0
 }]
 
 [sub_resource type="Animation" id="Animation_0ohi1"]
 resource_name = "Holding"
 length = 0.8333333
+loop_mode = 1
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -242,10 +263,6 @@ tracks/1/keys = {
 "values": [0, 1, 2, 3]
 }
 
-[sub_resource type="Animation" id="Animation_vayil"]
-resource_name = "Idle_to_Click"
-step = 0.041666668
-
 [sub_resource type="Animation" id="Animation_0imxe"]
 resource_name = "Idle_to_Holding"
 length = 0.16666667
@@ -275,6 +292,35 @@ tracks/1/keys = {
 "values": [0, 1, 2, 3]
 }
 
+[sub_resource type="Animation" id="Animation_vayil"]
+resource_name = "Idle_to_Hovering"
+length = 0.20833333
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Idle_to_Hovering"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.125, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
 [sub_resource type="Animation" id="Animation_gm0vd"]
 length = 0.001
 tracks/0/type = "value"
@@ -295,22 +341,19 @@ _data = {
 &"Holding": SubResource("Animation_0ohi1"),
 &"Hovering": SubResource("Animation_bs0v1"),
 &"Idle": SubResource("Animation_j50mt"),
-&"Idle_to_Click": SubResource("Animation_vayil"),
 &"Idle_to_Holding": SubResource("Animation_0imxe"),
+&"Idle_to_Hovering": SubResource("Animation_vayil"),
 &"RESET": SubResource("Animation_gm0vd")
 }
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j50mt"]
 animation = &"Holding"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3q04p"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_i48im"]
 animation = &"Hovering"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_prdoe"]
 animation = &"Idle"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_km1fq"]
-animation = &"Idle_to_Click"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0ohi1"]
 animation = &"Idle_to_Holding"
@@ -318,6 +361,12 @@ animation = &"Idle_to_Holding"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gm0vd"]
 animation = &"Idle_to_Holding"
 play_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3q04p"]
+animation = &"Idle_to_Hovering"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bs0v1"]
+animation = &"Idle_to_Hovering"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0imxe"]
 advance_mode = 2
@@ -338,31 +387,40 @@ advance_expression = "!picking_up"
 switch_mode = 2
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hws0o"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_km1fq"]
 advance_mode = 2
 advance_expression = "hovering"
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hskg8"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hws0o"]
+switch_mode = 2
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1w65e"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hskg8"]
 advance_mode = 2
 advance_expression = "!hovering"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i48im"]
+switch_mode = 2
+advance_mode = 2
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hws0o"]
 states/Holding/node = SubResource("AnimationNodeAnimation_j50mt")
-states/Holding/position = Vector2(576, 69)
-states/Hovering/node = SubResource("AnimationNodeAnimation_3q04p")
-states/Hovering/position = Vector2(548, 250)
+states/Holding/position = Vector2(505, 161)
+states/Hovering/node = SubResource("AnimationNodeAnimation_i48im")
+states/Hovering/position = Vector2(219.1094, 414.9414)
 states/Idle/node = SubResource("AnimationNodeAnimation_prdoe")
-states/Idle/position = Vector2(321, 162)
-states/Idle_to_Click/node = SubResource("AnimationNodeAnimation_km1fq")
-states/Idle_to_Click/position = Vector2(305, 250)
+states/Idle/position = Vector2(250, 254)
 states/Idle_to_Holding/node = SubResource("AnimationNodeAnimation_0ohi1")
-states/Idle_to_Holding/position = Vector2(392, 42)
+states/Idle_to_Holding/position = Vector2(321, 134)
 states/Idle_to_Holding_backwards/node = SubResource("AnimationNodeAnimation_gm0vd")
-states/Idle_to_Holding_backwards/position = Vector2(582, 171)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_0imxe"), "Idle", "Idle_to_Holding", SubResource("AnimationNodeStateMachineTransition_gm0vd"), "Idle_to_Holding", "Holding", SubResource("AnimationNodeStateMachineTransition_vayil"), "Holding", "Idle_to_Holding_backwards", SubResource("AnimationNodeStateMachineTransition_7562k"), "Idle_to_Holding_backwards", "Idle", SubResource("AnimationNodeStateMachineTransition_uqccu"), "Idle", "Idle_to_Click", SubResource("AnimationNodeStateMachineTransition_hws0o"), "Idle_to_Click", "Hovering", SubResource("AnimationNodeStateMachineTransition_hskg8"), "Hovering", "Idle", SubResource("AnimationNodeStateMachineTransition_1w65e")]
+states/Idle_to_Holding_backwards/position = Vector2(511, 263)
+states/Idle_to_Hovering/node = SubResource("AnimationNodeAnimation_3q04p")
+states/Idle_to_Hovering/position = Vector2(-1.8905945, 351.9414)
+states/Idle_to_Hovering_backwards/node = SubResource("AnimationNodeAnimation_bs0v1")
+states/Idle_to_Hovering_backwards/position = Vector2(370, 340.9414)
+states/Start/position = Vector2(63, 182)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_0imxe"), "Idle", "Idle_to_Holding", SubResource("AnimationNodeStateMachineTransition_gm0vd"), "Idle_to_Holding", "Holding", SubResource("AnimationNodeStateMachineTransition_vayil"), "Holding", "Idle_to_Holding_backwards", SubResource("AnimationNodeStateMachineTransition_7562k"), "Idle_to_Holding_backwards", "Idle", SubResource("AnimationNodeStateMachineTransition_uqccu"), "Idle", "Idle_to_Hovering", SubResource("AnimationNodeStateMachineTransition_km1fq"), "Idle_to_Hovering", "Hovering", SubResource("AnimationNodeStateMachineTransition_hws0o"), "Hovering", "Idle_to_Hovering_backwards", SubResource("AnimationNodeStateMachineTransition_hskg8"), "Idle_to_Hovering_backwards", "Idle", SubResource("AnimationNodeStateMachineTransition_i48im")]
+graph_offset = Vector2(-254.8906, 25.941418)
 
 [node name="PlayerHandRender" type="Node2D" unique_id=1081241945 node_paths=PackedStringArray("animation_tree")]
 script = ExtResource("1_1qs8x")
@@ -372,7 +430,7 @@ animation_tree = NodePath("AnimationTree")
 position = Vector2(-4.6899986, -6.3600006)
 scale = Vector2(0.445, 0.445)
 sprite_frames = SubResource("SpriteFrames_3q04p")
-animation = &"Idle"
+animation = &"Idle_to_Hovering"
 frame = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=75187196]
