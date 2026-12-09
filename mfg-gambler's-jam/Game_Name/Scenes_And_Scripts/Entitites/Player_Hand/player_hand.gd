@@ -2,17 +2,14 @@ extends Area2D
 
 @export var hand_render_pos_marker: Marker2D
 @export var picking_up := false
-@export var hovering := false # NÃO SEI COMO FAZER ESSA P#RR4 MUDAR. Fiz com que todos os botões interagíveis que permitem a mudança dessa variável estejam no grupo global "hover_buttons", ai eu to pegando esses botões, conectando um sinal e ai sim trocando o hovering.
+@export var hovering := false
 var objects_in_area := []
 
 #====================================================================================================================#
 
 func _ready() -> void:
-	for btn in get_tree().get_nodes_in_group("hover_buttons"):
-		if btn is BaseButton:
-			btn.mouse_entered.connect(_on_mouse_entered_btn)
-			btn.mouse_exited.connect(_on_mouse_exited_btn)
-
+	SignalBus.connect("player_hand_hover_on", _on_mouse_entered_btn)
+	SignalBus.connect("player_hand_hover_off", _on_mouse_exited_btn)
 
 func _physics_process(delta: float) -> void:
 	_update_position()
@@ -44,12 +41,12 @@ func _get_intended_relative_render_position() -> Vector2:
 
 
 func _on_mouse_entered_btn() -> void:
-	print("fah")
 	hovering = true
 
 func _on_mouse_exited_btn() -> void:
-	print("not fah")
-	hovering = false
+	#delay the anim so it doesn't change on a quick motion
+	hovering = false	
+
 
 
 func _on_body_entered(body: Node2D) -> void:

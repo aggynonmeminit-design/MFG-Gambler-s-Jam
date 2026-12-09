@@ -184,7 +184,7 @@ animation_tree = NodePath("AnimationTree")
 position = Vector2(-3.8146973e-06, -27.000011)
 scale = Vector2(0.44, 0.44)
 sprite_frames = SubResource("SpriteFrames_3q04p")
-animation = &"Idle"
+animation = &"Idle_to_Hovering"
 frame = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=75187196]

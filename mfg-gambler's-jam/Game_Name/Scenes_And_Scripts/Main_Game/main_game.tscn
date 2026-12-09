@@ -61,6 +61,7 @@ visible = false
 
 [node name="StuffScreenPos" type="Marker2D" parent="HudLayer" unique_id=1531670326]
 position = Vector2(6000, -3000)
+gizmo_extents = 1550.0
 
 [node name="PlayerHandLayer" type="CanvasLayer" parent="." unique_id=1916145962]
 layer = 2

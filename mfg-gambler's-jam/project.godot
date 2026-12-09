@@ -55,7 +55,6 @@ folder_colors={
 [global_group]
 
 "Safe Ground"="Stable Ground where Kick can kick"
-hover_buttons="Grupo de botões que, quando o mouse fica em cima, permite a mudança da animação de \"player_hand_render\"."
 
 [input]
 

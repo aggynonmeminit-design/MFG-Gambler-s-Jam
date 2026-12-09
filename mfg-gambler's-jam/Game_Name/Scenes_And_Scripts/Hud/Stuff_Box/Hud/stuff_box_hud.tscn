@@ -161,7 +161,7 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 30
 
-[node name="AnimatedButton" type="Button" parent="MarginContainer/MarginContainer" unique_id=580636535 groups=["hover_buttons"]]
+[node name="AnimatedButton" type="Button" parent="MarginContainer/MarginContainer" unique_id=580636535]
 layout_mode = 2
 icon = ExtResource("3_odli1")
 flat = true

@@ -22,5 +22,5 @@ func generate_buttons() -> void:
 		button.add_theme_font_size_override("", 36)
 		button.text = i
 		button.connect("pressed", level_selection._on_button_pressed.bind(button.text))
-		
+		button.add_to_group("hover_buttons")
 		add_child(button)
