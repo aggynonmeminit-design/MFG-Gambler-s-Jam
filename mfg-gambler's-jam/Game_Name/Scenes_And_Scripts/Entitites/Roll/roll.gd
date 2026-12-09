@@ -9,6 +9,7 @@ var current_speed_multiplier  := 1
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
 @export var anim: AnimationPlayer
 @export var anim_sprite: AnimatedSprite2D 
+@export var animation_tree: AnimationTree
 
 @export var SpeedVariations : Dictionary = {
 	"Zero"          : Vector2.ZERO,
@@ -27,6 +28,15 @@ const HOVER_TIME := 0.3
 const SQUASH_TIME := 0.2
 var _tween: Tween = null
 
+@export var paused := false :
+	set(value):
+		freeze = value
+		animation_tree.active = !value
+		#fazer animation_tree voltar para o frame atual da animação
+		if !value:
+			linear_velocity = saved_velocity
+
+var saved_velocity : Vector2
 #===================================================================================================
 
 func _ready() -> void:
@@ -34,6 +44,19 @@ func _ready() -> void:
 	if Global.main_game.current_level == null: return
 	else: 
 		self.global_position = Global.main_game.current_level.roll_spawn_pos
+	
+	SignalBus.connect("pause_game", _handle_pause)
+
+
+func _handle_pause(pause: bool) -> void:
+	if pause:
+		_save_current_speed_vector()
+	paused = pause
+
+
+func _save_current_speed_vector() -> void:
+	saved_velocity = linear_velocity
+
 
 
 func _juicy_kick():
@@ -43,6 +66,7 @@ func _juicy_kick():
 
 
 func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
+	
 	linear_velocity = Vector2.ZERO
 	
 	if current_speed_variation != "Zero" and !playing_plin:

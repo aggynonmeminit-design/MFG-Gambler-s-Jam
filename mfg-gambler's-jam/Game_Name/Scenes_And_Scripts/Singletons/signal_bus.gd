@@ -9,3 +9,5 @@ signal shake_camera
 #PlayerHand
 signal player_hand_hover_on
 signal player_hand_hover_off
+
+signal pause_game
