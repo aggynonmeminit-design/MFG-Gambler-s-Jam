@@ -32,7 +32,6 @@ func _on_los_Roll_entered(new_body: Roll) -> void:
 	
 	await anim_player.animation_finished
 	if body == null:
-		push_error("AirKick's 'body' is null")
 		return
 	
 	if body.has_method("_get_kicked") == false:
