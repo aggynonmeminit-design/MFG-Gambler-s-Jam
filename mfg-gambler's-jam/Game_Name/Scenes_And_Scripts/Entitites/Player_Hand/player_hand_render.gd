@@ -16,5 +16,5 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	global_position = get_global_mouse_position() + actual_hand._get_intended_relative_render_position()
+	global_position = get_global_mouse_position()
 	
