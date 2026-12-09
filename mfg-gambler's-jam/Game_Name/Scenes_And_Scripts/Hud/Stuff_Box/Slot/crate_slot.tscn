@@ -49,7 +49,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="AnimatedButton" type="Button" parent="MarginContainer" unique_id=534213836 groups=["hover_buttons"]]
+[node name="AnimatedButton" type="Button" parent="MarginContainer" unique_id=534213836]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

@@ -5,7 +5,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_y06iy"]
 radius = 37.553295
 
-[node name="PlayerHand" type="Area2D" unique_id=588024415 groups=["hover_buttons"]]
+[node name="PlayerHand" type="Area2D" unique_id=588024415]
 top_level = true
 collision_layer = 16
 collision_mask = 16
