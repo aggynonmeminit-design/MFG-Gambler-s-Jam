@@ -10,12 +10,10 @@ top_level = true
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_p1whe")
-hand_render_pos_marker = NodePath("HandRenderPosMarker")
+hand_render_pos_marker = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1757081805]
 shape = SubResource("CircleShape2D_y06iy")
-
-[node name="HandRenderPosMarker" type="Marker2D" parent="." unique_id=1293914514]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

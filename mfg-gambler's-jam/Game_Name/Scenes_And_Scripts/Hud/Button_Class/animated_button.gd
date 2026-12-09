@@ -1,17 +1,20 @@
 extends Button
 class_name AnimatedButton
 
-@export var REST_SCALE := Vector2.ONE
-@export var HOVER_SCALE := Vector2(1.1, 1.1)
-@export var SQUASH_SCALE := Vector2(1.15, 0.9)
+@export var is_hoverable  : bool = true
+@export var REST_SCALE    := Vector2.ONE
+@export var HOVER_SCALE   := Vector2(1.1, 1.1)
+@export var SQUASH_SCALE  := Vector2(1.15, 0.9)
 
-@export var HOVER_TIME := 0.2
-@export var SQUASH_TIME := 0.1
+@export var HOVER_TIME    := 0.2
+@export var SQUASH_TIME   := 0.1
 var _tween: Tween = null
 
 #===============================================================================================================#
 
 func _ready() -> void:
+	if is_hoverable == true:
+		self.add_to_group("hover_buttons")
 	offset_transform_enabled = true 
 	mouse_entered.connect(_on_anim_button_mouse_entered)
 	mouse_exited.connect(_on_anim_button_mouse_exited)

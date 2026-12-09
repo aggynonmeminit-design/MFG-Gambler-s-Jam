@@ -2,8 +2,11 @@ extends Control
 
 const STUFF_SCREEN = preload("uid://dhu7mtj1b4cva")
 var stuff_screen_pos: Marker2D
-
+@export var anim : AnimationPlayer
 #=======================================================================================================================#
+
+func _ready() -> void:
+	anim.play("Pop_up")
 
 func _generate_stuff_screen() -> void:
 	stuff_screen_pos = Global.main_game.stuff_screen_pos
@@ -23,4 +26,5 @@ func _generate_stuff_screen() -> void:
 
 
 func _on_stuff_box_btn_pressed() -> void:
+	anim.play_backwards("Pop_up")
 	_generate_stuff_screen()
