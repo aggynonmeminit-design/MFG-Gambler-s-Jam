@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dhu7mtj1b4cva"]
+
+[ext_resource type="Script" uid="uid://bkckou315ns5n" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Stuff_Screen/stuff_screen.gd" id="1_3q7th"]
+[ext_resource type="Texture2D" uid="uid://d2n6fffi1jxe7" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box_birdview.png" id="1_eelt3"]
+
+[node name="StuffScreen" type="Control" unique_id=1720677513]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3q7th")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=406341710]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_eelt3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Main_Container" type="MarginContainer" parent="TextureRect" unique_id=1719908594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 500
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 500
+theme_override_constants/margin_bottom = 200

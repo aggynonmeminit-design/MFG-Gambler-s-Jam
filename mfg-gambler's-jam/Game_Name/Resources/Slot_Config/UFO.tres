@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SlotConfig" format=3 uid="uid://bdbc424oaji77"]
+
+[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="1_38yj2"]
+[ext_resource type="Script" uid="uid://durxms17reopg" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Slot/Slot_Config/SlotConfig.gd" id="1_jdym6"]
+[ext_resource type="PackedScene" uid="uid://bypr145f3jcgb" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/UFO/ufo.tscn" id="3_pnahq"]
+
+[resource]
+script = ExtResource("1_jdym6")
+icon = ExtResource("1_38yj2")
+thing = ExtResource("3_pnahq")
+metadata/_custom_type_script = "uid://durxms17reopg"

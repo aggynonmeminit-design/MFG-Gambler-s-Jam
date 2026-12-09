@@ -11,6 +11,8 @@ var shake_time_speed  : float = 20.0
 
 var noise = FastNoiseLite.new()
 
+#==========================================================================================================#
+
 func _ready() -> void:
 	SignalBus.connect("shake_camera", _screen_shake)
 

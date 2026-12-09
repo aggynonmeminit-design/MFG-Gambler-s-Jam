@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="2_kqaig"]
 [ext_resource type="PackedScene" uid="uid://b5gq137rf143v" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Air_Kick/air_kick.tscn" id="5_icxqb"]
 [ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="5_nh5af"]
-[ext_resource type="PackedScene" uid="uid://5yieeta8ipj6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.tscn" id="6_3ancv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eudtp"]
 size = Vector2(500, 50)
@@ -55,9 +54,6 @@ texture = ExtResource("2_kqaig")
 
 [node name="Flag" parent="." unique_id=1804851373 instance=ExtResource("5_nh5af")]
 position = Vector2(1823, 466)
-
-[node name="PlayerHand" parent="." unique_id=1270751893 instance=ExtResource("6_3ancv")]
-position = Vector2(-804, 268)
 
 [node name="KickSpawner" type="Marker2D" parent="." unique_id=1619889880]
 position = Vector2(-30, 500)
