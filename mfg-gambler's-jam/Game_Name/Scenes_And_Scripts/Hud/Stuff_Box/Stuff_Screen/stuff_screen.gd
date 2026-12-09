@@ -1,5 +1,7 @@
 extends Control
 
+
+var slot_placement_markers : Array = []
 @onready var main_container: MarginContainer = $TextureRect/Main_Container
 var slot_config_array : Array = ["c", 1]
 
@@ -10,7 +12,7 @@ func _ready() -> void:
 	
 	for i in range(0, _get_first_int_index(slot_config_array), 1):
 		_generate_slot_from_config(i)
-
+	
 
 
 func _generate_slot_from_config(current_array_reference : int) -> void:
