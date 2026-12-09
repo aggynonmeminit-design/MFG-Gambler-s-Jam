@@ -13,10 +13,6 @@ var _tween: Tween = null
 #===================================================================================================
 
 func _ready() -> void:
-	print("mah")
-	if is_hoverable == true:
-		print("butt")
-		self.add_to_group("hover_buttons", true)
 	offset_transform_enabled = true 
 	mouse_entered.connect(_on_anim_button_mouse_entered)
 	mouse_exited.connect(_on_anim_button_mouse_exited)

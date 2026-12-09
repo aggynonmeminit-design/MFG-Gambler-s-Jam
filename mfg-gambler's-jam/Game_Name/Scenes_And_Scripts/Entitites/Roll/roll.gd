@@ -105,4 +105,3 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 func _on_roll_collide(body: Node2D) -> void:
 	anim_sprite.look_at(collision_normal)
 	_get_kicked(current_speed_variation, collision_normal.normalized())
-	print(collision_normal, collision_normal.normalized())

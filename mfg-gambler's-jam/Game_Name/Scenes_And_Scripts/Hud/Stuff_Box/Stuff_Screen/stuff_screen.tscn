@@ -2,12 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bkckou315ns5n" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Stuff_Screen/stuff_screen.gd" id="1_3q7th"]
 [ext_resource type="Texture2D" uid="uid://d2n6fffi1jxe7" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box_birdview.png" id="1_eelt3"]
-[ext_resource type="Script" uid="uid://dkvfs5trodmly" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Stuff_Screen/slot_placement.gd" id="3_7dwy8"]
 
 [node name="StuffScreenLayer" type="CanvasLayer" unique_id=221732259]
 follow_viewport_enabled = true
 
-[node name="StuffScreen" type="Control" parent="." unique_id=1720677513 node_paths=PackedStringArray("main_container")]
+[node name="StuffScreen" type="Control" parent="." unique_id=1720677513 node_paths=PackedStringArray("main_container", "slot_placement_markers_node")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,6 +17,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_3q7th")
 main_container = NodePath("TextureRect/Main_Container")
+slot_placement_markers_node = NodePath("SlotPlacementMarkers")
 
 [node name="TextureRect" type="TextureRect" parent="StuffScreen" unique_id=406341710]
 self_modulate = Color(0.6344386, 0.54652745, 0.47944844, 1)
@@ -45,67 +45,49 @@ theme_override_constants/margin_bottom = 200
 
 [node name="SlotPlacementMarkers" type="Node2D" parent="StuffScreen" unique_id=396910569]
 
-[node name="SlotPlacementMarker" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=1108282065 node_paths=PackedStringArray("stuff_screen")]
+[node name="SlotPlacementMarker" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=1108282065]
 position = Vector2(594, 342)
 rotation = 0.5235988
 gizmo_extents = 196.9
-script = ExtResource("3_7dwy8")
-stuff_screen = NodePath("../..")
 
-[node name="SlotPlacementMarker2" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=1622526489 node_paths=PackedStringArray("stuff_screen")]
+[node name="SlotPlacementMarker2" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=1622526489]
 position = Vector2(688, 559)
 rotation = -0.5235988
 gizmo_extents = 196.9
-script = ExtResource("3_7dwy8")
-stuff_screen = NodePath("../..")
 
-[node name="SlotPlacementMarker3" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=919567954 node_paths=PackedStringArray("stuff_screen")]
+[node name="SlotPlacementMarker3" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=919567954]
 position = Vector2(591, 717)
 rotation = 0.64053583
 scale = Vector2(0.99999994, 0.99999994)
 gizmo_extents = 196.9
-script = ExtResource("3_7dwy8")
-stuff_screen = NodePath("../..")
 
-[node name="SlotPlacementMarker4" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=627570421 node_paths=PackedStringArray("stuff_screen")]
+[node name="SlotPlacementMarker4" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=627570421]
 position = Vector2(831.99994, 432.00003)
 rotation = -0.5724679
 gizmo_extents = 196.9
-script = ExtResource("3_7dwy8")
-stuff_screen = NodePath("../..")
 
-[node name="SlotPlacementMarker5" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=1563254730 node_paths=PackedStringArray("stuff_screen")]
+[node name="SlotPlacementMarker5" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=1563254730]
 position = Vector2(990.00006, 555.00006)
 rotation = 0.42760566
 gizmo_extents = 196.9
-script = ExtResource("3_7dwy8")
-stuff_screen = NodePath("../..")
 
-[node name="SlotPlacementMarker6" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=371191748 node_paths=PackedStringArray("stuff_screen")]
+[node name="SlotPlacementMarker6" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=371191748]
 position = Vector2(836, 701)
 rotation = -0.2268928
 gizmo_extents = 196.9
-script = ExtResource("3_7dwy8")
-stuff_screen = NodePath("../..")
 
-[node name="SlotPlacementMarker7" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=645622588 node_paths=PackedStringArray("stuff_screen")]
+[node name="SlotPlacementMarker7" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=645622588]
 position = Vector2(1159, 720.00006)
 rotation = 0.23911011
 scale = Vector2(0.99999994, 0.99999994)
 gizmo_extents = 196.9
-script = ExtResource("3_7dwy8")
-stuff_screen = NodePath("../..")
 
-[node name="SlotPlacementMarker8" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=2014890970 node_paths=PackedStringArray("stuff_screen")]
+[node name="SlotPlacementMarker8" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=2014890970]
 position = Vector2(1093, 392.00003)
 rotation = 0.13439035
 gizmo_extents = 196.9
-script = ExtResource("3_7dwy8")
-stuff_screen = NodePath("../..")
 
-[node name="SlotPlacementMarker9" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=2064838962 node_paths=PackedStringArray("stuff_screen")]
+[node name="SlotPlacementMarker9" type="Marker2D" parent="StuffScreen/SlotPlacementMarkers" unique_id=2064838962]
 position = Vector2(1305, 482)
 rotation = -0.09773844
 gizmo_extents = 196.9
-script = ExtResource("3_7dwy8")
-stuff_screen = NodePath("../..")

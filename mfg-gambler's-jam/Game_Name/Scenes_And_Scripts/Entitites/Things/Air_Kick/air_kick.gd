@@ -41,16 +41,19 @@ func _on_los_Roll_entered(new_body: Roll) -> void:
 	body._get_kicked("Fast", ray_cast.target_position.normalized())
 	wait_to_activate = true
 	body = null
+	_play_in_waiting_post_kick()
 	await get_tree().create_timer(2).timeout
 	wait_to_activate = false
-
+	
 func _physics_process(delta: float) -> void:
 	marker_2d.position = ray_cast.target_position
 	if body != null:
 		_move_body_to_target_pos(delta)
 	pass
-
-
+	
+func _play_in_waiting_post_kick() -> void:
+	await get_tree().create_timer(0.3).timeout
+	anim_player.play("In Waiting")
 func _move_body_to_target_pos(delta : float) -> void:
 	var target = marker_2d.global_position
 	if body.global_position != target:
