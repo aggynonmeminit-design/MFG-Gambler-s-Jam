@@ -11,8 +11,9 @@ var body : Roll
 var wait_to_activate := false
 signal body_is_in_target_pos
 
+#========================================================================================================================#
+
 func _ready() -> void:
-	
 	anim_player.play("In Waiting")
 
 func _on_los_Roll_entered(new_body: Roll) -> void:

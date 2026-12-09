@@ -20,10 +20,12 @@ class_name MainGame
 @export var pause_root         : Control
 @export var transition_layer   : CanvasLayer
 @export var transition_root    : Control
+@export var pause_btn          : Button
 @export_category("Values")
 @export_subgroup("Level")
 @export var current_level      : Level = null
 @export var current_level_str  : String = ""
+
 
 const STUFF_BOX_HUD = preload("uid://eon8t1dq4i2x")
 const ROLL = preload("uid://dti2g14gybgvl")
@@ -37,6 +39,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 func _load_level(new_level_name: String = "Debug Level") -> void:
+	pause_btn.show()
 	var new_level_pckd_scene : PackedScene = Lists.Levels.get(new_level_name)
 	var new_level := new_level_pckd_scene.instantiate()
 	if new_level == null:
@@ -55,5 +58,3 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 	if !new_level.instantiate_stuff_box_hud == null:
 		var stuff_box_hud_ins := STUFF_BOX_HUD.instantiate()
 		hud_layer.add_child(stuff_box_hud_ins)
-		
-		

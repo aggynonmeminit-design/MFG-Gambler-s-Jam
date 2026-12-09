@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cydcgtgdnfyts"
-path="res://.godot/imported/0002.png-860d8d5cb32e719b388b0233eeec9c2d.ctex"
+path="res://.godot/imported/0002.png-9c8144bf8f4f3f07b53eb031de1b841a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game_Name/Assets/Visual/Hand/Idle_to_holding/0002.png"
-dest_files=["res://.godot/imported/0002.png-860d8d5cb32e719b388b0233eeec9c2d.ctex"]
+source_file="res://Game_Name/Assets/Visual/Hand/Idle_to_Holding/0002.png"
+dest_files=["res://.godot/imported/0002.png-9c8144bf8f4f3f07b53eb031de1b841a.ctex"]
 
 [params]
 
