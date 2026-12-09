@@ -8,11 +8,12 @@ var objects_in_area := []
 #====================================================================================================================#
 
 func _ready() -> void:
-	for btn in get_tree().get_nodes_in_group("hover_buttons"):
-		if btn is BaseButton:
-			btn.mouse_entered.connect(_on_mouse_entered_btn)
-			btn.mouse_exited.connect(_on_mouse_exited_btn)
-
+	#for btn in get_tree().get_nodes_in_group("hover_buttons"):
+		#if btn is BaseButton:
+			#btn.mouse_entered.connect(_on_mouse_entered_btn)
+			#btn.mouse_exited.connect(_on_mouse_exited_btn)
+	SignalBus.connect("player_hand_hover_on", _on_mouse_entered_btn)
+	SignalBus.connect("player_hand_hover_off", _on_mouse_exited_btn)
 
 func _physics_process(delta: float) -> void:
 	_update_position()

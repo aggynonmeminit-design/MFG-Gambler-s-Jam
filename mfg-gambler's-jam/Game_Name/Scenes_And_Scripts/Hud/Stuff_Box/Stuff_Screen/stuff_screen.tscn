@@ -7,7 +7,7 @@
 [node name="StuffScreenLayer" type="CanvasLayer" unique_id=221732259]
 follow_viewport_enabled = true
 
-[node name="StuffScreen" type="Control" parent="." unique_id=1720677513]
+[node name="StuffScreen" type="Control" parent="." unique_id=1720677513 node_paths=PackedStringArray("main_container")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,6 +17,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_3q7th")
+main_container = NodePath("TextureRect/Main_Container")
 
 [node name="TextureRect" type="TextureRect" parent="StuffScreen" unique_id=406341710]
 self_modulate = Color(0.6344386, 0.54652745, 0.47944844, 1)

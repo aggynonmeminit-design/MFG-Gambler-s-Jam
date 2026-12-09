@@ -1,10 +1,11 @@
 extends Control
 class_name Slot
 
-var animated_button: AnimatedButton
-var marker: Control
-var bg: TextureRect
-
+@export var animated_button  : AnimatedButton
+@export var marker           : Control
+@export var bg               : TextureRect
+@export var margin_container : MarginContainer
+@export var amount_tag       : Label
 #=======================================================================================================================#
 
 func _set_button_icon(texture : Texture = preload("uid://cjxc4rk0k14xt")) -> void:

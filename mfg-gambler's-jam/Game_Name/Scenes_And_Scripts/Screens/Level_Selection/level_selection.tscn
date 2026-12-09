@@ -49,7 +49,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 32
 script = ExtResource("2_yl0s3")
 
-[node name="Level1" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=1281259310]
+[node name="Level1" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=390838525 groups=["hover_buttons"]]
 custom_minimum_size = Vector2(480, 160)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -59,7 +59,7 @@ text = "Level1"
 script = ExtResource("3_h6fey")
 metadata/_custom_type_script = "uid://w5g33klujkap"
 
-[node name="Return" type="Button" parent="MarginContainer" unique_id=779921936]
+[node name="Return" type="Button" parent="MarginContainer" unique_id=1659448205 groups=["hover_buttons"]]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 0

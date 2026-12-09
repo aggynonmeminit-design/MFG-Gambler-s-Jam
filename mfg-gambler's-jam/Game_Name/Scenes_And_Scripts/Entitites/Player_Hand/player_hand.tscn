@@ -5,12 +5,11 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_y06iy"]
 radius = 37.553295
 
-[node name="PlayerHand" type="Area2D" unique_id=588024415 node_paths=PackedStringArray("hand_render_pos_marker") groups=["hover_buttons"]]
+[node name="PlayerHand" type="Area2D" unique_id=588024415 groups=["hover_buttons"]]
 top_level = true
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_p1whe")
-hand_render_pos_marker = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1757081805]
 shape = SubResource("CircleShape2D_y06iy")
