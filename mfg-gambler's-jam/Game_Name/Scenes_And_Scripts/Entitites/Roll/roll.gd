@@ -66,12 +66,12 @@ func _juicy_kick():
 
 
 func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
-	
 	linear_velocity = Vector2.ZERO
 	
 	if current_speed_variation != "Zero" and !playing_plin:
 		AudioHandler.handle_stream_creation(self, Lists.SFX.get("Plin"))
 		playing_plin = true
+		animation_tree.set_deferred("parameters/conditions/parry", true)
 		
 	await get_tree().create_timer(0.2).timeout
 	
@@ -81,6 +81,7 @@ func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 		_juicy_kick()
 	
 	playing_plin = false
+	animation_tree.set_deferred("parameters/conditions/parry", false)
 	
 	current_speed_variation = kick_speed
 	
