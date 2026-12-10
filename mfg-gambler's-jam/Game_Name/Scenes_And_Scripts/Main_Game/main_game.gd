@@ -13,6 +13,7 @@ class_name MainGame
 @export var effect_root        : Node2D
 @export var camera2D           : Camera2D
 @export var stuff_screen_pos   : Marker2D
+@export var main_screen_pos    : Marker2D
 @export_subgroup("Canvas")
 @export var hud_layer          : CanvasLayer
 #@export var hud_root          : Control

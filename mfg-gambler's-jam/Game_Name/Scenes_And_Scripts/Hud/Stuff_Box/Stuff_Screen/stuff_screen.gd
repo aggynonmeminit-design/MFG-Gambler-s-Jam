@@ -31,14 +31,14 @@ func _ready() -> void:
 
 	for i in range(0, _get_first_int_index(slot_config_array), 1):
 		_generate_slot_from_config(i)
-	
 
-	
+
 
 func _generate_slot_from_config(current_array_reference : int) -> void:
 	#===============#
 	#===== VAR =====#
 	#===============#
+	var control_for_transform_purposes := Control.new()
 	var slot_config  : SlotConfig = slot_config_array[current_array_reference]
 	var thing_amount : int = slot_config_array[_get_first_int_index(slot_config_array) + current_array_reference]
 	
@@ -55,16 +55,28 @@ func _generate_slot_from_config(current_array_reference : int) -> void:
 	slot.amount_tag.text = str("X", thing_amount)
 	slot.amount_tag.add_theme_font_size_override("", 32)
 	
-	main_container.add_child(slot)
-	var placement_idx = randi_range(0, slot_placement_marker_positions_left.size() -1)
-	if placement_idx <= 0:
+	control_for_transform_purposes.set_anchors_preset(Control.PRESET_CENTER)# QUAL ANCHOR FUNCIONA??? NENHUMA PQPQPQPQPQQP
+	control_for_transform_purposes.add_child(slot)
+	main_container.add_child(control_for_transform_purposes)
+	
+	
+	if slot_placement_marker_positions_left.is_empty():
+		push_error("No positions found!")
+		return
+	
+	var placement_idx = randi_range(0, slot_placement_marker_positions_left.size() - 1)
+	
+	if placement_idx < 0:
 		push_error("shiiiiiiit, that ain't right, for surrrreeeeeee....")
 		return
+	
 	slot.global_position = slot_placement_marker_positions_left[placement_idx]
 	slot.rotation        = slot_placement_marker_rotations_left[placement_idx]
 	
-	slot_placement_marker_positions_left.erase(slot_placement_marker_positions_left[placement_idx])
-	slot_placement_marker_rotations_left.erase(slot_placement_marker_rotations_left[placement_idx])
+	slot_placement_marker_positions_left.remove_at(placement_idx)
+	slot_placement_marker_rotations_left.remove_at(placement_idx)
+
+
 
 func _get_first_int_index(array: Array) -> int:
 	for i in array:

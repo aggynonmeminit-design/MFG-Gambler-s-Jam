@@ -7,83 +7,76 @@
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6oh7o"]
 load_path = "res://.godot/imported/Roll_Sleep1.png-3105a9cfe33e924fb9b5aca9e6286d70.ctex"
 
-[node name="StuffBoxSlot" type="Control" unique_id=1808212697 node_paths=PackedStringArray("animated_button", "marker", "bg", "margin_container", "amount_tag")]
+[node name="StuffBoxSlot" type="Control" unique_id=1808212697 node_paths=PackedStringArray("animated_button", "marker", "bg", "margin_container", "amount_tag", "stuff_box_slot")]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 3
-anchor_right = 0.06666667
-anchor_bottom = 0.11851852
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 128.0
 size_flags_horizontal = 6
 size_flags_vertical = 6
 script = ExtResource("1_26jxi")
-animated_button = NodePath("MarginContainer/AnimatedButton")
-marker = NodePath("MarginContainer/Marker")
+animated_button = NodePath("AnimatedButton")
+marker = NodePath("Marker")
 bg = NodePath("Icon")
-margin_container = NodePath("MarginContainer")
+margin_container = NodePath("")
 amount_tag = NodePath("AmountTag")
-metadata/_edit_use_anchors_ = true
+stuff_box_slot = NodePath(".")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=655665356]
 custom_minimum_size = Vector2(128, 128)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -64.0
-offset_top = -64.0
-offset_right = 64.0
-offset_bottom = 64.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_03rw8")
-expand_mode = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=347914503]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("1_03rw8")
+expand_mode = 1
 
-[node name="AnimatedButton" type="Button" parent="MarginContainer" unique_id=534213836]
-layout_mode = 2
+[node name="AnimatedButton" type="Button" parent="." unique_id=534213836]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.8, 0.8)
 icon = SubResource("CompressedTexture2D_6oh7o")
 flat = true
+expand_icon = true
 script = ExtResource("3_f71e0")
 REST_SCALE = Vector2(0.8, 0.8)
 HOVER_SCALE = Vector2(0.9, 0.9)
 SQUASH_SCALE = Vector2(1, 0.7)
 metadata/_custom_type_script = "uid://w5g33klujkap"
 
-[node name="Marker" type="Control" parent="MarginContainer" unique_id=635035392]
-custom_maximum_size = Vector2(0, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
 [node name="AmountTag" type="Label" parent="." unique_id=822749759]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -19.0
-offset_top = -45.0
-offset_right = 19.0
+layout_mode = 0
+offset_left = 45.0
+offset_top = 123.0
+offset_right = 83.0
+offset_bottom = 168.0
 grow_horizontal = 2
 grow_vertical = 0
-size_flags_horizontal = 8
+size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_font_sizes/font_size = 32
 text = "X2"
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="Marker" type="Control" parent="." unique_id=635035392]
+custom_maximum_size = Vector2(0, 0)
+anchors_preset = 0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
