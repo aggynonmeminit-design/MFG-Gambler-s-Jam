@@ -10,7 +10,7 @@
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6oh7o"]
 load_path = "res://.godot/imported/Roll_Sleep1.png-3105a9cfe33e924fb9b5aca9e6286d70.ctex"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dd703"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5m57j"]
 shader = ExtResource("4_5m57j")
 shader_parameter/middle_color = Color(0, 1, 0.05882353, 1)
 shader_parameter/middle_replace_color = Color(1, 1, 0, 0.019607844)
@@ -77,7 +77,7 @@ SQUASH_SCALE = Vector2(1, 0.7)
 metadata/_custom_type_script = "uid://w5g33klujkap"
 
 [node name="Control" type="TextureRect" parent="AnimatedButton" unique_id=79742102]
-self_modulate = Color(0, 0, 0, 0)
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -96,7 +96,7 @@ texture = ExtResource("5_kgpg8")
 [node name="SelectionNinePatch" type="NinePatchRect" parent="AnimatedButton/Control" unique_id=1004706447]
 visible = false
 texture_filter = 1
-material = SubResource("ShaderMaterial_dd703")
+material = SubResource("ShaderMaterial_5m57j")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

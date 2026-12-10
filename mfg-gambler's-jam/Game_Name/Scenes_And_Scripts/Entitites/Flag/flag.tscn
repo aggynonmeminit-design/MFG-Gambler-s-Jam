@@ -1,10 +1,41 @@
 [gd_scene format=3 uid="uid://dn5mqw8udmfly"]
 
 [ext_resource type="Script" uid="uid://cw3lhukcvxopx" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.gd" id="1_yg2kw"]
-[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="2_48e27"]
+[ext_resource type="Texture2D" uid="uid://c6anjclklcsxg" path="res://Game_Name/Assets/Visual/Flag/bandera1.png" id="2_1611f"]
+[ext_resource type="Texture2D" uid="uid://bxf4gt5rwix78" path="res://Game_Name/Assets/Visual/Flag/bandera2.png" id="3_jm3wp"]
+[ext_resource type="Texture2D" uid="uid://c2ipgfjshbjb8" path="res://Game_Name/Assets/Visual/Flag/bandera3.png" id="4_11ebv"]
+[ext_resource type="Texture2D" uid="uid://bhqbc65el6fjm" path="res://Game_Name/Assets/Visual/Flag/bandera4.png" id="5_rspsd"]
+[ext_resource type="Texture2D" uid="uid://b100ffoilfpiy" path="res://Game_Name/Assets/Visual/Flag/bandera5.png" id="6_mccn3"]
+[ext_resource type="Texture2D" uid="uid://b0nc37bjrn25h" path="res://Game_Name/Assets/Visual/Flag/bandera6.png" id="7_uhhd4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q51gu"]
 size = Vector2(205, 331)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s1fef"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1611f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jm3wp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_11ebv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rspsd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_mccn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_uhhd4")
+}],
+"loop": 1,
+"name": &"Default",
+"speed": 7.0
+}]
 
 [node name="Flag" type="Area2D" unique_id=1804851373]
 collision_layer = 8
@@ -15,17 +46,12 @@ script = ExtResource("1_yg2kw")
 position = Vector2(38.5, -101)
 shape = SubResource("RectangleShape2D_q51gu")
 
-[node name="Sprites" type="Node2D" parent="." unique_id=760894360]
-
-[node name="Sprite2D" type="Sprite2D" parent="Sprites" unique_id=207753378]
-modulate = Color(0.26657522, 0.2665752, 0.2665752, 1)
-scale = Vector2(0.140625, 1)
-texture = ExtResource("2_48e27")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Sprites" unique_id=739533425]
-modulate = Color(1, 0, 0, 1)
-position = Vector2(-24, -23)
-scale = Vector2(0.46875003, 0.53124994)
-texture = ExtResource("2_48e27")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1470861658]
+position = Vector2(10, -40)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_s1fef")
+animation = &"Default"
+autoplay = "Default"
+frame_progress = 0.97404057
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

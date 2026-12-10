@@ -45,6 +45,7 @@ func _generate_slot_from_config(current_array_reference : int) -> void:
 	slot._set_button_bg() # -> colocar algo dentro apenas quando quiser trocar o fundo dos slots
 	slot._set_button_icon(slot_config.icon)
 	slot._set_custom_minimum() # -> colocar algo dentro apenas quando quiser mudar o tamanho do bg
+	slot._set_thing_to_instantiate(slot_config.thing)
 	
 	slot.marker.custom_maximum_size = Vector2.ZERO
 	slot.marker.size_flags_horizontal = SIZE_SHRINK_CENTER
