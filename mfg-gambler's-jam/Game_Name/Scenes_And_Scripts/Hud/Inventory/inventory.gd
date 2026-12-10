@@ -29,8 +29,6 @@ func _put_stuff_in_inventory(stuffs: Array) -> void:
 		
 	for i in stuffs.size():
 		var thing = stuffs[i].thing_to_instantiate.instantiate()
-		thing.collision_layer = 5
-		thing.collision_mask = 5
 		empty_slots[i].find_child("Marker").add_child(thing)
 	
 	animation_player.play("Come_Over")
