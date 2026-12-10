@@ -8,7 +8,6 @@ extends Control
 @export var animation_player    : AnimationPlayer 
 @export var bring_down_detector : Control
 
-var inventory_keys              : Array
 var inventory                   : Dictionary[String, Thing] = {}
 @onready var things_slots       : Array = thing_slots_node.get_children()
 
@@ -20,45 +19,34 @@ func _ready() -> void:
 
 
 func _put_stuff_in_inventory(stuffs: Array) -> void:
-	if stuffs.size() > 5 - inventory.size():
-		return
-	else:
-		for stuff in stuffs:
-			var thing = stuff.thing_to_instantiate.instantiate()
-			thing.collision_layer = 5
-			thing.collision_mask = 5
-			inventory.get_or_add(thing.name, thing)
-		_put_inventory_stuff_in_slots()
-
-
-
-func _put_inventory_stuff_in_slots() -> void:
-	if inventory.is_empty():
-		return
-	for thing in inventory:
-		pass
-		var slot = things_slots.get(inventory.keys().find(thing))
-		slot.find_child("Marker").add_child(inventory.get(thing))
+	var empty_slots := []
+	for slot in things_slots:
+		if slot.find_child("Marker").get_child_count() == 0:
+			empty_slots.append(slot)
 	
-	inventory_keys = inventory.keys()
+	if stuffs.size() > empty_slots.size():
+		return
+		
+	for i in stuffs.size():
+		var thing = stuffs[i].thing_to_instantiate.instantiate()
+		thing.collision_layer = 5
+		thing.collision_mask = 5
+		empty_slots[i].find_child("Marker").add_child(thing)
+	
 	animation_player.play("Come_Over")
 
 
 
 func _insert_thing_to_entity_root_from_inventory(slot_id : int) -> void:
-	if things_slots.size() < slot_id:
+	if things_slots.size() <= slot_id:
 		return
 	
-	if inventory.keys().size() < slot_id:
+	var marker : Control = things_slots[slot_id].find_child("Marker")
+	
+	if marker.get_child_count() == 0:
 		return
 	
-	if inventory.get(inventory_keys.get(slot_id)) == null:
-		return
-	
-	var thing = things_slots[slot_id].find_child("Marker").get_child(0)
-	print(inventory)
-	print(inventory.keys().get(slot_id))
-	inventory.erase(inventory.keys().get(slot_id))
+	var thing = marker.get_child(0)
 	thing.reparent(Global.main_game.entity_root)
 
 

@@ -14,6 +14,7 @@ signal player_hand_click_off
 
 #Inventory
 signal put_stuff_in_inventory
+signal change_selection_np_visibility
 signal selected_on
 signal selected_off
 signal going_to_screen

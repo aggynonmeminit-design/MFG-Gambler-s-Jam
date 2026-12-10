@@ -12,6 +12,8 @@ var main_screen_pos: Marker2D
 func _ready() -> void:
 	anim.play("Pop_up")
 
+
+
 func _generate_stuff_screen() -> void:
 	stuff_screen_pos = Global.main_game.stuff_screen_pos
 	main_screen_pos = Global.main_game.main_screen_pos
@@ -38,11 +40,11 @@ func _go_to_screen() -> void:
 		return
 	
 	match Global.main_game.camera2D.global_position:
-		main_screen_pos.global_position: tween.tween_property(Global.main_game.camera2D, "global_position", stuff_screen_pos.global_position,1)
-		stuff_screen_pos.global_position: tween.tween_property(Global.main_game.camera2D, "global_position", main_screen_pos.global_position,1)
+		main_screen_pos.global_position: tween.tween_property(Global.main_game.camera2D, "global_position", stuff_screen_pos.global_position,1); SignalBus.emit_signal("change_selection_np_visibility")
+		stuff_screen_pos.global_position: tween.tween_property(Global.main_game.camera2D, "global_position", main_screen_pos.global_position,1); SignalBus.emit_signal("going_to_screen"); 
 	
 	await tween.finished
-	SignalBus.emit_signal("going_to_screen")
+
 
 
 func _on_stuff_box_btn_pressed() -> void:
