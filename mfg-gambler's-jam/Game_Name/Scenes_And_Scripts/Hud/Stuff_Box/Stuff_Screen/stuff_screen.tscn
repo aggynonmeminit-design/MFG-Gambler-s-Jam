@@ -2,11 +2,24 @@
 
 [ext_resource type="Script" uid="uid://bkckou315ns5n" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Stuff_Screen/stuff_screen.gd" id="1_3q7th"]
 [ext_resource type="Texture2D" uid="uid://d2n6fffi1jxe7" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box_birdview.png" id="1_eelt3"]
+[ext_resource type="Script" uid="uid://vmg1auj154ub" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Stuff_Screen/selection_manager.gd" id="3_7dwy8"]
 
 [node name="StuffScreenLayer" type="CanvasLayer" unique_id=221732259]
 follow_viewport_enabled = true
 
-[node name="StuffScreen" type="Control" parent="." unique_id=1720677513 node_paths=PackedStringArray("main_container", "slot_placement_markers_node")]
+[node name="SelectionManager" type="Control" parent="." unique_id=162635706 node_paths=PackedStringArray("stuff_screen_control", "grid_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("3_7dwy8")
+stuff_screen_control = NodePath("../StuffScreen")
+grid_container = NodePath("../StuffScreen/Main_Container/GridContainer")
+
+[node name="StuffScreen" type="Control" parent="." unique_id=1720677513 node_paths=PackedStringArray("main_container", "slot_placement_markers_node", "grid_container", "selection_manager")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,6 +31,8 @@ size_flags_vertical = 3
 script = ExtResource("1_3q7th")
 main_container = NodePath("Main_Container")
 slot_placement_markers_node = NodePath("Main_Container/SlotPlacementMarkers")
+grid_container = NodePath("Main_Container/GridContainer")
+selection_manager = NodePath("../SelectionManager")
 
 [node name="TextureRect" type="TextureRect" parent="StuffScreen" unique_id=406341710]
 self_modulate = Color(0.6344386, 0.54652745, 0.47944844, 1)
@@ -45,10 +60,16 @@ theme_override_constants/margin_left = 500
 theme_override_constants/margin_top = 200
 theme_override_constants/margin_right = 500
 theme_override_constants/margin_bottom = 200
+metadata/_edit_use_anchors_ = true
+
+[node name="GridContainer" type="GridContainer" parent="StuffScreen/Main_Container" unique_id=2021174775]
+layout_mode = 2
+columns = 4
 
 [node name="SlotPlacementMarkers" type="Node2D" parent="StuffScreen/Main_Container" unique_id=396910569]
-position = Vector2(929, 540)
-scale = Vector2(0.53, 0.53)
+visible = false
+position = Vector2(920, 571)
+scale = Vector2(0.905, 0.905)
 
 [node name="SlotPlacementMarker" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=1108282065]
 position = Vector2(-351, -204)

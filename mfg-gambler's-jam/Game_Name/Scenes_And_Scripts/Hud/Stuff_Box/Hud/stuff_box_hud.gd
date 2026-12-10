@@ -40,9 +40,9 @@ func _go_to_screen() -> void:
 	match Global.main_game.camera2D.global_position:
 		main_screen_pos.global_position: tween.tween_property(Global.main_game.camera2D, "global_position", stuff_screen_pos.global_position,1)
 		stuff_screen_pos.global_position: tween.tween_property(Global.main_game.camera2D, "global_position", main_screen_pos.global_position,1)
-
+	
 	await tween.finished
-
+	SignalBus.emit_signal("going_to_screen")
 func _on_stuff_box_btn_pressed() -> void:
 	anim.play_backwards("Pop_up")
 	await anim.animation_finished

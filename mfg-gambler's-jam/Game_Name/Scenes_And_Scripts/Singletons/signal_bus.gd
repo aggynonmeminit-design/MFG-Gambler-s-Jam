@@ -14,5 +14,8 @@ signal player_hand_click_off
 
 #Inventory
 signal put_stuff_in_inventory
+signal selected_on
+signal selected_off
+signal going_to_screen
 
 signal pause_game

@@ -16,7 +16,6 @@ func _set_button_icon(texture : Texture = preload("uid://cjxc4rk0k14xt")) -> voi
 func _set_button_bg(texture : Texture = preload("uid://cj8av42v1h4g1")) -> void:
 	bg.texture = texture
 
-
 func _set_custom_minimum(x_y : Vector2 = Vector2(128, 128)):
 	custom_minimum_size = x_y
 	bg.custom_minimum_size = x_y
@@ -24,3 +23,11 @@ func _set_custom_minimum(x_y : Vector2 = Vector2(128, 128)):
 
 func _on_slot_pressed() -> void:
 	selection_nine_patch.visible = !selection_nine_patch.visible
+	
+
+
+func _on_selection_nine_patch_visibility_changed() -> void:
+	if selection_nine_patch.visible:
+		SignalBus.emit_signal("selected_on", self)
+	else: 
+		SignalBus.emit_signal("selected_off", self)
