@@ -21,7 +21,6 @@ class_name MainGame
 @export var pause_root         : Control
 @export var transition_layer   : CanvasLayer
 @export var transition_root    : Control
-@export var pause_btn          : Button
 @export_category("Values")
 @export_subgroup("Level")
 @export var current_level      : Level = null
@@ -40,7 +39,6 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 func _load_level(new_level_name: String = "Debug Level") -> void:
-	pause_btn.show()
 	var new_level_pckd_scene : PackedScene = Lists.Levels.get(new_level_name)
 	var new_level := new_level_pckd_scene.instantiate()
 	if new_level == null:
