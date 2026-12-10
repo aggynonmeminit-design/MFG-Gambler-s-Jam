@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://rmra76m604oi"]
+
+[ext_resource type="Script" uid="uid://dquk3jlxr1fc5" path="res://Game_Name/Scenes_And_Scripts/Hud/Inventory/inventory.gd" id="1_pv715"]
+
+[sub_resource type="Animation" id="Animation_lengr"]
+resource_name = "Come_Over"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.36602172, 1),
+"update": 0,
+"values": [Vector2(138, -300), Vector2(137.5, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_riswl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(138, -300)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ymehf"]
+_data = {
+&"Come_Over": SubResource("Animation_lengr"),
+&"RESET": SubResource("Animation_riswl")
+}
+
+[node name="Inventory" type="Control" unique_id=1590965321 node_paths=PackedStringArray("animation_player")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pv715")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=229402892]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -822.0
+offset_top = -300.0
+offset_right = 823.0
+offset_bottom = -36.0
+grow_horizontal = 2
+offset_transform_enabled = true
+color = Color(0.54901963, 0.37254903, 0.2627451, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=1466140310]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 20
+
+[node name="ThingSlots" type="HBoxContainer" parent="ColorRect/MarginContainer" unique_id=1560839749]
+layout_mode = 2
+theme_override_constants/separation = 45
+
+[node name="ThingInvSlot" type="MarginContainer" parent="ColorRect/MarginContainer/ThingSlots" unique_id=1369270232]
+custom_minimum_size = Vector2(235, 235)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/MarginContainer/ThingSlots/ThingInvSlot" unique_id=1199496688]
+layout_mode = 2
+color = Color(0.43, 0.28150666, 0.1892, 1)
+
+[node name="ThingInvSlot2" type="MarginContainer" parent="ColorRect/MarginContainer/ThingSlots" unique_id=1813346329]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/MarginContainer/ThingSlots/ThingInvSlot2" unique_id=606249916]
+layout_mode = 2
+color = Color(0.43, 0.28150666, 0.1892, 1)
+
+[node name="ThingInvSlot3" type="MarginContainer" parent="ColorRect/MarginContainer/ThingSlots" unique_id=932949772]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/MarginContainer/ThingSlots/ThingInvSlot3" unique_id=987249927]
+layout_mode = 2
+color = Color(0.43, 0.28150666, 0.1892, 1)
+
+[node name="ThingInvSlot4" type="MarginContainer" parent="ColorRect/MarginContainer/ThingSlots" unique_id=1545305875]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/MarginContainer/ThingSlots/ThingInvSlot4" unique_id=54631359]
+layout_mode = 2
+color = Color(0.43, 0.28150666, 0.1892, 1)
+
+[node name="ThingInvSlot5" type="MarginContainer" parent="ColorRect/MarginContainer/ThingSlots" unique_id=1596576956]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/MarginContainer/ThingSlots/ThingInvSlot5" unique_id=904153238]
+layout_mode = 2
+color = Color(0.43, 0.28150666, 0.1892, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=573517641]
+libraries/ = SubResource("AnimationLibrary_ymehf")

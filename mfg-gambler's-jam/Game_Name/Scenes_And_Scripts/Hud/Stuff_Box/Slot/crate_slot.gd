@@ -1,15 +1,14 @@
 extends Control
 class_name Slot
 
-@export var animated_button  : AnimatedButton
-@export var marker           : Control
-@export var bg               : TextureRect
-@export var margin_container : MarginContainer
-@export var amount_tag       : Label
-@export var stuff_box_slot   : Slot
+@export var animated_button        : AnimatedButton
+@export var marker                 : Control
+@export var bg                     : TextureRect
+@export var amount_tag             : Label
+@export var stuff_box_slot         : Slot
+@export var selection_nine_patch   : SelectionNinePatch 
 
-#=======================================================================================================================#
-
+#===================================================================================================
 func _set_button_icon(texture : Texture = preload("uid://cjxc4rk0k14xt")) -> void:
 	animated_button.icon = texture
 
@@ -23,4 +22,5 @@ func _set_custom_minimum(x_y : Vector2 = Vector2(128, 128)):
 	bg.custom_minimum_size = x_y
 
 
-#instantiate
+func _on_slot_pressed() -> void:
+	selection_nine_patch.visible = !selection_nine_patch.visible

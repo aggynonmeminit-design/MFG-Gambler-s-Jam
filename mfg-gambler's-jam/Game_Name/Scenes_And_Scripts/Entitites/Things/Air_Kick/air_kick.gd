@@ -1,5 +1,4 @@
-extends StaticBody2D
-
+extends Thing
 
 #when Roll is in LOS -> Play anim and change speed to Kick_Speed in the AirKick facing vector
 @export_subgroup("Nodes")

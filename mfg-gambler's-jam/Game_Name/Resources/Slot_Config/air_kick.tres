@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SlotConfig" format=3 uid="uid://bft0gk7xy073s"]
+
+[ext_resource type="Texture2D" uid="uid://d0n0mky7tir4r" path="res://Game_Name/Assets/Visual/Meta/Kick.svg" id="1_b6pvn"]
+[ext_resource type="Script" uid="uid://durxms17reopg" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Slot/Slot_Config/slot_config.gd" id="2_b6pvn"]
+[ext_resource type="PackedScene" uid="uid://cugxdkeay8u07" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Air_Kick/air_kick.tscn" id="3_dk3jk"]
+
+[resource]
+script = ExtResource("2_b6pvn")
+icon = ExtResource("1_b6pvn")
+thing = ExtResource("3_dk3jk")
+metadata/_custom_type_script = "uid://durxms17reopg"

@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://bypr145f3jcgb"]
 
 [ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="1_o4amw"]
+[ext_resource type="Script" uid="uid://dafxaf04b513v" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Thing/thing_class.gd" id="1_s57y8"]
 
-[node name="UFO" type="Node2D" unique_id=477114410]
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+
+[node name="UFO" type="StaticBody2D" unique_id=1954308677]
+script = ExtResource("1_s57y8")
+metadata/_custom_type_script = "uid://dafxaf04b513v"
 
 [node name="Sprites" type="Node2D" parent="." unique_id=1381899576]
 
@@ -37,3 +42,6 @@ modulate = Color(1, 1, 1, 0.289)
 position = Vector2(0, -32)
 scale = Vector2(1.1250001, 0.375)
 texture = ExtResource("1_o4amw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=859129383]
+shape = SubResource("CircleShape2D_bhunq")
