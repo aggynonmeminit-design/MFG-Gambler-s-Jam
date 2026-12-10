@@ -26,7 +26,7 @@ func _generate_stuff_screen() -> void:
 	
 	Global.main_game.level_root.add_child(stuff_screen)
 	var stuff_screen_pos_offset = stuff_screen_pos.global_position - stuff_screen.get_child(0).size /2 
-	stuff_screen.get_child(0).global_position = stuff_screen_pos_offset
+	stuff_screen.find_child("StuffScreen").global_position = stuff_screen_pos_offset
 	await _go_to_screen()
 
 
@@ -40,8 +40,10 @@ func _go_to_screen() -> void:
 	match Global.main_game.camera2D.global_position:
 		main_screen_pos.global_position: tween.tween_property(Global.main_game.camera2D, "global_position", stuff_screen_pos.global_position,1)
 		stuff_screen_pos.global_position: tween.tween_property(Global.main_game.camera2D, "global_position", main_screen_pos.global_position,1)
-
+	
 	await tween.finished
+	SignalBus.emit_signal("going_to_screen")
+
 
 func _on_stuff_box_btn_pressed() -> void:
 	anim.play_backwards("Pop_up")

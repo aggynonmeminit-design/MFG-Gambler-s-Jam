@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://rmra76m604oi"]
+
+[ext_resource type="Script" uid="uid://dquk3jlxr1fc5" path="res://Game_Name/Scenes_And_Scripts/Hud/Inventory/inventory.gd" id="1_pv715"]
+
+[sub_resource type="Animation" id="Animation_lengr"]
+resource_name = "Come_Over"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.36602172, 1),
+"update": 0,
+"values": [Vector2(138, -300), Vector2(137.5, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_riswl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(138, -300)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ymehf"]
+_data = {
+&"Come_Over": SubResource("Animation_lengr"),
+&"RESET": SubResource("Animation_riswl")
+}
+
+[node name="Inventory" type="Control" unique_id=1590965321 node_paths=PackedStringArray("thing_slots_node", "animation_player", "bring_down_detector")]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+scale = Vector2(0.675, 0.675)
+pivot_offset_ratio = Vector2(0.5, 0)
+size_flags_horizontal = 6
+size_flags_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_pv715")
+thing_slots_node = NodePath("ColorRect/MarginContainer/ThingSlots")
+animation_player = NodePath("AnimationPlayer")
+bring_down_detector = NodePath("BringDownDetec")
+
+[node name="BringDownDetec" type="Control" parent="." unique_id=2144079700]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1499.8889
+offset_top = -161.81482
+offset_right = 1528.8889
+offset_bottom = 414.81482
+grow_horizontal = 2
+mouse_filter = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=229402892]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.071875
+anchor_right = 0.92864585
+offset_top = -300.0
+offset_bottom = -36.0
+grow_horizontal = 2
+offset_transform_enabled = true
+color = Color(0.54901963, 0.37254903, 0.2627451, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=1466140310]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 20
+
+[node name="ThingSlots" type="HBoxContainer" parent="ColorRect/MarginContainer" unique_id=1560839749]
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/separation = 45
+alignment = 1
+
+[node name="InvSlot1" type="MarginContainer" parent="ColorRect/MarginContainer/ThingSlots" unique_id=1369270232]
+custom_minimum_size = Vector2(235, 235)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/MarginContainer/ThingSlots/InvSlot1" unique_id=1199496688]
+custom_minimum_size = Vector2(235, 235)
+custom_maximum_size = Vector2(235, 235)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.43, 0.28150666, 0.1892, 1)
+
+[node name="Marker" type="Control" parent="ColorRect/MarginContainer/ThingSlots/InvSlot1" unique_id=402177565]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="InvSlot2" type="MarginContainer" parent="ColorRect/MarginContainer/ThingSlots" unique_id=1813346329]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/MarginContainer/ThingSlots/InvSlot2" unique_id=606249916]
+custom_minimum_size = Vector2(235, 235)
+custom_maximum_size = Vector2(235, 235)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.43, 0.28150666, 0.1892, 1)
+
+[node name="Marker" type="Control" parent="ColorRect/MarginContainer/ThingSlots/InvSlot2" unique_id=839598150]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="InvSlot3" type="MarginContainer" parent="ColorRect/MarginContainer/ThingSlots" unique_id=932949772]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/MarginContainer/ThingSlots/InvSlot3" unique_id=987249927]
+custom_minimum_size = Vector2(235, 235)
+custom_maximum_size = Vector2(235, 235)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.43, 0.28150666, 0.1892, 1)
+
+[node name="Marker" type="Control" parent="ColorRect/MarginContainer/ThingSlots/InvSlot3" unique_id=456711412]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="InvSlot4" type="MarginContainer" parent="ColorRect/MarginContainer/ThingSlots" unique_id=1545305875]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/MarginContainer/ThingSlots/InvSlot4" unique_id=54631359]
+custom_minimum_size = Vector2(235, 235)
+custom_maximum_size = Vector2(235, 235)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.43, 0.28150666, 0.1892, 1)
+
+[node name="Marker" type="Control" parent="ColorRect/MarginContainer/ThingSlots/InvSlot4" unique_id=457883165]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="InvSlot5" type="MarginContainer" parent="ColorRect/MarginContainer/ThingSlots" unique_id=1596576956]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect/MarginContainer/ThingSlots/InvSlot5" unique_id=904153238]
+custom_minimum_size = Vector2(235, 235)
+custom_maximum_size = Vector2(235, 235)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.43, 0.28150666, 0.1892, 1)
+
+[node name="Marker" type="Control" parent="ColorRect/MarginContainer/ThingSlots/InvSlot5" unique_id=653135382]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=573517641]
+libraries/ = SubResource("AnimationLibrary_ymehf")
+
+[connection signal="mouse_entered" from="BringDownDetec" to="." method="_on_bring_down_detec_mouse_entered"]
+[connection signal="mouse_exited" from="BringDownDetec" to="." method="_on_bring_down_detec_mouse_exited"]
+[connection signal="gui_input" from="ColorRect/MarginContainer/ThingSlots/InvSlot1/ColorRect" to="." method="_on_slot_gui_input" binds= [0]]
+[connection signal="gui_input" from="ColorRect/MarginContainer/ThingSlots/InvSlot2/ColorRect" to="." method="_on_slot_gui_input" binds= [1]]
+[connection signal="gui_input" from="ColorRect/MarginContainer/ThingSlots/InvSlot3/ColorRect" to="." method="_on_slot_gui_input" binds= [2]]
+[connection signal="gui_input" from="ColorRect/MarginContainer/ThingSlots/InvSlot4/ColorRect" to="." method="_on_slot_gui_input" binds= [3]]
+[connection signal="gui_input" from="ColorRect/MarginContainer/ThingSlots/InvSlot5/ColorRect" to="." method="_on_slot_gui_input" binds= [4]]

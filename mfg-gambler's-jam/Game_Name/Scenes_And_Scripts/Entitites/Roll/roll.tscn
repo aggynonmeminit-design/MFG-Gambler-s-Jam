@@ -286,7 +286,7 @@ advance_expression = "linear_velocity.x < 0"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6sp26"]
 advance_mode = 2
-advance_condition = &"parry"
+advance_expression = "parrying"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c8uax"]
 advance_mode = 2
@@ -294,8 +294,7 @@ advance_expression = "linear_velocity"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gq7y6"]
 advance_mode = 2
-advance_condition = &"!parry"
-advance_expression = "!linear_velocity"
+advance_expression = "!linear_velocity and !parrying"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_vy7mr"]
 states/Idle/node = SubResource("AnimationNodeAnimation_vy7mr")
@@ -344,8 +343,6 @@ libraries/ = SubResource("AnimationLibrary_luavq")
 tree_root = SubResource("AnimationNodeStateMachine_vy7mr")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
-parameters/conditions/!parry = false
-parameters/conditions/parry = false
 
 [node name="Roll_collision" type="CollisionShape2D" parent="." unique_id=1808453626]
 shape = SubResource("RectangleShape2D_fswy4")
