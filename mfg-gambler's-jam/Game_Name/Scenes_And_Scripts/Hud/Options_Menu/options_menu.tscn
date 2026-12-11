@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://kd8p3qk8acew" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/options_menu.gd" id="1_vnekf"]
 [ext_resource type="PackedScene" uid="uid://c3r1mkhw0l75a" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/Sub_Menus/controls.tscn" id="2_tqefn"]
 [ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="3_fxs07"]
+[ext_resource type="PackedScene" uid="uid://cj6u4weom2xth" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/Sub_Menus/audio.tscn" id="3_wwj8v"]
 
 [node name="OptionsMenu" type="Control" unique_id=2088658057 node_paths=PackedStringArray("main_container", "screen_name_label")]
 layout_mode = 3
@@ -67,6 +68,9 @@ visible = false
 layout_mode = 2
 size_flags_vertical = 3
 screen_name = "controls"
+
+[node name="Audio" parent="MarginContainer/VboxContainer/MainContainer" unique_id=177549248 instance=ExtResource("3_wwj8v")]
+layout_mode = 2
 
 [node name="Return" type="Button" parent="." unique_id=210581870]
 custom_minimum_size = Vector2(100, 100)

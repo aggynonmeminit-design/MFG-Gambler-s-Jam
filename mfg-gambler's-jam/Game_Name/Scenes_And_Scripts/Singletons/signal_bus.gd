@@ -24,3 +24,4 @@ signal pause_game
 #Controls
 signal save_input_actions
 signal request_keybind_change
+signal return_to_title

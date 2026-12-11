@@ -19,7 +19,7 @@ func _on_tab_changed(tab_idx: int) -> void:
 	var next_screen_node : Screen
 	
 	for screen in main_container.get_children():
-		if screen is Screen and screen.screen_name == next_screen.to_lower():
+		if screen is Screen and screen.screen_name.to_lower() == next_screen.to_lower():
 			next_screen_node = screen
 	
 	screen_name_label.text = next_screen
