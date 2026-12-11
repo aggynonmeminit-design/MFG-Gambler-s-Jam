@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://5xq2q5psmc2f"]
+
+[ext_resource type="Script" uid="uid://2hms4kxgrqtn" path="res://Game_Name/Scenes_And_Scripts/Main_Game/main_game.gd" id="1_njs6d"]
+[ext_resource type="Script" uid="uid://ijeov377fofl" path="res://Game_Name/Scenes_And_Scripts/Screens/Class/UI_Handler.gd" id="2_f2svu"]
+[ext_resource type="Script" uid="uid://0kuc0yiqgju6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Camera/shakey_camera.gd" id="2_jop47"]
+[ext_resource type="PackedScene" uid="uid://bjjux7v6mkshr" path="res://Game_Name/Scenes_And_Scripts/Screens/Title_Screen/Title_Screen.tscn" id="3_jop47"]
+[ext_resource type="PackedScene" uid="uid://qhlo1ksjxlac" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Selection/level_selection.tscn" id="4_f2svu"]
+[ext_resource type="PackedScene" uid="uid://dxyirdjo4gamb" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand_render.tscn" id="4_qslft"]
+[ext_resource type="PackedScene" uid="uid://5yieeta8ipj6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.tscn" id="6_cdkjs"]
+
+[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "player_hand_render", "player_hand", "camera2D", "effect_root", "hud_layer", "pause_layer", "pause_root", "transition_layer", "transition_root")]
+process_mode = 3
+script = ExtResource("1_njs6d")
+world = NodePath("World")
+level_root = NodePath("World/LevelRoot")
+entity_root = NodePath("World/EntityRoot")
+player_hand_render = NodePath("PlayerHandLayer/PlayerHandRender")
+player_hand = NodePath("World/EntityRoot/PlayerHand")
+camera2D = NodePath("World/EntityRoot/Camera2D")
+effect_root = NodePath("World/EffectRoot")
+hud_layer = NodePath("HudLayer")
+pause_layer = NodePath("PauseLayer")
+pause_root = NodePath("PauseLayer/PauseRoot")
+transition_layer = NodePath("TransitionLayer")
+transition_root = NodePath("TransitionLayer/TransitionRoot")
+
+[node name="World" type="Node2D" parent="." unique_id=555997729]
+process_mode = 1
+texture_filter = 1
+
+[node name="LevelRoot" type="Node2D" parent="World" unique_id=95081482]
+
+[node name="EntityRoot" type="Node2D" parent="World" unique_id=1132440013]
+
+[node name="Camera2D" type="Camera2D" parent="World/EntityRoot" unique_id=1074477948]
+position = Vector2(936, 313)
+zoom = Vector2(0.635, 0.635)
+script = ExtResource("2_jop47")
+
+[node name="PlayerHand" parent="World/EntityRoot" unique_id=588024415 instance=ExtResource("6_cdkjs")]
+
+[node name="EffectRoot" type="Node2D" parent="World" unique_id=691220863]
+
+[node name="HudLayer" type="CanvasLayer" parent="." unique_id=1105216487]
+
+[node name="UI_handler" type="Control" parent="HudLayer" unique_id=1952047210 node_paths=PackedStringArray("transition_screen")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_f2svu")
+transition_screen = NodePath("../../TransitionLayer/TransitionColor")
+metadata/_custom_type_script = "uid://ijeov377fofl"
+
+[node name="TitleScreen" parent="HudLayer" unique_id=1135285401 instance=ExtResource("3_jop47")]
+visible = false
+
+[node name="LevelSelection" parent="HudLayer" unique_id=1773164764 instance=ExtResource("4_f2svu")]
+visible = false
+
+[node name="PlayerHandLayer" type="CanvasLayer" parent="." unique_id=1916145962]
+layer = 2
+
+[node name="PlayerHandRender" parent="PlayerHandLayer" unique_id=1081241945 instance=ExtResource("4_qslft")]
+position = Vector2(208, 0)
+
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1808756679]
+layer = 3
+
+[node name="PauseRoot" type="Control" parent="PauseLayer" unique_id=897101568]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=263439040]
+layer = 10
+
+[node name="TransitionRoot" type="Control" parent="TransitionLayer" unique_id=533822095]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TransitionColor" type="ColorRect" parent="TransitionLayer" unique_id=1549416761]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://5yieeta8ipj6"]
+
+[ext_resource type="Script" uid="uid://drekivd88b5n1" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.gd" id="1_p1whe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y06iy"]
+radius = 37.553295
+
+[node name="PlayerHand" type="Area2D" unique_id=588024415]
+top_level = true
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("1_p1whe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1757081805]
+shape = SubResource("CircleShape2D_y06iy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

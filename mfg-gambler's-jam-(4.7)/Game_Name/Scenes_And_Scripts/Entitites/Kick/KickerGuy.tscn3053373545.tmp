@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ctxk3tc574of1"]
+
+[ext_resource type="Script" uid="uid://xeont0k5m25g" path="res://Game_Name/Scenes_And_Scripts/Kicker/kicker_guy.gd" id="1_e7ytb"]
+[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="1_n5u18"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06248"]
+size = Vector2(40, 76)
+
+[node name="KickerGuy" type="RigidBody2D" unique_id=1557398133]
+script = ExtResource("1_e7ytb")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=490358827]
+target_position = Vector2(40, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=26438173]
+scale = Vector2(0.322928, 0.6037815)
+texture = ExtResource("1_n5u18")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696974100]
+shape = SubResource("RectangleShape2D_06248")

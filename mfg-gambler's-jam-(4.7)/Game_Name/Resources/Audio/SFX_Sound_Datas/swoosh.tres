@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://dr8a8c7xg7o0m"]
+
+[ext_resource type="Script" uid="uid://btqqmhr66ooo1" path="res://Game_Name/Resources/Audio/sound_data.gd" id="1_45nl5"]
+
+[resource]
+script = ExtResource("1_45nl5")
+audio_name = "Swoosh"
+bus = "SFX"
+metadata/_custom_type_script = "uid://btqqmhr66ooo1"

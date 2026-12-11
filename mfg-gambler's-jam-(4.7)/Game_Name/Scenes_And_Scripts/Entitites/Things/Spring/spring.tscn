@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://duknevmdmgrtx"]
+
+[ext_resource type="Texture2D" uid="uid://bkikn5yki7pbl" path="res://Game_Name/Assets/Visual/Placeholder/images.jpg" id="1_5s76h"]
+[ext_resource type="Script" uid="uid://b0q36xotul2qj" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Spring/spring.gd" id="1_cqn5i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cqn5i"]
+size = Vector2(20, 11.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q51gu"]
+size = Vector2(10.907992, 12.242807)
+
+[sub_resource type="Animation" id="Animation_5s76h"]
+resource_name = "Boing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2, 0.3333333, 0.43333334, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.14, 0.04), Vector2(0.07, 0.2), Vector2(0.2, 0.01), Vector2(0.14, 0.04)]
+}
+
+[sub_resource type="Animation" id="Animation_cqn5i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.14179282, 0.040113233)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cqn5i"]
+_data = {
+&"Boing": SubResource("Animation_5s76h"),
+&"RESET": SubResource("Animation_cqn5i")
+}
+
+[node name="Spring" type="StaticBody2D" unique_id=2007585663 node_paths=PackedStringArray("anim_player")]
+scale = Vector2(1.9066634, 1.8238409)
+script = ExtResource("1_cqn5i")
+anim_player = NodePath("AnimationPlayer")
+force_to_apply = Vector2(0, -500)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2016478866]
+scale = Vector2(0.14179282, 0.040113233)
+texture = ExtResource("1_5s76h")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=270105679]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=586571119]
+position = Vector2(0, -13.25)
+shape = SubResource("RectangleShape2D_cqn5i")
+debug_color = Color(3.85046e-06, 0.6243962, 0.53219604, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1285657028]
+position = Vector2(0, -5)
+scale = Vector2(2.3835735, 0.8168061)
+shape = SubResource("RectangleShape2D_q51gu")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1440497723]
+libraries/ = SubResource("AnimationLibrary_cqn5i")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered_area"]
