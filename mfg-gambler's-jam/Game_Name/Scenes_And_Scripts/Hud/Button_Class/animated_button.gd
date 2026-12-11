@@ -13,6 +13,7 @@ var _tween: Tween = null
 #===================================================================================================
 
 func _ready() -> void:
+
 	offset_transform_enabled = true 
 	mouse_entered.connect(_on_anim_button_mouse_entered)
 	mouse_exited.connect(_on_anim_button_mouse_exited)

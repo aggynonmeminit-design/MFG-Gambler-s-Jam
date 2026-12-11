@@ -55,11 +55,8 @@ func _on_bring_down_detec_mouse_entered() -> void:
 
 
 func _on_bring_down_detec_mouse_exited() -> void:
-	if !Global.main_game.player_hand.picking_up:
-		animation_player.play_backwards("Come_Over")
-	else:
-		await get_tree().create_timer(1).timeout
-		animation_player.play_backwards("Come_Over")
+	animation_player.play_backwards("Come_Over")
+
 
 
 

@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://d1bjnxh16jr01"]
+
+[node name="General" type="TabBar" unique_id=1981442775]
+metadata/_tab_index = 0

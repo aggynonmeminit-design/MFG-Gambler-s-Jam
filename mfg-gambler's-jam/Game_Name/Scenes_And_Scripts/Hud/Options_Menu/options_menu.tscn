@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://cmbokjiftgdo5"]
 
 [ext_resource type="Script" uid="uid://kd8p3qk8acew" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/options_menu.gd" id="1_vnekf"]
+[ext_resource type="AudioStream" uid="uid://b6cnxwp8qg15s" path="res://Game_Name/Assets/SFX/virtual_vibes-single-mouse-click-sound-hd-379373.mp3" id="2_5hxro"]
+[ext_resource type="AudioStream" uid="uid://jwpvmimkxmud" path="res://Game_Name/Assets/SFX/freesound_community-sand_step-87182.mp3" id="2_6jem5"]
 [ext_resource type="PackedScene" uid="uid://c3r1mkhw0l75a" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/Sub_Menus/controls.tscn" id="2_tqefn"]
 [ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="3_fxs07"]
 [ext_resource type="PackedScene" uid="uid://cj6u4weom2xth" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/Sub_Menus/audio.tscn" id="3_wwj8v"]
+[ext_resource type="PackedScene" uid="uid://d1bjnxh16jr01" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/Sub_Menus/general.tscn" id="4_eg7am"]
+[ext_resource type="Theme" uid="uid://djb07ryr5tt2d" path="res://Game_Name/Resources/UI/new_theme.tres" id="6_aa0cf"]
 
-[node name="OptionsMenu" type="Control" unique_id=2088658057 node_paths=PackedStringArray("main_container", "screen_name_label")]
+[node name="OptionsMenu" type="Control" unique_id=2088658057]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,8 +17,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vnekf")
-main_container = NodePath("MarginContainer/VboxContainer/MainContainer")
-screen_name_label = NodePath("MarginContainer/VboxContainer/MainContainer/Screen_Name")
 screen_name = "Options"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=942430833]
@@ -29,65 +31,44 @@ theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 50
 
-[node name="VboxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2070950896]
+[node name="TabContainer" type="TabContainer" parent="MarginContainer" unique_id=208616692]
 layout_mode = 2
-theme_override_constants/separation = 32
-
-[node name="TabBar" type="TabBar" parent="MarginContainer/VboxContainer" unique_id=907624297]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-current_tab = 0
-tab_count = 4
-tab_0/title = "Controls"
-tab_1/title = "Video"
-tab_2/title = "HUD"
-tab_3/title = "Audio"
-
-[node name="Label" type="Label" parent="MarginContainer/VboxContainer" unique_id=1959232119]
-layout_mode = 2
-theme_override_font_sizes/font_size = 96
-text = "OPTIONS"
-vertical_alignment = 1
-
-[node name="Separator" type="Control" parent="MarginContainer/VboxContainer" unique_id=1273775682]
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 2
-
-[node name="MainContainer" type="VBoxContainer" parent="MarginContainer/VboxContainer" unique_id=108246333]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Screen_Name" type="Label" parent="MarginContainer/VboxContainer/MainContainer" unique_id=1195995100]
-layout_mode = 2
+theme_override_constants/side_margin = 0
 theme_override_font_sizes/font_size = 48
-text = "###"
+theme_override_sounds/hover_sound = ExtResource("2_6jem5")
+theme_override_sounds/pressed_sound = ExtResource("2_5hxro")
+tab_sizing = 1
+current_tab = 0
 
-[node name="Controls" parent="MarginContainer/VboxContainer/MainContainer" unique_id=1381725854 instance=ExtResource("2_tqefn")]
+[node name="General" parent="MarginContainer/TabContainer" unique_id=1981442775 instance=ExtResource("4_eg7am")]
+layout_mode = 2
+
+[node name="Controls" parent="MarginContainer/TabContainer" unique_id=1381725854 instance=ExtResource("2_tqefn")]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
-screen_name = "controls"
+metadata/_tab_index = 1
 
-[node name="Audio" parent="MarginContainer/VboxContainer/MainContainer" unique_id=177549248 instance=ExtResource("3_wwj8v")]
+[node name="Audio" parent="MarginContainer/TabContainer" unique_id=177549248 instance=ExtResource("3_wwj8v")]
+visible = false
 layout_mode = 2
+metadata/_tab_index = 2
 
 [node name="Return" type="Button" parent="." unique_id=210581870]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -100.0
-offset_bottom = 100.0
+anchors_preset = -1
+anchor_left = 0.87
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.2
+offset_left = -0.16015625
+offset_bottom = -0.44000244
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 32
+theme = ExtResource("6_aa0cf")
+theme_override_font_sizes/font_size = 120
 text = "X"
 script = ExtResource("3_fxs07")
 metadata/_custom_type_script = "uid://w5g33klujkap"
 
-[connection signal="mouse_entered" from="MarginContainer/VboxContainer/TabBar" to="." method="_on_tab_bar_mouse_entered"]
-[connection signal="mouse_exited" from="MarginContainer/VboxContainer/TabBar" to="." method="_on_tab_bar_mouse_exited"]
-[connection signal="tab_changed" from="MarginContainer/VboxContainer/TabBar" to="." method="_on_tab_changed"]
-[connection signal="tab_clicked" from="MarginContainer/VboxContainer/TabBar" to="." method="_on_tab_bar_clicked"]
 [connection signal="pressed" from="Return" to="." method="_exit_screen"]

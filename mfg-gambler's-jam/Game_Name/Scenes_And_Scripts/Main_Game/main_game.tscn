@@ -43,6 +43,7 @@ zoom = Vector2(0.635, 0.635)
 script = ExtResource("2_jop47")
 
 [node name="PlayerHand" parent="World/EntityRoot" unique_id=588024415 instance=ExtResource("6_cdkjs")]
+process_mode = 3
 
 [node name="EffectRoot" type="Node2D" parent="World" unique_id=691220863]
 
@@ -74,12 +75,6 @@ gizmo_extents = 1550.0
 position = Vector2(936, 313)
 gizmo_extents = 1550.0
 
-[node name="PlayerHandLayer" type="CanvasLayer" parent="." unique_id=1916145962]
-layer = 2
-
-[node name="PlayerHandRender" parent="PlayerHandLayer" unique_id=1081241945 instance=ExtResource("4_qslft")]
-position = Vector2(0, 1)
-
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=1808756679]
 layer = 3
 
@@ -93,6 +88,13 @@ offset_bottom = 40.0
 
 [node name="PauseMenu" parent="PauseLayer" unique_id=156251948 instance=ExtResource("8_r7gro")]
 mouse_filter = 2
+
+[node name="PlayerHandLayer" type="CanvasLayer" parent="." unique_id=1916145962]
+layer = 4
+
+[node name="PlayerHandRender" parent="PlayerHandLayer" unique_id=1081241945 instance=ExtResource("4_qslft")]
+process_mode = 3
+position = Vector2(0, 1)
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=263439040]
 layer = 10

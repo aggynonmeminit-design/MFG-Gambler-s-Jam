@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="2_tauhi"]
 [ext_resource type="PackedScene" uid="uid://cmbokjiftgdo5" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/options_menu.tscn" id="3_nirey"]
 
-[node name="PauseMenu" type="Control" unique_id=353347733]
+[node name="PauseMenu" type="Control" unique_id=353347733 node_paths=PackedStringArray("options_menu_holder")]
 custom_minimum_size = Vector2(1400, 800)
 layout_mode = 3
 anchors_preset = 8
@@ -19,6 +19,7 @@ offset_bottom = 400.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dfhuj")
+options_menu_holder = NodePath("OptionsMenuHolder")
 
 [node name="PauseMenu" type="Panel" parent="." unique_id=181717369]
 visible = false
@@ -90,20 +91,19 @@ text = "Go to Title Screen"
 script = ExtResource("2_tauhi")
 metadata/_custom_type_script = "uid://w5g33klujkap"
 
-[node name="Window" type="Window" parent="." unique_id=1179374014]
-unique_name_in_owner = true
-oversampling_override = 1.0
-initial_position = 1
-size = Vector2i(1400, 800)
+[node name="OptionsMenuHolder" type="Control" parent="." unique_id=3351895]
 visible = false
-unresizable = true
-popup_window = true
-minimize_disabled = true
-maximize_disabled = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="OptionsMenu" parent="Window" unique_id=2088658057 instance=ExtResource("3_nirey")]
+[node name="OptionsMenu" parent="OptionsMenuHolder" unique_id=2088658057 instance=ExtResource("3_nirey")]
+layout_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="PauseMenu/MarginContainer/VBoxContainer/Resume" to="." method="_on_button_pressed" binds= ["resume"]]
 [connection signal="pressed" from="PauseMenu/MarginContainer/VBoxContainer/Options" to="." method="_on_button_pressed" binds= ["options"]]
 [connection signal="pressed" from="PauseMenu/MarginContainer/VBoxContainer/Quit" to="." method="_on_button_pressed" binds= ["quit"]]
-[connection signal="close_requested" from="Window" to="." method="_on_window_close_requested"]
