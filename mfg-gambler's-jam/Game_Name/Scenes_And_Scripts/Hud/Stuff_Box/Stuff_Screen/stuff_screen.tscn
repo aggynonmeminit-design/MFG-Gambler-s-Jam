@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bkckou315ns5n" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Stuff_Screen/stuff_screen.gd" id="1_3q7th"]
 [ext_resource type="Texture2D" uid="uid://d2n6fffi1jxe7" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box_birdview.png" id="1_eelt3"]
 [ext_resource type="Script" uid="uid://vmg1auj154ub" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Stuff_Screen/selection_manager.gd" id="3_7dwy8"]
+[ext_resource type="Texture2D" uid="uid://drbgmidunk0gq" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/carpet.png" id="3_apkeh"]
 
 [node name="StuffScreenLayer" type="CanvasLayer" unique_id=221732259]
 follow_viewport_enabled = true
@@ -33,6 +34,19 @@ main_container = NodePath("Main_Container")
 slot_placement_markers_node = NodePath("Main_Container/SlotPlacementMarkers")
 grid_container = NodePath("Main_Container/GridContainer")
 selection_manager = NodePath("../SelectionManager")
+
+[node name="TextureRect2" type="TextureRect" parent="StuffScreen" unique_id=1078436716]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.37, 1.37)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("3_apkeh")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TextureRect" type="TextureRect" parent="StuffScreen" unique_id=406341710]
 self_modulate = Color(0.6344386, 0.54652745, 0.47944844, 1)

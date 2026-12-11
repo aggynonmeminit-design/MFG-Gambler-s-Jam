@@ -3,12 +3,36 @@
 [ext_resource type="Script" uid="uid://2hms4kxgrqtn" path="res://Game_Name/Scenes_And_Scripts/Main_Game/main_game.gd" id="1_njs6d"]
 [ext_resource type="Script" uid="uid://ijeov377fofl" path="res://Game_Name/Scenes_And_Scripts/Screens/Class/UI_Handler.gd" id="2_f2svu"]
 [ext_resource type="Script" uid="uid://0kuc0yiqgju6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Camera/shakey_camera.gd" id="2_jop47"]
+[ext_resource type="Texture2D" uid="uid://cq1ctab2r6m6m" path="res://Game_Name/Assets/Visual/BG/00001.png" id="2_v7lu0"]
+[ext_resource type="Texture2D" uid="uid://bcow5icv77y4b" path="res://Game_Name/Assets/Visual/BG/00002.png" id="3_calb1"]
 [ext_resource type="PackedScene" uid="uid://bjjux7v6mkshr" path="res://Game_Name/Scenes_And_Scripts/Screens/Title_Screen/Title_Screen.tscn" id="3_jop47"]
+[ext_resource type="Texture2D" uid="uid://c7mml50eg01lp" path="res://Game_Name/Assets/Visual/BG/00003.png" id="4_ew150"]
 [ext_resource type="PackedScene" uid="uid://qhlo1ksjxlac" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Selection/level_selection.tscn" id="4_f2svu"]
 [ext_resource type="PackedScene" uid="uid://dxyirdjo4gamb" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand_render.tscn" id="4_qslft"]
+[ext_resource type="Texture2D" uid="uid://b84ds6jxmhrvq" path="res://Game_Name/Assets/Visual/BG/00004.png" id="5_lsbgp"]
 [ext_resource type="PackedScene" uid="uid://5yieeta8ipj6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.tscn" id="6_cdkjs"]
 [ext_resource type="PackedScene" uid="uid://cmbokjiftgdo5" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/options_menu.tscn" id="7_n6buk"]
 [ext_resource type="PackedScene" uid="uid://byh030wcscumk" path="res://Game_Name/Scenes_And_Scripts/Hud/Pause_Menu/pause_menu.tscn" id="8_r7gro"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1b0c5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_v7lu0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_calb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ew150")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lsbgp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "main_screen_pos", "hud_layer", "pause_layer", "pause_root", "pause_menu", "transition_layer", "transition_root")]
 process_mode = 3
@@ -28,6 +52,59 @@ pause_root = NodePath("PauseLayer/PauseRoot")
 pause_menu = NodePath("PauseLayer/PauseMenu")
 transition_layer = NodePath("TransitionLayer")
 transition_root = NodePath("TransitionLayer/TransitionRoot")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1291699126]
+layer = -1
+follow_viewport_enabled = true
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1497765919]
+position = Vector2(2722, -1318)
+scale = Vector2(12.97, -12.97)
+sprite_frames = SubResource("SpriteFrames_1b0c5")
+autoplay = "default"
+frame_progress = 0.10407381
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1021416813]
+position = Vector2(1285.1597, -88.16785)
+scale = Vector2(2.7459855, 2.7459855)
+sprite_frames = SubResource("SpriteFrames_1b0c5")
+autoplay = "default"
+frame_progress = 0.059655696
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1434590294]
+position = Vector2(-3978.8398, -74.16784)
+scale = Vector2(-2.746, 2.746)
+sprite_frames = SubResource("SpriteFrames_1b0c5")
+autoplay = "default"
+frame_progress = 0.5458499
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=917228269]
+position = Vector2(6561.1597, -82.16786)
+scale = Vector2(-2.746, 2.746)
+sprite_frames = SubResource("SpriteFrames_1b0c5")
+autoplay = "default"
+frame_progress = 0.10407381
+
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1593444192]
+position = Vector2(1285.1597, 2842.8398)
+scale = Vector2(-2.746, -2.746)
+sprite_frames = SubResource("SpriteFrames_1b0c5")
+autoplay = "default"
+frame_progress = 0.579736
+
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=901258187]
+position = Vector2(-3978.8398, 2856.8396)
+scale = Vector2(-2.746, -2.746)
+sprite_frames = SubResource("SpriteFrames_1b0c5")
+autoplay = "default"
+frame_progress = 0.5458499
+
+[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=38053283]
+position = Vector2(6561.1597, 2848.8396)
+scale = Vector2(-2.746, -2.746)
+sprite_frames = SubResource("SpriteFrames_1b0c5")
+autoplay = "default"
+frame_progress = 0.10407381
 
 [node name="World" type="Node2D" parent="." unique_id=555997729]
 process_mode = 1
