@@ -49,57 +49,58 @@ main_screen_pos = NodePath("HudLayer/MainScreenPos")
 hud_layer = NodePath("HudLayer")
 pause_layer = NodePath("PauseLayer")
 pause_root = NodePath("PauseLayer/PauseRoot")
-pause_menu = NodePath("PauseLayer/PauseMenu")
+pause_menu = NodePath("PauseLayer/PauseRoot/PauseMenu")
 transition_layer = NodePath("TransitionLayer")
 transition_root = NodePath("TransitionLayer/TransitionRoot")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1291699126]
+[node name="bg" type="CanvasLayer" parent="." unique_id=1291699126]
 layer = -1
 follow_viewport_enabled = true
 
-[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1497765919]
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="bg" unique_id=1497765919]
 position = Vector2(2722, -1318)
 scale = Vector2(12.97, -12.97)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.10407381
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1021416813]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="bg" unique_id=1021416813]
 position = Vector2(1285.1597, -88.16785)
 scale = Vector2(2.7459855, 2.7459855)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.059655696
 
-[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1434590294]
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="bg" unique_id=1434590294]
 position = Vector2(-3978.8398, -74.16784)
 scale = Vector2(-2.746, 2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.5458499
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=917228269]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="bg" unique_id=917228269]
 position = Vector2(6561.1597, -82.16786)
 scale = Vector2(-2.746, 2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.10407381
 
-[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1593444192]
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="bg" unique_id=1593444192]
 position = Vector2(1285.1597, 2842.8398)
 scale = Vector2(-2.746, -2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.579736
+flip_h = true
 
-[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=901258187]
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="bg" unique_id=901258187]
 position = Vector2(-3978.8398, 2856.8396)
 scale = Vector2(-2.746, -2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.5458499
 
-[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=38053283]
+[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="bg" unique_id=38053283]
 position = Vector2(6561.1597, 2848.8396)
 scale = Vector2(-2.746, -2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
@@ -157,13 +158,21 @@ layer = 3
 
 [node name="PauseRoot" type="Control" parent="PauseLayer" unique_id=897101568]
 process_mode = 2
-visible = false
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="PauseMenu" parent="PauseLayer" unique_id=156251948 instance=ExtResource("8_r7gro")]
+[node name="PauseMenu" parent="PauseLayer/PauseRoot" unique_id=156251948 instance=ExtResource("8_r7gro")]
+layout_mode = 1
 mouse_filter = 2
 
 [node name="PlayerHandLayer" type="CanvasLayer" parent="." unique_id=1916145962]

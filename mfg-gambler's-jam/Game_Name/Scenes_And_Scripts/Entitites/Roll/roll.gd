@@ -11,6 +11,8 @@ var current_speed_multiplier  := 1
 @export var anim_sprite: AnimatedSprite2D 
 @export var animation_tree: AnimationTree
 @export var parrying : bool = false
+@export var force_spin : bool = false
+@export var level_finished : bool = false
 
 @export var SpeedVariations : Dictionary = {
 	"Zero"          : Vector2.ZERO,
@@ -36,6 +38,17 @@ func _ready() -> void:
 	if Global.main_game.current_level == null: return
 	else: 
 		self.global_position = Global.main_game.current_level.roll_spawn_pos
+	
+	SignalBus.connect("level_finished", finish_level_sequence)
+
+
+func finish_level_sequence(pos_to_stop : Vector2):
+	_tween = Utils._restart_tween(_tween)
+	_tween.tween_property(self, "global_position", pos_to_stop, 0.5)
+	await _tween.finished
+	
+	_get_kicked("Zero")
+	level_finished = true
 
 
 
@@ -85,4 +98,8 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 func _on_roll_collide(body: Node2D) -> void:
 	anim_sprite.look_at(collision_normal)
+	if level_finished:
+		_get_kicked("Zero")
+		return
+	
 	_get_kicked(current_speed_variation, collision_normal.normalized())

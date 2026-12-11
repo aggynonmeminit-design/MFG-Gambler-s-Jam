@@ -10,48 +10,16 @@ func _ready() -> void:
 
 
 
-#func _on_tab_changed(tab_idx: int) -> void:
-#	next_screen = tab_bar.get_tab_title(tab_idx)
-#	var next_screen_node : Screen
-#	
-#	for screen in main_container.get_children():
-#		if screen is Screen and screen.screen_name.to_lower() == next_screen.to_lower():
-#			next_screen_node = screen
-#	
-#	screen_name_label.text = next_screen
-#	hide_sub_screens_and_show_selected_one(next_screen_node)
-#	SignalBus.emit_signal("player_hand_click_off")
-
-
-
-#func hide_sub_screens_and_show_selected_one(screen_node : Screen) -> void:
-#	for screen in main_container.get_children():
-#		if screen is Screen:
-#			screen.hide()
-#	
-#	if !screen_node:
-#		push_error("Sub_screen not found...")
-#		return
-#	
-#	screen_node.show()
-#
-#
-#
-#func _on_tab_bar_mouse_entered() -> void:
-#	SignalBus.emit_signal("player_hand_hover_on")
-#
-#
-#func _on_tab_bar_mouse_exited() -> void:
-#	SignalBus.emit_signal("player_hand_hover_off")
-#
-#
-#func _on_tab_bar_clicked(tab: int) -> void:
-#	SignalBus.emit_signal("player_hand_click")
-#
-
-
 func _exit_screen() -> void:
 	save_user_config_file()
+	if Global.main_game.pause_menu.options_menu_holder.is_visible():
+		Global.main_game.pause_menu.options_menu_holder.hide()
+		Global.main_game.pause_menu.pause_menu.show()
+		Global.main_game.pause_menu._show_or_hide()
+		return
+	
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	
 	SignalBus.emit_signal("screen_transition", screen_name, "title_screen")
 
 

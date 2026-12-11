@@ -47,6 +47,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 32
+alignment = 1
 script = ExtResource("2_yl0s3")
 
 [node name="Level1" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=390838525]

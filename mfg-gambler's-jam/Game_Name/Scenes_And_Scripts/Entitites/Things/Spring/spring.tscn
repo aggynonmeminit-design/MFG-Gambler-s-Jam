@@ -45,11 +45,11 @@ _data = {
 &"RESET": SubResource("Animation_cqn5i")
 }
 
-[node name="Spring" type="StaticBody2D" unique_id=2007585663 node_paths=PackedStringArray("anim_player")]
+[node name="Spring" type="StaticBody2D" unique_id=2007585663 node_paths=PackedStringArray("anim_player", "ray_cast")]
 scale = Vector2(1.9066634, 1.8238409)
 script = ExtResource("1_cqn5i")
 anim_player = NodePath("AnimationPlayer")
-force_to_apply = Vector2(0, -500)
+ray_cast = NodePath("RayCast2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2016478866]
 scale = Vector2(0.14179282, 0.040113233)
@@ -69,5 +69,8 @@ shape = SubResource("RectangleShape2D_q51gu")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1440497723]
 libraries/ = SubResource("AnimationLibrary_cqn5i")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1669085172]
+target_position = Vector2(0, -50)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_body_entered_area"]

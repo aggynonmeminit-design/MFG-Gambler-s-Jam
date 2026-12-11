@@ -40,6 +40,7 @@ func _ready() -> void:
 	Global.main_game = self
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	SignalBus.connect("return_to_title", _unload_level)
+	SignalBus.connect("pause_game", _freeze_game)
 
 func _load_level(new_level_name: String = "Debug Level") -> void:
 	for i in level_root.get_children():
@@ -89,3 +90,13 @@ func _unload_level() -> void:
 	current_level_str = ""
 	camera2D.global_position = main_screen_pos.global_position
 	SignalBus.emit_signal("screen_transition", "", "title_screen")
+
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Pause") and pause_menu.can_open:
+		pause_menu.pause_menu.show()
+		_freeze_game(true)
+
+func _freeze_game(freeze : bool) -> void:
+	get_tree().paused = freeze
