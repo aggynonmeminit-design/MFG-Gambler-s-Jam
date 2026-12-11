@@ -102,7 +102,7 @@ func update_button_text() -> void:
 
 
 func load_config():
-	var err := config.load(\"user://keybinds.cfg\")
+	var err := config.load(\"user://config.cfg\")
 	
 	if err != OK:
 		push_error(\"config_error -> couldn't load keybinds\")
