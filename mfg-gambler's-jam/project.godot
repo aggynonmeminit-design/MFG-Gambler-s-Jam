@@ -19,7 +19,6 @@ config/icon="res://Game_Name/Assets/Visual/Meta/icon.svg"
 [autoload]
 
 Global="*uid://dkjouqnwhg35j"
-DialogueManager="*uid://c3rodes2l3gxb"
 SignalBus="*uid://n70kmh0lnuj8"
 Lists="*uid://xje0751dje5a"
 GameState="*uid://titiihq6131x"
