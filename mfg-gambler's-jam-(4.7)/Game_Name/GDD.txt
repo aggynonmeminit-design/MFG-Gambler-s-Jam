@@ -1,0 +1,19 @@
+
+1- 
+a) JOÃO E FELPS FALAM O NOME DO JOGO
+b) Gato cinza deve chutar gato roxo para interagir com o level e abrir o caminho para ambos chegarem à bandeira,e o player manipula o cenário a seu favor
+
+#ENGLISH -> Gray kitty must kick the purple cat so it interacts with the level and opens the path for both of them to reach the flag, the player can manipulate the scenary in their favor
+
+2-
+a) Action, Puzzle and Arcade
+b) 
+
+
+
+
+Coisas que vão mover os bichinhos
+- Caixa, quebra e desacelera mas muda a direção
+- Ovni, laser puxa um pouco pra cima 
+- Soco, Taca na direção
+- 

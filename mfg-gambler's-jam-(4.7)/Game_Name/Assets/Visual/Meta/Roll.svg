@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="16"
+   height="16"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <circle
+     cx="8"
+     cy="8"
+     r="5"
+     fill="none"
+     stroke="#8da5f3"
+     stroke-width="2"
+     id="circle1"
+     style="display:none;opacity:0.0988075" />
+  <ellipse
+     cx="-7.9989667"
+     cy="9.1729717"
+     fill="none"
+     stroke="#8da5f3"
+     stroke-width="1.33912"
+     id="circle2"
+     style="display:inline;fill:none;fill-opacity:1;stroke:#754b84;stroke-width:2.15647;stroke-dasharray:none;stroke-opacity:1"
+     rx="5.3919873"
+     ry="5.3916497"
+     transform="scale(-1,1)" />
+  <path
+     id="path77"
+     style="opacity:1;fill:#754b84;fill-opacity:1;stroke:none;stroke-width:1.23732;stroke-opacity:1"
+     d="M 14.698024,0.85058742 13.239028,8.8243927 C 12.889343,7.350409 11.761574,6.057862 10.132499,5.2639703 L 13.66193,0.536604 a 0.56315697,0.46541899 0 0 1 1.036094,0.31398342 z" />
+  <path
+     id="path3"
+     style="opacity:1;fill:#754b84;fill-opacity:1;stroke:none;stroke-width:1.23732;stroke-opacity:1"
+     d="M 1.2999098,0.85058742 2.7589058,8.8243927 C 3.1085906,7.350409 4.2363596,6.057862 5.8654345,5.2639703 L 2.3360033,0.536604 A 0.56315697,0.46541899 0 0 0 1.2999098,0.85058742 Z" />
+</svg>

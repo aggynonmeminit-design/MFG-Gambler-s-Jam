@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://4loxop0jck35"]
+
+[ext_resource type="Texture2D" uid="uid://cj8av42v1h4g1" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box_button_bg.svg" id="1_03rw8"]
+[ext_resource type="Script" uid="uid://ctigot6ykt5jw" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Slot/crate_slot.gd" id="1_26jxi"]
+[ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="3_f71e0"]
+[ext_resource type="Shader" uid="uid://b803nxqp4gpia" path="res://Game_Name/Assets/Visual/Shaders/Selection_Np/selection_np_shader.gdshader" id="4_5m57j"]
+[ext_resource type="Texture2D" uid="uid://b0dut0tg3i557" path="res://Game_Name/Assets/Visual/Stuff_Box/Selection_NinePatch/Selection.png" id="5_kgpg8"]
+[ext_resource type="Script" uid="uid://dqoo737dudf3n" path="res://Game_Name/Assets/Visual/Stuff_Box/Selection_NinePatch/selection_np.gd" id="6_dd703"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6oh7o"]
+load_path = "res://.godot/imported/Roll_Sleep1.png-3105a9cfe33e924fb9b5aca9e6286d70.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5m57j"]
+shader = ExtResource("4_5m57j")
+shader_parameter/middle_color = Color(0, 1, 0.05882353, 1)
+shader_parameter/middle_replace_color = Color(1, 1, 0, 0.019607844)
+shader_parameter/middle_color_threshold = 0.01
+shader_parameter/kick_corner_color = Color(0.019607844, 0, 1, 1)
+shader_parameter/kick_corner_replace_color = Color(0.34117648, 0.34117648, 0.34117648, 1)
+shader_parameter/kick_corner_color_threshold = 0.01
+shader_parameter/roll_corner_color = Color(1, 0.9098039, 0, 1)
+shader_parameter/roll_corner_replace_color = Color(0.65882355, 0.5176471, 0.9137255, 1)
+shader_parameter/roll_corner_color_threshold = 0.01
+shader_parameter/kick_fill_color = Color(1, 0, 0.98039216, 1)
+shader_parameter/kick_fill_replace_color = Color(0, 0, 0, 0)
+shader_parameter/kick_fill_color_threshold = 0.01
+shader_parameter/roll_fill_color = Color(1, 0, 0.015686275, 1)
+shader_parameter/roll_fill_replace_color = Color(0, 0, 0, 0)
+shader_parameter/roll_fill_color_threshold = 0.01
+
+[node name="StuffBoxSlot" type="Control" unique_id=1808212697 node_paths=PackedStringArray("animated_button", "marker", "bg", "amount_tag", "stuff_box_slot", "selection_nine_patch")]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+offset_bottom = 128.0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+offset_transform_enabled = true
+script = ExtResource("1_26jxi")
+animated_button = NodePath("AnimatedButton")
+marker = NodePath("Marker")
+bg = NodePath("Icon")
+amount_tag = NodePath("AmountTag")
+stuff_box_slot = NodePath(".")
+selection_nine_patch = NodePath("AnimatedButton/Control/SelectionNinePatch")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=655665356]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_03rw8")
+expand_mode = 1
+
+[node name="AnimatedButton" type="Button" parent="." unique_id=534213836]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.8, 0.8)
+icon = SubResource("CompressedTexture2D_6oh7o")
+flat = true
+expand_icon = true
+script = ExtResource("3_f71e0")
+REST_SCALE = Vector2(0.8, 0.8)
+HOVER_SCALE = Vector2(0.9, 0.9)
+SQUASH_SCALE = Vector2(1, 0.7)
+metadata/_custom_type_script = "uid://w5g33klujkap"
+
+[node name="Control" type="TextureRect" parent="AnimatedButton" unique_id=79742102]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -480.0
+offset_right = 480.0
+offset_bottom = 480.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_kgpg8")
+
+[node name="SelectionNinePatch" type="NinePatchRect" parent="AnimatedButton/Control" unique_id=1004706447]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_5m57j")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.3, 0.3)
+offset_transform_visual_only = false
+texture = ExtResource("5_kgpg8")
+region_rect = Rect2(10, 10, 940, 940)
+patch_margin_left = 265
+patch_margin_top = 265
+patch_margin_right = 265
+patch_margin_bottom = 265
+script = ExtResource("6_dd703")
+metadata/_custom_type_script = "uid://dqoo737dudf3n"
+
+[node name="AmountTag" type="Label" parent="." unique_id=822749759]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 123.0
+offset_right = 83.0
+offset_bottom = 168.00003
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+text = "X2"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Marker" type="Control" parent="." unique_id=635035392]
+custom_maximum_size = Vector2(0, 0)
+anchors_preset = 0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[connection signal="pressed" from="AnimatedButton" to="." method="_on_slot_pressed"]
+[connection signal="visibility_changed" from="AnimatedButton/Control/SelectionNinePatch" to="." method="_on_selection_nine_patch_visibility_changed"]

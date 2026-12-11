@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://dhu7mtj1b4cva"]
+
+[ext_resource type="Script" uid="uid://bkckou315ns5n" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Stuff_Screen/stuff_screen.gd" id="1_3q7th"]
+[ext_resource type="Texture2D" uid="uid://d2n6fffi1jxe7" path="res://Game_Name/Assets/Visual/Stuff_Box/Stuff_Box/stuff_box_birdview.png" id="1_eelt3"]
+[ext_resource type="Script" uid="uid://vmg1auj154ub" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Stuff_Screen/selection_manager.gd" id="3_7dwy8"]
+
+[node name="StuffScreenLayer" type="CanvasLayer" unique_id=221732259]
+follow_viewport_enabled = true
+
+[node name="SelectionManager" type="Control" parent="." unique_id=162635706 node_paths=PackedStringArray("stuff_screen_control", "grid_container")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("3_7dwy8")
+stuff_screen_control = NodePath("../StuffScreen")
+grid_container = NodePath("../StuffScreen/Main_Container/GridContainer")
+
+[node name="StuffScreen" type="Control" parent="." unique_id=1720677513 node_paths=PackedStringArray("main_container", "slot_placement_markers_node", "grid_container", "selection_manager")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_3q7th")
+main_container = NodePath("Main_Container")
+slot_placement_markers_node = NodePath("Main_Container/SlotPlacementMarkers")
+grid_container = NodePath("Main_Container/GridContainer")
+selection_manager = NodePath("../SelectionManager")
+
+[node name="TextureRect" type="TextureRect" parent="StuffScreen" unique_id=406341710]
+self_modulate = Color(0.6344386, 0.54652745, 0.47944844, 1)
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_eelt3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Main_Container" type="MarginContainer" parent="StuffScreen" unique_id=1719908594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 500
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 500
+theme_override_constants/margin_bottom = 200
+metadata/_edit_use_anchors_ = true
+
+[node name="GridContainer" type="GridContainer" parent="StuffScreen/Main_Container" unique_id=2021174775]
+layout_mode = 2
+columns = 4
+
+[node name="SlotPlacementMarkers" type="Node2D" parent="StuffScreen/Main_Container" unique_id=396910569]
+visible = false
+position = Vector2(920, 571)
+scale = Vector2(0.905, 0.905)
+
+[node name="SlotPlacementMarker" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=1108282065]
+position = Vector2(-351, -204)
+rotation = 0.5235988
+gizmo_extents = 196.9
+
+[node name="SlotPlacementMarker2" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=1622526489]
+position = Vector2(-351, 25)
+rotation = -0.5235988
+gizmo_extents = 196.9
+
+[node name="SlotPlacementMarker3" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=919567954]
+position = Vector2(-234, 146)
+rotation = 0.64053583
+scale = Vector2(0.99999994, 0.99999994)
+gizmo_extents = 196.9
+
+[node name="SlotPlacementMarker4" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=627570421]
+position = Vector2(-30.83014, -126.83005)
+rotation = -0.5724679
+gizmo_extents = 196.9
+
+[node name="SlotPlacementMarker5" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=1563254730]
+position = Vector2(127.16998, -3.830017)
+rotation = 0.42760566
+gizmo_extents = 196.9
+
+[node name="SlotPlacementMarker6" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=371191748]
+position = Vector2(-26.830078, 142.16992)
+rotation = -0.2268928
+gizmo_extents = 196.9
+
+[node name="SlotPlacementMarker7" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=645622588]
+position = Vector2(296.16992, 161.16998)
+rotation = 0.23911011
+scale = Vector2(0.99999994, 0.99999994)
+gizmo_extents = 196.9
+
+[node name="SlotPlacementMarker8" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=2014890970]
+position = Vector2(230.16992, -166.83005)
+rotation = 0.13439035
+gizmo_extents = 196.9
+
+[node name="SlotPlacementMarker9" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=2064838962]
+position = Vector2(442.16992, -76.83008)
+rotation = -0.09773844
+gizmo_extents = 196.9
