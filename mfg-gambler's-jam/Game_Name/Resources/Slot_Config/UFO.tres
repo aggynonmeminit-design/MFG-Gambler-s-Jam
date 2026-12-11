@@ -1,11 +1,15 @@
 [gd_resource type="Resource" script_class="SlotConfig" format=3 uid="uid://bdbc424oaji77"]
 
-[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://Game_Name/Assets/Visual/Meta/icon.svg" id="1_ilo0v"]
+[ext_resource type="Texture2D" uid="uid://bp6m7q4pxwqog" path="res://Game_Name/Assets/Visual/Thing_Sprites/UFO/OVNI_0001.png" id="1_pnahq"]
 [ext_resource type="Script" uid="uid://durxms17reopg" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Slot/Slot_Config/slot_config.gd" id="2_gm3au"]
 [ext_resource type="PackedScene" uid="uid://bypr145f3jcgb" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/UFO/ufo.tscn" id="3_tclhc"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkrbc"]
+atlas = ExtResource("1_pnahq")
+region = Rect2(339, 15, 323, 273)
+
 [resource]
 script = ExtResource("2_gm3au")
-icon = ExtResource("1_ilo0v")
+icon = SubResource("AtlasTexture_rkrbc")
 thing = ExtResource("3_tclhc")
 metadata/_custom_type_script = "uid://durxms17reopg"

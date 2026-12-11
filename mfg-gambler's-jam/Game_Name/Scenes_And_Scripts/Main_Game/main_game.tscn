@@ -58,35 +58,35 @@ layer = -1
 follow_viewport_enabled = true
 
 [node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="bg" unique_id=1497765919]
-position = Vector2(2722, -1318)
+position = Vector2(2722, -1574)
 scale = Vector2(12.97, -12.97)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.10407381
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="bg" unique_id=1021416813]
-position = Vector2(1285.1597, -88.16785)
+position = Vector2(1285.1592, -327.16797)
 scale = Vector2(2.7459855, 2.7459855)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.059655696
 
 [node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="bg" unique_id=1434590294]
-position = Vector2(-3978.8398, -74.16784)
+position = Vector2(-3978.8398, -330.16797)
 scale = Vector2(-2.746, 2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.5458499
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="bg" unique_id=917228269]
-position = Vector2(6561.1597, -82.16786)
+position = Vector2(6556.16, -338.16785)
 scale = Vector2(-2.746, 2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.10407381
 
 [node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="bg" unique_id=1593444192]
-position = Vector2(1285.1597, 2842.8398)
+position = Vector2(1285.1602, 2586.8398)
 scale = Vector2(-2.746, -2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
@@ -94,14 +94,14 @@ frame_progress = 0.579736
 flip_h = true
 
 [node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="bg" unique_id=901258187]
-position = Vector2(-3978.8398, 2856.8396)
+position = Vector2(-3978.8403, 2600.8398)
 scale = Vector2(-2.746, -2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.5458499
 
 [node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="bg" unique_id=38053283]
-position = Vector2(6561.1597, 2848.8396)
+position = Vector2(6556.16, 2592.8398)
 scale = Vector2(-2.746, -2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
@@ -117,7 +117,7 @@ texture_filter = 1
 
 [node name="Camera2D" type="Camera2D" parent="World/EntityRoot" unique_id=1074477948]
 position = Vector2(936, 313)
-zoom = Vector2(0.635, 0.635)
+zoom = Vector2(0.8, 0.8)
 script = ExtResource("2_jop47")
 
 [node name="PlayerHand" parent="World/EntityRoot" unique_id=588024415 instance=ExtResource("6_cdkjs")]

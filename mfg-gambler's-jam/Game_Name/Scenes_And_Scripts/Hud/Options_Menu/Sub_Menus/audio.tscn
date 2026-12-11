@@ -12,10 +12,19 @@ script/source = "extends VBoxContainer
 @export var main_container: VBoxContainer
 var buses : Array
 
+var config := ConfigFile.new()
+
 #==========================================================================================#
 
 func _ready() -> void:
+	var err := config.load(\"user://config.cfg\")
+	
+	if err != OK:
+		push_error(\"config_error -> couldn't load audio settings\")
+	
 	for bus in AudioServer.bus_count:
+		if err == OK:
+			AudioServer.set_bus_volume_db(bus, linear_to_db(config.get_value(\"Audio\", AudioServer.get_bus_name(bus))))
 		
 		var hbox := HBoxContainer.new()
 		hbox.set_deferred(\"theme_override_constants/separation\", 32)
@@ -31,7 +40,7 @@ func _ready() -> void:
 		slider.max_value = 1.0
 		slider.min_value = 0.0
 		slider.step = 0.01
-		slider.value = db_to_linear(AudioServer.get_bus_volume_db(bus))
+		slider.value = AudioServer.get_bus_volume_linear(bus) if err != OK else config.get_value(\"Audio\", AudioServer.get_bus_name(bus))
 		slider.custom_minimum_size = Vector2(450, 60)
 		slider.connect(\"value_changed\", change_bus_volume_from_slider.bind(bus))
 		
@@ -44,7 +53,6 @@ func _ready() -> void:
 func change_bus_volume_from_slider(volume : float, bus_idx: int): 
 	var volume_db : float = linear_to_db(volume)
 	AudioServer.set_bus_volume_db(bus_idx, volume_db)
-	print(AudioServer.get_bus_volume_db(bus_idx))
 "
 
 [node name="Audio" type="TabBar" unique_id=88475728]

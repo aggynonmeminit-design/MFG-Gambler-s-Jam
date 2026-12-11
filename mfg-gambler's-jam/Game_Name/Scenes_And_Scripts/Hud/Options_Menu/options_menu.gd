@@ -32,6 +32,9 @@ func _exit_screen() -> void:
 func save_user_config_file():
 	for action in InputMap.get_actions():
 		if not str(action).begins_with("ui_"):
-			config.set_value("Keybinds", action, InputMap.action_get_events(action)) #substituir keybinds pelo id do player? sla, se não todos os players ficam com os mesmos controles
+			config.set_value("Keybinds", action, InputMap.action_get_events(action))
 	
-	config.save("user://keybinds.cfg")
+	for bus in AudioServer.bus_count:
+		config.set_value("Audio", AudioServer.get_bus_name(bus), AudioServer.get_bus_volume_linear(bus))
+	
+	config.save("user://config.cfg")
