@@ -10,35 +10,17 @@ class_name Kick
 @export var ground_ray     : RayCast2D
 
 @export_subgroup("Variables")
-@export var freeze := false :
-	set(value):
-		freeze = value
-		obstacle_ray.enabled = !value
-		if value:
-			anim_player.pause() 
-		else:
-			anim_player.play()
 
 var wait_to_kick        := false #for _kick
 @export var kick_speed     := "Fast"
 
 #===========================================================================================#
 
-func _enter_tree() -> void:
-	SignalBus.connect("pause_game", _handle_game_paused)
-
-
-
 func _ready() -> void:
 	if Global.main_game.current_level == null: return
 	
 	else:
 		self.global_position = Global.main_game.current_level.kick_spawn_pos
-
-
-
-func _handle_game_paused(paused: bool) -> void:
-	freeze = paused
 
 
 
@@ -62,13 +44,12 @@ func _kick(body : RigidBody2D) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if !freeze:
-		_gravity()
-		if _check_if_can_kick():
-			_kick(obstacle_ray.get_collider())
-		#move_and_slide()
-		if !anim_player.is_playing():
-			anim_player.play("Placeholder")
+	_gravity()
+	if _check_if_can_kick():
+		_kick(obstacle_ray.get_collider())
+	#move_and_slide()
+	if !anim_player.is_playing():
+		anim_player.play("Placeholder")
 
 
 

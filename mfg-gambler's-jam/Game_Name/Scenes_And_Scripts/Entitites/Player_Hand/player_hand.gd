@@ -48,11 +48,12 @@ func _on_mouse_entered_btn() -> void:
 
 func _on_mouse_exited_btn() -> void:
 	#delay the anim so it doesn't change on a quick motion
-	hovering = false	
+	hovering = false
 
 
 func _on_mouse_click_btn() -> void:
 	click = true
+
 
 func _on_mouse_click_btn_off() -> void:
 	click = false

@@ -61,7 +61,7 @@ func handle_transition(screen: Screen):
 	if screen:
 		screen.show()
 	else:
-		push_error("Screen not found! Showing no screen Shikanokonoko koshi tantan instead.")
+		push_error("Screen not found! Showing no screen instead.")
 	
 	SignalBus.emit_signal("middle_of_screen_transition")
 	

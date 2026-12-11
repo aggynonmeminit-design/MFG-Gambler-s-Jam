@@ -29,15 +29,6 @@ const HOVER_TIME := 0.3
 const SQUASH_TIME := 0.2
 var _tween: Tween = null
 
-@export var paused := false :
-	set(value):
-		freeze = value
-		animation_tree.active = !value
-		#fazer animation_tree voltar para o frame atual da animação
-		if !value:
-			linear_velocity = saved_velocity
-
-var saved_velocity : Vector2
 #===================================================================================================
 
 func _ready() -> void:
@@ -45,18 +36,6 @@ func _ready() -> void:
 	if Global.main_game.current_level == null: return
 	else: 
 		self.global_position = Global.main_game.current_level.roll_spawn_pos
-	
-	SignalBus.connect("pause_game", _handle_pause)
-
-
-func _handle_pause(pause: bool) -> void:
-	if pause:
-		_save_current_speed_vector()
-	paused = pause
-
-
-func _save_current_speed_vector() -> void:
-	saved_velocity = linear_velocity
 
 
 

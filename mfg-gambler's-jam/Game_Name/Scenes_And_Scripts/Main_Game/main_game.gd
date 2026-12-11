@@ -19,9 +19,9 @@ class_name MainGame
 #@export var hud_root          : Control
 @export var pause_layer        : CanvasLayer
 @export var pause_root         : Control
+@export var pause_menu         : Control
 @export var transition_layer   : CanvasLayer
 @export var transition_root    : Control
-@export var pause_btn          : Button
 @export_category("Values")
 @export_subgroup("Level")
 @export var current_level      : Level = null
@@ -29,6 +29,7 @@ class_name MainGame
 
 
 const STUFF_BOX_HUD = preload("uid://eon8t1dq4i2x")
+const INVENTORY = preload("uid://rmra76m604oi")
 const ROLL = preload("uid://dti2g14gybgvl")
 const KICK = preload("uid://ctxk3tc574of1")
 
@@ -38,9 +39,14 @@ const KICK = preload("uid://ctxk3tc574of1")
 func _ready() -> void:
 	Global.main_game = self
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	SignalBus.connect("return_to_title", _unload_level)
 
 func _load_level(new_level_name: String = "Debug Level") -> void:
-	pause_btn.show()
+	for i in level_root.get_children():
+		if i is Level:
+			push_error("Level already instantiated...")
+			return
+	
 	var new_level_pckd_scene : PackedScene = Lists.Levels.get(new_level_name)
 	var new_level := new_level_pckd_scene.instantiate()
 	if new_level == null:
@@ -59,3 +65,27 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 	if !new_level.instantiate_stuff_box_hud == null:
 		var stuff_box_hud_ins := STUFF_BOX_HUD.instantiate()
 		hud_layer.add_child(stuff_box_hud_ins)
+	
+	pause_menu.can_open = true
+
+
+## MELHORE ESSE CÓDIGO ASQUEROSO PLS (ainda sim funciona i guess)
+## O que eu faria para melhorar: faria tudo relacionado ao level ficar dentro de level_root (não acontece, já que certas coisas ficam em entity_root e em hud_layer)
+## Caso tudo ficasse dentro de level_root era só deletar tudo que ta la dentro, mas esse não é o caso
+func _unload_level() -> void:
+	for i in level_root.get_children():
+		if i is Level or i.name == "StuffScreenLayer":
+			i.queue_free()
+	
+	for i in entity_root.get_children():
+		if i is Roll or i is Kick:
+			i.queue_free()
+	
+	for i in hud_layer.get_children():
+		if i.name == "StuffBoxHud" or i.name == "Inventory":
+			i.queue_free()
+	
+	current_level = null
+	current_level_str = ""
+	camera2D.global_position = main_screen_pos.global_position
+	SignalBus.emit_signal("screen_transition", "", "title_screen")

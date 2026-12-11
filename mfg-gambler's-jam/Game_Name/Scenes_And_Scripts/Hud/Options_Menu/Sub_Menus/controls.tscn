@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://c3r1mkhw0l75a"]
+
+[sub_resource type="GDScript" id="GDScript_18xvu"]
+script/source = "extends Screen
+
+@onready var window: Window = %Window
+
+var awaiting_action := \"\"
+var input_changed_to := \"\"
+var config := ConfigFile.new()
+var keybinds := {}
+
+signal mapping_changed
+
+#=============================================================================================================================================#
+
+func _ready() -> void:
+	load_config()
+	update_button_text()
+	SignalBus.connect(\"request_keybind_change\", _on_button_pressed)
+
+
+
+func _on_button_pressed(btn_action: String, btn: Button) -> void:
+	if awaiting_action != \"\":
+		push_warning(\"An action is already being awaited!\")
+		return
+	
+	if !InputMap.has_action(btn_action):
+		push_error(\"Error: button_action_not_found, value -> \" + btn_action)
+		return
+	
+	var last_action := btn.text
+	
+	awaiting_action = btn_action
+	btn.text = \"Press any key...\"
+	btn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+	await mapping_changed
+	
+	btn.mouse_filter = Control.MOUSE_FILTER_STOP
+	
+	if input_changed_to != \"\":
+		btn.text = input_changed_to 
+		SignalBus.emit_signal(\"save_input_actions\")
+	else: 
+		btn.text = last_action
+	
+	input_changed_to = \"\"
+	
+	load_config()
+
+
+
+func _input(event: InputEvent) -> void:
+	if awaiting_action == \"\":
+		return
+	
+	if event is InputEventKey and event.pressed and !event.is_echo():
+		change_mapping(awaiting_action, event)
+		awaiting_action = \"\"
+	elif event is InputEventMouseButton and event.pressed:
+		change_mapping(awaiting_action, event)
+		awaiting_action = \"\"
+
+
+
+func change_mapping(map: String, event_to_change_to: InputEvent) -> void:
+	if map == \"\":
+		return
+	
+	for action in keybinds.keys():
+		var event_to_check = keybinds.get(str(action))
+		
+		print(event_to_check, \" == \", event_to_change_to.as_text())
+		
+		if event_to_check == event_to_change_to.as_text() and action != map:
+			push_warning(\"Action already registered: %s has the same bind as %s\" %[map,action])
+			mapping_changed.emit()
+			window.visible = true
+			return
+	
+	InputMap.action_erase_events(map)
+	InputMap.action_add_event(map, event_to_change_to)
+	
+	input_changed_to = event_to_change_to.as_text()
+	mapping_changed.emit()
+
+
+
+func update_button_text() -> void:
+	for btn in get_tree().get_nodes_in_group(\"Buttons\"):
+		if btn is Button and keybinds.has(btn.name):
+			btn.text = keybinds[btn.name]
+
+
+
+func load_config():
+	var err := config.load(\"user://keybinds.cfg\")
+	
+	if err != OK:
+		push_error(\"config_error -> couldn't load keybinds\")
+	
+	for action in InputMap.get_actions():
+		if !str(action).begins_with(\"ui_\"):
+			var event = config.get_value(\"Keybinds\", action)
+			
+			if !event:
+				push_error(\"config_error -> couldn't fetch Keybinds\")
+				return 
+			
+			if event.size() > 0:
+				var txt = event[0].as_text()
+				keybinds[action] = txt.trim_suffix(\" - Physical\")
+
+
+
+func _on_window_close_requested() -> void:
+	window.visible = false
+"
+
+[sub_resource type="GDScript" id="GDScript_j1jlk"]
+script/source = "extends VBoxContainer
+
+#+==============================================================================================================================================#
+
+func _ready() -> void:
+	generate_inputs()
+
+
+
+func generate_inputs() -> void:
+	for child in get_children():
+		child.queue_free()
+	
+	for action in InputMap.get_actions():
+		if action.begins_with(\"ui_\"):
+			continue
+		
+		var events := InputMap.action_get_events(action)
+		
+		#=============================================================#
+		#                            label                            #
+		#=============================================================#
+		
+		var label := Label.new()
+		label.text = action.to_pascal_case() + \":\"
+		label.add_theme_font_size_override(\"\", 32)
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label.custom_minimum_size = Vector2(450, 90)
+		
+		#==============================================================#
+		#                             hbox                             #
+		#==============================================================#
+		
+		var hbox := HBoxContainer.new()
+		hbox.alignment = BoxContainer.ALIGNMENT_CENTER
+		hbox.add_child(label)
+		
+		for event in events:
+			#==============================================================#
+			#                            button                            #
+			#==============================================================#
+			
+			var button := AnimatedButton.new()
+			button.text = get_inputEvent_string(event) 
+			button.custom_minimum_size = Vector2(450, 90)
+			button.focus_mode = Control.FOCUS_NONE
+			button.add_theme_font_size_override(\"\", 32)
+			button.connect(\"pressed\", _on_button_pressed.bind(action, button))
+			
+			hbox.add_child(button)
+		
+		add_child(hbox)
+
+
+
+func get_inputEvent_string(event: InputEvent) -> String:
+	if event is InputEventKey:
+		if event.ctrl_pressed:
+			return \"Ctrl + \" + OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode))
+		if event.shift_pressed:
+			return \"Shift + \" + OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode))
+		if event.alt_pressed:
+			return \"Alt + \" + OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode))
+			
+			
+		return OS.get_keycode_string(DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode))
+	
+	if event is InputEventMouseButton:
+		return str(event.as_text())
+	
+	return event.as_text()
+
+
+
+func _on_button_pressed(action: String, button: Button) -> void:
+	SignalBus.emit_signal(\"request_keybind_change\", action, button)
+"
+
+[node name="Controls" type="Control" unique_id=1381725854]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_18xvu")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2139938665]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer" unique_id=773207393]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer" unique_id=2007021668]
+layout_mode = 2
+theme_override_constants/separation = 16
+script = SubResource("GDScript_j1jlk")
+
+[node name="Window" type="Window" parent="." unique_id=511047008]
+unique_name_in_owner = true
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(800, 400)
+visible = false
+unresizable = true
+always_on_top = true
+unfocusable = true
+minimize_disabled = true
+maximize_disabled = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Window" unique_id=2124681238]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Label" type="Label" parent="Window/MarginContainer" unique_id=1540087171]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Key already registered! Try again."
+horizontal_alignment = 1
+
+[connection signal="close_requested" from="Window" to="." method="_on_window_close_requested"]

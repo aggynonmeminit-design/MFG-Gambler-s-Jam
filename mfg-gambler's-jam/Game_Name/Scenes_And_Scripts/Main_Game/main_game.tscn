@@ -7,9 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://qhlo1ksjxlac" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Selection/level_selection.tscn" id="4_f2svu"]
 [ext_resource type="PackedScene" uid="uid://dxyirdjo4gamb" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand_render.tscn" id="4_qslft"]
 [ext_resource type="PackedScene" uid="uid://5yieeta8ipj6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.tscn" id="6_cdkjs"]
-[ext_resource type="Script" uid="uid://c73g8q2tf2xn5" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/pause_btn.gd" id="7_r7gro"]
+[ext_resource type="PackedScene" uid="uid://cmbokjiftgdo5" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/options_menu.tscn" id="7_n6buk"]
+[ext_resource type="PackedScene" uid="uid://byh030wcscumk" path="res://Game_Name/Scenes_And_Scripts/Hud/Pause_Menu/pause_menu.tscn" id="8_r7gro"]
 
-[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "main_screen_pos", "hud_layer", "pause_layer", "pause_root", "transition_layer", "transition_root", "pause_btn")]
+[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "main_screen_pos", "hud_layer", "pause_layer", "pause_root", "pause_menu", "transition_layer", "transition_root")]
 process_mode = 3
 script = ExtResource("1_njs6d")
 world = NodePath("World")
@@ -24,9 +25,9 @@ main_screen_pos = NodePath("HudLayer/MainScreenPos")
 hud_layer = NodePath("HudLayer")
 pause_layer = NodePath("PauseLayer")
 pause_root = NodePath("PauseLayer/PauseRoot")
+pause_menu = NodePath("PauseLayer/PauseMenu")
 transition_layer = NodePath("TransitionLayer")
 transition_root = NodePath("TransitionLayer/TransitionRoot")
-pause_btn = NodePath("HudLayer/PauseBtn")
 
 [node name="World" type="Node2D" parent="." unique_id=555997729]
 process_mode = 1
@@ -62,19 +63,8 @@ visible = false
 [node name="LevelSelection" parent="HudLayer" unique_id=1773164764 instance=ExtResource("4_f2svu")]
 visible = false
 
-[node name="PauseBtn" type="Button" parent="HudLayer" unique_id=420365051]
+[node name="OptionsMenu" parent="HudLayer" unique_id=2088658057 instance=ExtResource("7_n6buk")]
 visible = false
-custom_minimum_size = Vector2(128, 128)
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -8.0
-offset_bottom = 8.0
-grow_horizontal = 0
-theme_override_font_sizes/font_size = 32
-text = "PLAYING"
-script = ExtResource("7_r7gro")
-metadata/_custom_type_script = "uid://w5g33klujkap"
 
 [node name="StuffScreenPos" type="Marker2D" parent="HudLayer" unique_id=1531670326]
 position = Vector2(6000, -3000)
@@ -100,6 +90,9 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="PauseMenu" parent="PauseLayer" unique_id=156251948 instance=ExtResource("8_r7gro")]
+mouse_filter = 2
 
 [node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=263439040]
 layer = 10
