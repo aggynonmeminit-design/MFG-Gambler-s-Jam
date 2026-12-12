@@ -1,4 +1,5 @@
 extends Area2D
+class_name PlayerHand
 
 @export var hand_render_pos_marker: Marker2D
 @export var picking_up := false
@@ -15,7 +16,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_update_position()
-	
 	if picking_up:
 		for object in objects_in_area:
 			if object.has_method("_get_kicked"):
@@ -70,3 +70,9 @@ func _on_body_exited(body: Node2D) -> void:
 	if picking_up == null or picking_up == true: return
 	objects_in_area.erase(body)
 	print(objects_in_area)
+
+func _force_release(doit : bool = false) -> void:
+	
+	picking_up = false
+	for object in objects_in_area:
+		objects_in_area.erase(object)

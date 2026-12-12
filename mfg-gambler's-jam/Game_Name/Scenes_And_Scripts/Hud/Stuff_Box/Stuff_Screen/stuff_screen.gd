@@ -18,16 +18,6 @@ var slot_config_array               : Array = ["c", 1]
 func _ready() -> void:
 	slot_config_array = Lists.Level_slot_amount.get(Global.main_game.current_level_str)
 	
-	#for child in slot_placement_markers_node.get_children():
-		#slot_placement_markers.append(child)
-		#
-	#for placement in slot_placement_markers:
-		#slot_placement_marker_positions.append(placement.global_position)
-		#slot_placement_marker_rotations.append(placement.rotation)
-	#
-	#slot_placement_marker_positions_left = slot_placement_marker_positions
-	#slot_placement_marker_rotations_left = slot_placement_marker_rotations
-
 	for i in range(0, _get_first_int_index(slot_config_array), 1):
 		_generate_slot_from_config(i)
 		

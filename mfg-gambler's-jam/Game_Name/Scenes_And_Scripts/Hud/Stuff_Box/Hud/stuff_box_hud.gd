@@ -19,6 +19,7 @@ func _level_paused(level_paused):
 	anim.play_backwards("Pop_up")
 
 func _generate_stuff_screen() -> void:
+	
 	stuff_screen_pos = Global.main_game.stuff_screen_pos
 	main_screen_pos = Global.main_game.main_screen_pos
 	
@@ -26,11 +27,17 @@ func _generate_stuff_screen() -> void:
 		await _go_to_screen()
 		return
 	
-	var stuff_screen = STUFF_SCREEN.instantiate()
+	var stuff_screen
+	for child in Global.main_game.level_root.get_children():
+		if child.name == "StuffScreenLayer":
+			stuff_screen = child
+		else:
+			stuff_screen = STUFF_SCREEN.instantiate()
+			Global.main_game.level_root.add_child(stuff_screen)
 	stuff_screen.follow_viewport_enabled = true
 	
 	
-	Global.main_game.level_root.add_child(stuff_screen)
+	
 	var stuff_screen_pos_offset = stuff_screen_pos.global_position - stuff_screen.get_child(0).size /2 
 	stuff_screen.find_child("StuffScreen").global_position = stuff_screen_pos_offset
 	await _go_to_screen()
@@ -46,7 +53,7 @@ func _go_to_screen() -> void:
 	match Global.main_game.camera2D.global_position:
 		main_screen_pos.global_position: _tween.tween_property(Global.main_game.camera2D, "global_position", stuff_screen_pos.global_position,1); SignalBus.emit_signal("change_selection_np_visibility")
 		stuff_screen_pos.global_position: _tween.tween_property(Global.main_game.camera2D, "global_position", main_screen_pos.global_position,1); SignalBus.emit_signal("going_to_screen"); 
-		_: push_error("i give up in this")
+		_: push_error("i give up on this")
 	await _tween.finished
 
 

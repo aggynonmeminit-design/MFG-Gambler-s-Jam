@@ -17,6 +17,7 @@ signal player_hand_hover_on
 signal player_hand_hover_off
 signal player_hand_click
 signal player_hand_click_off
+signal force_release
 
 #Inventory
 signal put_stuff_in_inventory

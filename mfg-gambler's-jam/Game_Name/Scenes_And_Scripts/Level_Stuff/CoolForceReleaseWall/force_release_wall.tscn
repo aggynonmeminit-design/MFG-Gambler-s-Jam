@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dxedlevbrntek"]
+
+[ext_resource type="Script" uid="uid://unxtwp4twqrb" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/CoolForceReleaseWall/force_release_area.gd" id="1_wpvvh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76k1i"]
+size = Vector2(333, 219)
+
+[node name="Area2D" type="Area2D" unique_id=363534485]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("1_wpvvh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=144354220]
+position = Vector2(162, 96)
+shape = SubResource("RectangleShape2D_76k1i")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

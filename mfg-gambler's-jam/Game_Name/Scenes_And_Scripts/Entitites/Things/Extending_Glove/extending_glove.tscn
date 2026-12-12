@@ -60,9 +60,6 @@ animations = [{
 "speed": 12.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_j7xm2"]
-radius = 20.0
-
 [sub_resource type="Animation" id="Animation_ygktr"]
 resource_name = "In Waiting"
 length = 0.041666668
@@ -71,7 +68,7 @@ step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("ExtendingGlove/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -83,7 +80,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("ExtendingGlove/AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -100,7 +97,7 @@ step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("ExtendingGlove/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -112,7 +109,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("ExtendingGlove/AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -127,7 +124,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/path = NodePath("ExtendingGlove/AnimatedSprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -139,7 +136,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/path = NodePath("ExtendingGlove/AnimatedSprite2D:animation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -156,7 +153,7 @@ step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("ExtendingGlove/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -168,7 +165,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("ExtendingGlove/AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -186,43 +183,60 @@ _data = {
 &"Retreat": SubResource("Animation_kspma")
 }
 
-[node name="ExtendingGlove" type="StaticBody2D" unique_id=506678966 node_paths=PackedStringArray("anim_player", "ray_cast")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_j7xm2"]
+radius = 20.0
+
+[node name="ExtendingGlove" type="StaticBody2D" unique_id=506678966 node_paths=PackedStringArray("anim_player", "ray_cast", "extending_glove")]
 position = Vector2(-4.112721e-06, 0)
 scale = Vector2(1.6, 1.6)
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_73ijg")
 anim_player = NodePath("AnimationPlayer")
-ray_cast = NodePath("RayCast2D")
+ray_cast = NodePath("ExtendingGlove/RayCast2D")
+extending_glove = NodePath("ExtendingGlove")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=926854140]
-position = Vector2(76.875, 0)
+[node name="ExtendingGlove" type="StaticBody2D" parent="." unique_id=216598631]
 scale = Vector2(0.99999994, 0.99999994)
+collision_layer = 16
+collision_mask = 16
+
+[node name="Area2D" type="Area2D" parent="ExtendingGlove" unique_id=926854140]
+position = Vector2(76.875, 0)
 collision_layer = 6
 collision_mask = 6
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=455193553]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExtendingGlove/Area2D" unique_id=455193553]
 position = Vector2(37, 0)
 shape = SubResource("RectangleShape2D_j7xm2")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1255622055]
-position = Vector2(76.87499, 0)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ExtendingGlove" unique_id=1255622055]
+position = Vector2(76.875, 0)
+scale = Vector2(1.0000001, 1.0000001)
 sprite_frames = SubResource("SpriteFrames_73ijg")
 animation = &"Punch"
 frame = 1
 
-[node name="PickUpColl" type="CollisionShape2D" parent="." unique_id=477784322]
-position = Vector2(-0.125, 0)
-shape = SubResource("CircleShape2D_j7xm2")
-debug_color = Color(0.88233536, 0.32717732, 0.20909005, 0.41960785)
-
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1640648441]
+[node name="RayCast2D" type="RayCast2D" parent="ExtendingGlove" unique_id=1640648441]
 position = Vector2(76.875, 0)
-scale = Vector2(0.99999994, 0.99999994)
 target_position = Vector2(150, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1534677437]
 libraries/ = SubResource("AnimationLibrary_l77s4")
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered_area"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_body_exited_area"]
+[node name="CheckButton" type="CheckButton" parent="." unique_id=1997229631]
+offset_left = -44.999992
+offset_top = 37.5
+offset_right = 3.0000076
+offset_bottom = 83.5
+scale = Vector2(1.865, 1.865)
+flat = true
+
+[node name="PickUpColl" type="CollisionShape2D" parent="." unique_id=477784322]
+position = Vector2(-0.12499998, 0)
+shape = SubResource("CircleShape2D_j7xm2")
+debug_color = Color(0.88233536, 0.32717732, 0.20909005, 0.41960785)
+
+[connection signal="body_entered" from="ExtendingGlove/Area2D" to="." method="_on_body_entered_area"]
+[connection signal="body_exited" from="ExtendingGlove/Area2D" to="." method="_on_body_exited_area"]
+[connection signal="toggled" from="CheckButton" to="." method="_on_check_button_toggled"]

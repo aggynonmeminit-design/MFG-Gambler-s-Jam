@@ -37,6 +37,8 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_lsbgp"]
+
 [node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "level_music_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "main_screen_pos", "hud_layer", "pause_layer", "pause_root", "pause_menu", "transition_layer", "transition_root", "play_level_btn_container")]
 process_mode = 3
 script = ExtResource("1_njs6d")
@@ -111,6 +113,9 @@ scale = Vector2(-2.746, -2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.10407381
+
+[node name="AnimatedSprite2D8" type="AnimatedSprite2D" parent="bg" unique_id=1930888616]
+sprite_frames = SubResource("SpriteFrames_lsbgp")
 
 [node name="World" type="Node2D" parent="." unique_id=555997729]
 process_mode = 1

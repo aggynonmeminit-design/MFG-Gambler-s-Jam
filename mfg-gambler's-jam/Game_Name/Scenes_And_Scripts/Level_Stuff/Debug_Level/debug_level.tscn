@@ -3,7 +3,85 @@
 [ext_resource type="Script" uid="uid://42cttp7aaqoc" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/Debug_Level/debug_level.gd" id="1_trn8k"]
 [ext_resource type="Texture2D" uid="uid://bwabhup1otaqr" path="res://Game_Name/Assets/Visual/Level/pratorefora.png" id="2_a1stw"]
 [ext_resource type="Texture2D" uid="uid://c0gkvkqtusulh" path="res://Game_Name/Assets/Visual/Level/plataformamadeira.png" id="3_icxqb"]
+[ext_resource type="Script" uid="uid://unxtwp4twqrb" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/CoolForceReleaseWall/force_release_area.gd" id="4_g7rqa"]
+[ext_resource type="Script" uid="uid://capqu17sfjqbr" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/CoolForceReleaseWall/fselection_nine_patch.gd" id="4_hvsbl"]
 [ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="5_nh5af"]
+[ext_resource type="Texture2D" uid="uid://b0dut0tg3i557" path="res://Game_Name/Assets/Visual/Stuff_Box/Selection_NinePatch/Selection.png" id="6_46m15"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aji1t"]
+size = Vector2(740, 455)
+
+[sub_resource type="Shader" id="Shader_2pl2j"]
+code = "shader_type canvas_item;
+
+uniform vec4 middle_color : source_color;
+uniform vec4 middle_replace_color : source_color;
+uniform float middle_color_threshold : hint_range(0.01, 1.0, 0.001);
+
+uniform vec4 kick_corner_color : source_color;
+uniform vec4 kick_corner_replace_color : source_color;
+uniform float kick_corner_color_threshold : hint_range(0.01, 1.0, 0.001);
+
+uniform vec4 roll_corner_color : source_color;
+uniform vec4 roll_corner_replace_color : source_color;
+uniform float roll_corner_color_threshold : hint_range(0.01, 1.0, 0.001);
+
+uniform vec4 kick_fill_color : source_color;
+uniform vec4 kick_fill_replace_color : source_color;
+uniform float kick_fill_color_threshold : hint_range(0.01, 1.0, 0.001);
+
+uniform vec4 roll_fill_color : source_color;
+uniform vec4 roll_fill_replace_color : source_color;
+uniform float roll_fill_color_threshold : hint_range(0.01, 1.0, 0.001);
+
+//=====================================================================================================================//
+
+void fragment() {
+	vec4 tex_color = texture(TEXTURE, UV);
+	
+	float middle_distance = length(tex_color.rgb - middle_color.rgb);
+	float kick_corner_distance = length(tex_color.rgb - kick_corner_color.rgb);
+	float roll_corner_distance = length(tex_color.rgb - roll_corner_color.rgb);
+	float kick_fill_distance = length(tex_color.rgb - kick_fill_color.rgb);
+	float roll_fill_distance = length(tex_color.rgb - roll_fill_color.rgb);
+	
+	if(middle_distance < middle_color_threshold){
+	tex_color = middle_replace_color;
+	}
+	else if(kick_corner_distance < kick_corner_color_threshold){
+		tex_color = kick_corner_replace_color;
+	}
+	else if(roll_corner_distance < roll_corner_color_threshold){
+		tex_color = roll_corner_replace_color;
+	}
+	else if(kick_fill_distance < kick_fill_color_threshold){
+		tex_color = kick_fill_replace_color;
+	}
+	else if(roll_fill_distance < roll_fill_color_threshold){
+		tex_color = roll_fill_replace_color;
+	}
+	
+	COLOR = tex_color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_778q7"]
+shader = SubResource("Shader_2pl2j")
+shader_parameter/middle_color = Color(0, 1, 0.05882353, 1)
+shader_parameter/middle_replace_color = Color(0.85490197, 0.047058824, 0, 0.34509805)
+shader_parameter/middle_color_threshold = 0.01
+shader_parameter/kick_corner_color = Color(0.019607844, 0, 1, 1)
+shader_parameter/kick_corner_replace_color = Color(0.34117648, 0.34117648, 0.34117648, 1)
+shader_parameter/kick_corner_color_threshold = 0.01
+shader_parameter/roll_corner_color = Color(1, 0.9098039, 0, 1)
+shader_parameter/roll_corner_replace_color = Color(0.65882355, 0.5176471, 0.9137255, 1)
+shader_parameter/roll_corner_color_threshold = 0.01
+shader_parameter/kick_fill_color = Color(1, 0, 0.98039216, 1)
+shader_parameter/kick_fill_replace_color = Color(0, 0, 0, 0)
+shader_parameter/kick_fill_color_threshold = 0.01
+shader_parameter/roll_fill_color = Color(1, 0, 0.015686275, 1)
+shader_parameter/roll_fill_replace_color = Color(0, 0, 0, 0)
+shader_parameter/roll_fill_color_threshold = 0.01
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eudtp"]
 size = Vector2(500, 50)
@@ -18,6 +96,34 @@ roll_spawner = NodePath("RollSpawner")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=1450722622]
 
+[node name="ForceRelease" type="Area2D" parent="Platforms" unique_id=1102240439 node_paths=PackedStringArray("collision_shape_2d", "selection_nine_patch")]
+script = ExtResource("4_g7rqa")
+collision_shape_2d = NodePath("CollisionShape2D")
+selection_nine_patch = NodePath("SelectionNinePatch")
+metadata/_custom_type_script = "uid://unxtwp4twqrb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/ForceRelease" unique_id=1588465057]
+position = Vector2(173, 368.5)
+shape = SubResource("RectangleShape2D_aji1t")
+debug_color = Color(1, 0, 0.14999962, 0.13333334)
+
+[node name="SelectionNinePatch" type="NinePatchRect" parent="Platforms/ForceRelease" unique_id=1319009443]
+texture_filter = 1
+material = SubResource("ShaderMaterial_778q7")
+offset_left = -228.0
+offset_top = -629.99994
+offset_right = 10411.999
+offset_bottom = 5644.9995
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_46m15")
+region_rect = Rect2(10, 10, 940, 940)
+patch_margin_left = 265
+patch_margin_top = 265
+patch_margin_right = 265
+patch_margin_bottom = 265
+script = ExtResource("4_hvsbl")
+metadata/_custom_type_script = "uid://dqoo737dudf3n"
+
 [node name="StaticBody2D" type="StaticBody2D" parent="Platforms" unique_id=1897369471 groups=["Safe Ground"]]
 position = Vector2(107, 562)
 
@@ -30,7 +136,7 @@ texture = ExtResource("2_a1stw")
 shape = SubResource("RectangleShape2D_eudtp")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="Platforms" unique_id=1116561116 groups=["Safe Ground"]]
-position = Vector2(1808, 562)
+position = Vector2(1509, 196)
 
 [node name="Plataformamadeira2" type="Sprite2D" parent="Platforms/StaticBody2D2" unique_id=1101209448]
 position = Vector2(-8.583069e-05, 6.67572e-06)
@@ -54,10 +160,11 @@ texture = ExtResource("3_icxqb")
 shape = SubResource("RectangleShape2D_fswy4")
 
 [node name="Flag" parent="." unique_id=1804851373 instance=ExtResource("5_nh5af")]
-position = Vector2(1823, 466)
+position = Vector2(1501, 263)
+scale = Vector2(1, -1)
 
 [node name="KickSpawner" type="Marker2D" parent="." unique_id=1619889880]
-position = Vector2(53, 452)
+position = Vector2(53, 484)
 
 [node name="RollSpawner" type="Marker2D" parent="." unique_id=477104926]
 position = Vector2(145, 484)

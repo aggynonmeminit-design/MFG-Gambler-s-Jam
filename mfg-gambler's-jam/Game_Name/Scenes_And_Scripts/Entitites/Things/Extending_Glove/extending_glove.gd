@@ -3,6 +3,7 @@ extends Thing
 @export_subgroup("Nodes")
 @export var anim_player : AnimationPlayer
 @export var ray_cast    : RayCast2D 
+@export var extending_glove: StaticBody2D
 
 var body : Roll 
 
@@ -58,3 +59,9 @@ func _play_in_waiting_post_kick() -> void:
 func _on_body_exited_area(_body : Roll) -> void:
 	if _body == body and !wait_to_activate:
 		body = null
+
+
+func _on_check_button_toggled(toggled_on: bool) -> void:
+	match toggled_on:
+		true: extending_glove.scale.x = 1
+		false: extending_glove.scale.x = -1
