@@ -7,8 +7,8 @@ extends Thing
 #===================================================================================================
 
 func _on_body_entered_area(body: Roll) -> void:
-	if get_tree().paused == true:
-		await SignalBus.pause_game
+	if Global.main_game.play_level_btn_container.level_paused:
+		return
 	if been_used: 
 		return
 	anim_player.stop()

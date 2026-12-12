@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cmbokjiftgdo5" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/options_menu.tscn" id="7_n6buk"]
 [ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="8_calb1"]
 [ext_resource type="PackedScene" uid="uid://byh030wcscumk" path="res://Game_Name/Scenes_And_Scripts/Hud/Pause_Menu/pause_menu.tscn" id="8_r7gro"]
+[ext_resource type="Script" uid="uid://njpsn23fsheh" path="res://Game_Name/Scenes_And_Scripts/Main_Game/play_level_btn_container.gd" id="9_ew150"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1b0c5"]
 animations = [{
@@ -35,39 +36,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="GDScript" id="GDScript_calb1"]
-script/source = "extends MarginContainer
-
-@export var play_level_btn: AnimatedButton
-@export var level_paused := true :
-	set(value):
-		level_paused = value
-		_handle_btn_text()
-
-#============================================================================#
-
-func _ready() -> void:
-	_handle_btn_text()
-
-
-func _on_play_level_btn_pressed() -> void:
-	if level_paused:
-		level_paused = false
-		SignalBus.emit_signal(\"level_play\", level_paused)
-		return
-	
-	level_paused = true
-	SignalBus.emit_signal(\"level_play\", level_paused)
-	SignalBus.emit_signal(\"restart_level\")
-
-
-func _handle_btn_text() -> void:
-	match level_paused:
-		false: play_level_btn.text = \"↺\"
-		true:  play_level_btn.text = \"▶\"
-"
-
-[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "level_music_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "main_screen_pos", "hud_layer", "pause_layer", "pause_root", "pause_menu", "transition_layer", "transition_root")]
+[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "level_music_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "main_screen_pos", "hud_layer", "pause_layer", "pause_root", "pause_menu", "transition_layer", "transition_root", "play_level_btn_container")]
 process_mode = 3
 script = ExtResource("1_njs6d")
 world = NodePath("World")
@@ -86,6 +55,7 @@ pause_root = NodePath("PauseLayer/PauseRoot")
 pause_menu = NodePath("PauseLayer/PauseRoot/PauseMenu")
 transition_layer = NodePath("TransitionLayer")
 transition_root = NodePath("TransitionLayer/TransitionRoot")
+play_level_btn_container = NodePath("HudLayer/PlayLevelBtnContainer")
 
 [node name="bg" type="CanvasLayer" parent="." unique_id=1291699126]
 layer = -1
@@ -184,7 +154,7 @@ theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
-script = SubResource("GDScript_calb1")
+script = ExtResource("9_ew150")
 play_level_btn = NodePath("PlayLevelBtn")
 
 [node name="PlayLevelBtn" type="Button" parent="HudLayer/PlayLevelBtnContainer" unique_id=1978053067]

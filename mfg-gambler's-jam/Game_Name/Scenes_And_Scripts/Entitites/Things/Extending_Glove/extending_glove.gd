@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 func _on_body_entered_area(new_body: Roll) -> void:
-	if get_tree().paused == true:
+	if Global.main_game.play_level_btn_container.level_paused:
 		return
 	if wait_to_activate: 
 		return
@@ -39,8 +39,8 @@ func _on_body_entered_area(new_body: Roll) -> void:
 
 
 func _play_in_waiting_post_kick() -> void:
-	if get_tree().paused == true:
-		await SignalBus.pause_game
+	if Global.main_game.play_level_btn_container.level_paused:
+		await SignalBus.level_paused_changed
 	anim_player.play("Punch")
 	
 	AudioHandler.handle_stream_creation(self, preload("uid://bvpon6oqvkpsk"))

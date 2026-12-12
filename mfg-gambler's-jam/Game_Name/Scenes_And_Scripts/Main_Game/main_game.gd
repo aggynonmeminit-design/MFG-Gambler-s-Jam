@@ -27,6 +27,7 @@ class_name MainGame
 @export_subgroup("Level")
 @export var current_level      : Level = null
 @export var current_level_str  : String = ""
+@export var play_level_btn_container: MarginContainer
 
 
 const STUFF_BOX_HUD = preload("uid://eon8t1dq4i2x")

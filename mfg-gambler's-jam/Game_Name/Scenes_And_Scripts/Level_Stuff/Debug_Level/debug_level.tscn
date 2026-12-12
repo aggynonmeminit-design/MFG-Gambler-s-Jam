@@ -22,8 +22,8 @@ roll_spawner = NodePath("RollSpawner")
 position = Vector2(107, 562)
 
 [node name="Pratorefora" type="Sprite2D" parent="Platforms/StaticBody2D" unique_id=1078481691]
-position = Vector2(10.4999695, 162)
-scale = Vector2(0.74899995, 0.809)
+position = Vector2(-0.9999962, 221)
+scale = Vector2(0.69124997, 1.2005626)
 texture = ExtResource("2_a1stw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D" unique_id=1830498000]

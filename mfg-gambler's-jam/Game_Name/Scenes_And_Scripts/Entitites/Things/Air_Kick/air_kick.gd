@@ -18,7 +18,7 @@ func _ready() -> void:
 
 
 func _on_los_Roll_entered(new_body: Roll) -> void:
-	if get_tree().paused == true:
+	if Global.main_game.play_level_btn_container.level_paused:
 		return
 	if wait_to_activate == true: return
 	body = new_body
@@ -58,15 +58,15 @@ func _physics_process(delta: float) -> void:
 
 
 func _play_in_waiting_post_kick() -> void:
-	if get_tree().paused == true:
-		await SignalBus.pause_game
+	if Global.main_game.play_level_btn_container.level_paused:
+		await SignalBus.level_paused_changed
 	await get_tree().create_timer(0.3).timeout
 	anim_player.play("In Waiting")
 
 
 
 func _move_body_to_target_pos(delta : float) -> void:
-	if get_tree().paused == true:
+	if Global.main_game.play_level_btn_container.level_paused:
 		return
 	var target = marker_2d.global_position
 	if body.global_position != target:

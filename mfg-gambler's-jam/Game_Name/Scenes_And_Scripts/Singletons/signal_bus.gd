@@ -6,6 +6,7 @@ signal level_finished
 signal restart_level
 signal level_play
 signal pause_game
+signal level_paused_changed
 
 signal shake_camera
 signal roll_got_kicked

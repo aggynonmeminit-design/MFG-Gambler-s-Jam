@@ -1,124 +1,10 @@
 [gd_scene format=3 uid="uid://bypr145f3jcgb"]
 
+[ext_resource type="Script" uid="uid://bkqyr4vykiv38" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/UFO/ufo.gd" id="1_e3ttv"]
 [ext_resource type="Texture2D" uid="uid://bp6m7q4pxwqog" path="res://Game_Name/Assets/Visual/Thing_Sprites/UFO/OVNI_0001.png" id="1_eo2mx"]
 [ext_resource type="Texture2D" uid="uid://c5xsmcn01arfp" path="res://Game_Name/Assets/Visual/Thing_Sprites/UFO/GREEN_0001.png" id="1_leo3y"]
 [ext_resource type="Texture2D" uid="uid://cae60h2bdtf27" path="res://Game_Name/Assets/Visual/Thing_Sprites/UFO/GREEN_0002.png" id="2_e3ttv"]
 [ext_resource type="Texture2D" uid="uid://dapgku5j11ep3" path="res://Game_Name/Assets/Visual/Thing_Sprites/UFO/OVNI_0002.png" id="2_leo3y"]
-
-[sub_resource type="GDScript" id="GDScript_nirey"]
-script/source = "extends Thing
-
-@export_subgroup(\"Nodes\")
-@export var anim_player : AnimationPlayer
-@export var ray_cast    : RayCast2D 
-@export var marker_2d   : Marker2D 
-@export var ufo_target  : Marker2D
-@export var ufo: StaticBody2D
-
-var body : Roll 
-
-var wait_to_activate := false
-signal body_is_in_target_pos
-
-#========================================================================================================================#
-
-func _ready() -> void:
-	anim_player.play(\"In Waiting\")
-	SignalBus.connect(\"player_hand_click\", _change_target_visibility)
-
-
-
-func _change_target_visibility():
-	ufo_target.visible = true
-
-
-
-func _on_body_entered_area(new_body: Roll) -> void:
-	if get_tree().paused == true:
-		return
-	if wait_to_activate: 
-		return
-	
-	body = new_body
-	wait_to_activate = true
-	
-	if !body:
-		push_error(\"Body is null\")
-		return
-	
-	body._get_kicked(\"Zero\")
-	if get_tree().paused == true:
-		await SignalBus.pause_game
-	_move_body_to_target_pos()
-	
-	await body_is_in_target_pos
-	
-	if !body:
-		push_error(body)
-		return
-	
-	if !body.has_method(\"_get_kicked\"):
-		push_error(body)
-		return
-	if get_tree().paused == true:
-		await SignalBus.pause_game
-	body._get_kicked(\"Fast\", ray_cast.target_position.normalized())
-	body.visible = true
-	
-	await _play_in_waiting_post_kick()
-	anim_player.play(\"In Waiting\")
-	body.force_spin = false
-	wait_to_activate = false
-	
-
-
-
-func _play_in_waiting_post_kick() -> void:
-	if get_tree().paused == true:
-		await SignalBus.pause_game
-	await get_tree().create_timer(0.3).timeout
-	
-	var tween = get_tree().create_tween().bind_node(self).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
-	tween.tween_property(ufo, \"global_position\", global_position, 0.1)
-	
-	anim_player.play(\"In Waiting\")
-
-
-
-func _move_body_to_target_pos() -> void:
-	if get_tree().paused == true:
-		await SignalBus.pause_game
-	anim_player.play(\"Suck\")
-	
-	var target = marker_2d.global_position
-	var tween = get_tree().create_tween().bind_node(self).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
-	tween.tween_property(body, \"global_position\", target, 1)
-	
-	body.force_spin = true
-
-	await tween.finished
-	
-	anim_player.play(\"In Waiting\")
-	
-	body.visible = false
-	
-	tween.kill()
-	
-	tween = get_tree().create_tween().bind_node(self).set_parallel(true).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
-	tween.tween_property(ufo, \"global_position\", ufo_target.global_position, 0.1)
-	tween.tween_property(body, \"global_position\", ufo_target.global_position, 0.1)
-	
-	await tween.finished
-	
-	anim_player.play(\"Suck\")
-	body_is_in_target_pos.emit()
-
-
-
-func _on_body_exited_area(_body : Roll) -> void:
-	if _body == body and !wait_to_activate:
-		body = null
-"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dvaah"]
 animations = [{
@@ -211,11 +97,11 @@ radius = 40.792156
 [node name="UFO" type="StaticBody2D" unique_id=1368796852 node_paths=PackedStringArray("anim_player", "ray_cast", "marker_2d", "ufo_target", "ufo")]
 collision_layer = 16
 collision_mask = 16
-script = SubResource("GDScript_nirey")
+script = ExtResource("1_e3ttv")
 anim_player = NodePath("AnimationPlayer")
 ray_cast = NodePath("UFO/RayCast2D")
 marker_2d = NodePath("UFO/RayCast2D/Marker2D")
-ufo_target = NodePath("UFO_target")
+ufo_target = NodePath("Pivot/UFO_target")
 ufo = NodePath("UFO")
 
 [node name="UFO" type="StaticBody2D" parent="." unique_id=1934698094]
@@ -250,10 +136,13 @@ target_position = Vector2(0, 328)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1345757888]
 libraries/ = SubResource("AnimationLibrary_eo2mx")
 
-[node name="UFO_target" type="Marker2D" parent="." unique_id=1871357288]
-position = Vector2(640, 0)
+[node name="Pivot" type="Node2D" parent="." unique_id=685123577]
 
-[node name="Line2D" type="Line2D" parent="UFO_target" unique_id=1786501730]
+[node name="UFO_target" type="Marker2D" parent="Pivot" unique_id=1871357288]
+position = Vector2(640, 0)
+gizmo_extents = 45.1
+
+[node name="Line2D" type="Line2D" parent="Pivot/UFO_target" unique_id=1786501730]
 position = Vector2(0, -8)
 points = PackedVector2Array(0, 0, 8, 8, 0, 16, -8, 8)
 closed = true
