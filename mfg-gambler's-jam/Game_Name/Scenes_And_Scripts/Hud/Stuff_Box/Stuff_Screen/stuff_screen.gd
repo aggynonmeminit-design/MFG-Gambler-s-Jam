@@ -6,13 +6,11 @@ var slot_placement_marker_positions : Array = []
 var slot_placement_marker_rotations : Array = []
 var slot_config_array               : Array = ["c", 1]
 
-var slot_placement_marker_positions_left : Array = []
-var slot_placement_marker_rotations_left : Array = []
+var slot_placement_marker_positions_left : Array[Control]
 
 @export var main_container  : MarginContainer 
 @export var CRATE_SLOT := preload("uid://4loxop0jck35")
-@export var slot_placement_markers_node: Node2D
-@export var grid_container: GridContainer 
+@export var slot_placement_markers_node: Control
 @export var selection_manager : Control
 
 #===================================================================================================
@@ -56,29 +54,14 @@ func _generate_slot_from_config(current_array_reference : int) -> void:
 		slot.amount_tag.add_theme_font_size_override("", 32)
 	else:
 		slot.amount_tag.hide()
+	
+	for placement_marker in slot_placement_markers_node.get_children():
+		if placement_marker.get_child_count() == 0:
+			slot_placement_marker_positions_left.append(placement_marker)
+			
+	
+	slot_placement_marker_positions_left.pick_random().add_child(slot)
 
-	#control_for_transform_purposes.set_anchors_preset(Control.PRESET_CENTER)
-	#control_for_transform_purposes.add_child(slot)
-	grid_container.add_child(slot)
-	
-	
-	#if slot_placement_marker_positions_left.is_empty():
-		#push_error("No positions found!")
-		#return
-	#
-	#var placement_idx = randi_range(0, slot_placement_marker_positions_left.size() - 1)
-	#
-	#if placement_idx < 0:
-		#return
-	
-	
-	#slot.position = slot_placement_marker_positions_left[placement_idx]
-	#slot.rotation        = slot_placement_marker_rotations_left[placement_idx]
-	#print(slot.position)
-	#
-	#slot_placement_marker_positions_left.remove_at(placement_idx)
-	#slot_placement_marker_rotations_left.remove_at(placement_idx)
-	
 
 
 func _get_first_int_index(array: Array) -> int:

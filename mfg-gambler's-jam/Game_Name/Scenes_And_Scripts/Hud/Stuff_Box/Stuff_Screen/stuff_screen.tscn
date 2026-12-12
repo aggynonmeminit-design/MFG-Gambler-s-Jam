@@ -20,7 +20,7 @@ script = ExtResource("3_7dwy8")
 stuff_screen_control = NodePath("../StuffScreen")
 grid_container = NodePath("../StuffScreen/Main_Container/GridContainer")
 
-[node name="StuffScreen" type="Control" parent="." unique_id=1720677513 node_paths=PackedStringArray("main_container", "slot_placement_markers_node", "grid_container", "selection_manager")]
+[node name="StuffScreen" type="Control" parent="." unique_id=1720677513 node_paths=PackedStringArray("main_container", "slot_placement_markers_node", "selection_manager")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,7 +32,6 @@ size_flags_vertical = 3
 script = ExtResource("1_3q7th")
 main_container = NodePath("Main_Container")
 slot_placement_markers_node = NodePath("Main_Container/SlotPlacementMarkers")
-grid_container = NodePath("Main_Container/GridContainer")
 selection_manager = NodePath("../SelectionManager")
 
 [node name="TextureRect2" type="TextureRect" parent="StuffScreen" unique_id=1078436716]
@@ -74,60 +73,100 @@ theme_override_constants/margin_left = 500
 theme_override_constants/margin_top = 200
 theme_override_constants/margin_right = 500
 theme_override_constants/margin_bottom = 200
-metadata/_edit_use_anchors_ = true
 
 [node name="GridContainer" type="GridContainer" parent="StuffScreen/Main_Container" unique_id=2021174775]
 layout_mode = 2
 columns = 4
 
-[node name="SlotPlacementMarkers" type="Node2D" parent="StuffScreen/Main_Container" unique_id=396910569]
-visible = false
-position = Vector2(920, 571)
-scale = Vector2(0.905, 0.905)
+[node name="SlotPlacementMarkers" type="Control" parent="StuffScreen/Main_Container" unique_id=690087158]
+layout_mode = 2
 
-[node name="SlotPlacementMarker" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=1108282065]
-position = Vector2(-351, -204)
-rotation = 0.5235988
-gizmo_extents = 196.9
+[node name="SlotPlacementMarker" type="Control" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=516689553]
+layout_mode = 1
+anchor_left = 0.12826087
+anchor_top = 0.21029411
+anchor_right = 0.12826087
+anchor_bottom = 0.21029411
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="SlotPlacementMarker2" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=1622526489]
-position = Vector2(-351, 25)
-rotation = -0.5235988
-gizmo_extents = 196.9
+[node name="SlotPlacementMarker2" type="Control" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=1594065701]
+layout_mode = 1
+anchor_left = 0.13043478
+anchor_top = 0.5147059
+anchor_right = 0.13043478
+anchor_bottom = 0.5147059
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="SlotPlacementMarker3" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=919567954]
-position = Vector2(-234, 146)
-rotation = 0.64053583
-scale = Vector2(0.99999994, 0.99999994)
-gizmo_extents = 196.9
+[node name="SlotPlacementMarker3" type="Control" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=872939188]
+layout_mode = 1
+anchor_left = 0.24347825
+anchor_top = 0.6764706
+anchor_right = 0.24347825
+anchor_bottom = 0.6764706
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="SlotPlacementMarker4" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=627570421]
-position = Vector2(-30.83014, -126.83005)
-rotation = -0.5724679
-gizmo_extents = 196.9
+[node name="SlotPlacementMarker4" type="Control" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=1491891245]
+layout_mode = 1
+anchor_left = 0.4478261
+anchor_top = 0.3073529
+anchor_right = 0.4478261
+anchor_bottom = 0.3073529
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="SlotPlacementMarker5" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=1563254730]
-position = Vector2(127.16998, -3.830017)
-rotation = 0.42760566
-gizmo_extents = 196.9
+[node name="SlotPlacementMarker5" type="Control" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=415623179]
+layout_mode = 1
+anchor_left = 0.4478261
+anchor_top = 0.6720589
+anchor_right = 0.4478261
+anchor_bottom = 0.6720589
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="SlotPlacementMarker6" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=371191748]
-position = Vector2(-26.830078, 142.16992)
-rotation = -0.2268928
-gizmo_extents = 196.9
+[node name="SlotPlacementMarker6" type="Control" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=457101753]
+layout_mode = 1
+anchor_left = 0.598913
+anchor_top = 0.47794122
+anchor_right = 0.598913
+anchor_bottom = 0.47794122
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="SlotPlacementMarker7" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=645622588]
-position = Vector2(296.16992, 161.16998)
-rotation = 0.23911011
-scale = Vector2(0.99999994, 0.99999994)
-gizmo_extents = 196.9
+[node name="SlotPlacementMarker7" type="Control" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=1745452330]
+layout_mode = 1
+anchor_left = 0.7
+anchor_top = 0.26029423
+anchor_right = 0.7
+anchor_bottom = 0.26029423
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="SlotPlacementMarker8" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=2014890970]
-position = Vector2(230.16992, -166.83005)
-rotation = 0.13439035
-gizmo_extents = 196.9
+[node name="SlotPlacementMarker8" type="Control" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=1151890355]
+layout_mode = 1
+anchor_left = 0.90869564
+anchor_top = 0.38088244
+anchor_right = 0.90869564
+anchor_bottom = 0.38088244
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="SlotPlacementMarker9" type="Marker2D" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=2064838962]
-position = Vector2(442.16992, -76.83008)
-rotation = -0.09773844
-gizmo_extents = 196.9
+[node name="SlotPlacementMarker9" type="Control" parent="StuffScreen/Main_Container/SlotPlacementMarkers" unique_id=404040004]
+layout_mode = 1
+anchor_left = 0.76521736
+anchor_top = 0.697059
+anchor_right = 0.76521736
+anchor_bottom = 0.697059
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true

@@ -10,8 +10,12 @@ var main_screen_pos: Marker2D
 #=======================================================================================================================#
 
 func _ready() -> void:
+	SignalBus.connect("level_play", func (level_paused): 
+		animated_button.disabled = !level_paused
+		anim.play_backwards("Pop_up")
+	)
+	
 	anim.play("Pop_up")
-
 
 
 func _generate_stuff_screen() -> void:

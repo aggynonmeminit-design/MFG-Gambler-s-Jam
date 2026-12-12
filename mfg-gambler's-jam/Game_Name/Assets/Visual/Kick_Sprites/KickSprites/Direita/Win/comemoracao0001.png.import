@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cinuhnc2x5mnf"
-path="res://.godot/imported/comemoracao0000.png-e3142b732af520f8491bd3b20619a648.ctex"
+uid="uid://d380nqkgx3xts"
+path="res://.godot/imported/comemoracao0001.png-837621731ce8ea6851124ead6efcd7b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/New folder/comemoracao0000.png"
-dest_files=["res://.godot/imported/comemoracao0000.png-e3142b732af520f8491bd3b20619a648.ctex"]
+source_file="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Win/comemoracao0001.png"
+dest_files=["res://.godot/imported/comemoracao0001.png-837621731ce8ea6851124ead6efcd7b3.ctex"]
 
 [params]
 

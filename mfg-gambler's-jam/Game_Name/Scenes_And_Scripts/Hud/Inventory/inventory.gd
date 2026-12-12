@@ -47,11 +47,16 @@ func _insert_thing_to_entity_root_from_inventory(slot_id : int) -> void:
 	var thing = marker.get_child(0)
 	thing.reparent(Global.main_game.entity_root)
 
+
 func _physics_process(delta: float) -> void:
 	if bring_down_detector.get_global_rect().has_point(get_global_mouse_position()) and !down:
+		show()
 		animation_player.play("Come_Over")
 	elif !bring_down_detector.get_global_rect().has_point(get_global_mouse_position()) and down:
 		animation_player.play_backwards("Come_Over")
+		await animation_player.animation_finished
+		hide()
+
 
 func _on_slot_gui_input(event: InputEvent, slot_id: int) -> void:
 	if event.is_action_pressed("Pick Up"):

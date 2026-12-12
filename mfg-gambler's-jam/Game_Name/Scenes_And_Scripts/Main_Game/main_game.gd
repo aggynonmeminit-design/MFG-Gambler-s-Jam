@@ -44,6 +44,7 @@ func _ready() -> void:
 	SignalBus.connect("return_to_title", _unload_level)
 	SignalBus.connect("restart_level", _reload_level)
 	SignalBus.connect("pause_game", _freeze_game)
+	SignalBus.connect("level_finished", _handle_level_finished)
 
 
 
@@ -105,6 +106,7 @@ func _unload_level() -> void:
 	current_level = null
 	current_level_str = ""
 	camera2D.global_position = main_screen_pos.global_position
+	camera2D.zoom = camera2D.default_zoom
 	SignalBus.emit_signal("screen_transition", "", "title_screen")
 
 
@@ -125,7 +127,16 @@ func _reload_level() -> void:
 	await Global.time(0.01)
 	
 	camera2D.global_position = main_screen_pos.global_position
+	camera2D.zoom = camera2D.default_zoom
 	_load_level(current_level_str)
+
+
+
+
+func _handle_level_finished(roll_pos_marker : Vector2) -> void:
+	var tween = get_tree().create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK).set_parallel()
+	tween.tween_property(camera2D, "global_position", roll_pos_marker, 0.5)
+	tween.tween_property(camera2D, "zoom", Vector2(1.5, 1.5), 0.5)
 
 
 

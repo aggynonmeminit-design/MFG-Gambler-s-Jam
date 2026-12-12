@@ -1,6 +1,8 @@
 extends Camera2D
 class_name ShakeyCamera
 
+@export var default_zoom := Vector2(1, 1)
+
 var shake_intensity   : float = 0.0
 var active_shake_time : float = 0.0
 
@@ -14,6 +16,7 @@ var noise = FastNoiseLite.new()
 #==========================================================================================================#
 
 func _ready() -> void:
+	zoom = default_zoom
 	SignalBus.connect("shake_camera", _screen_shake)
 
 func _physics_process(delta: float) -> void:

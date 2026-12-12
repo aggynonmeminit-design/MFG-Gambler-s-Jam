@@ -30,6 +30,14 @@
 [ext_resource type="Texture2D" uid="uid://bhk1jgw764yli" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Kick_Idle/0014.png" id="28_5n2au"]
 [ext_resource type="Texture2D" uid="uid://cjhufh4tjom5w" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Kick_Idle/0015.png" id="29_itabf"]
 [ext_resource type="Texture2D" uid="uid://doqbnyfw7j41r" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Kick_Idle/0016.png" id="30_wq6br"]
+[ext_resource type="Texture2D" uid="uid://cinuhnc2x5mnf" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Win/comemoracao0000.png" id="31_vstnn"]
+[ext_resource type="Texture2D" uid="uid://d380nqkgx3xts" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Win/comemoracao0001.png" id="32_0corv"]
+[ext_resource type="Texture2D" uid="uid://btxwau26lbey4" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Win/comemoracao0002.png" id="33_64vo8"]
+[ext_resource type="Texture2D" uid="uid://yrgu8nb48myn" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Win/comemoracao0003.png" id="34_jhcvn"]
+[ext_resource type="Texture2D" uid="uid://14i3emxedrdr" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Win/comemoracao0004.png" id="35_2jpcr"]
+[ext_resource type="Texture2D" uid="uid://nljok50eeycu" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Win/comemoracao0005.png" id="36_ddvmw"]
+[ext_resource type="Texture2D" uid="uid://ck00vx8s6m6hl" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Win/comemoracao0006.png" id="37_5n2au"]
+[ext_resource type="Texture2D" uid="uid://b3nukk2obg5g0" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Win/comemoracao0007.png" id="38_itabf"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2dax2"]
 animations = [{
@@ -129,6 +137,35 @@ animations = [{
 "loop": 1,
 "name": &"Placeholder",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_vstnn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_0corv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_64vo8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_jhcvn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_2jpcr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_ddvmw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_5n2au")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_itabf")
+}],
+"loop": 1,
+"name": &"Win",
+"speed": 12.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_06248"]
@@ -240,7 +277,6 @@ metadata/_custom_type_script = "uid://xeont0k5m25g"
 scale = Vector2(0.12, 0.12)
 sprite_frames = SubResource("SpriteFrames_2dax2")
 animation = &"Kick"
-frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696974100]
 shape = SubResource("RectangleShape2D_06248")
