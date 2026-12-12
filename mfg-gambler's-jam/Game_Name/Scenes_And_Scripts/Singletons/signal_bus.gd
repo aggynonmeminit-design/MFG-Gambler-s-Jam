@@ -5,6 +5,7 @@ signal middle_of_screen_transition
 signal level_finished
 signal restart_level
 signal level_play
+signal load_level
 signal pause_game
 signal level_paused_changed
 

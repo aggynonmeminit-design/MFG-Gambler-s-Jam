@@ -74,6 +74,7 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 		hud_layer.add_child(stuff_box_hud_ins)
 	
 	pause_menu.can_open = true
+	SignalBus.emit_signal("load_level")
 	if level_music_root.get_child_count() == 0:
 		AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
 
