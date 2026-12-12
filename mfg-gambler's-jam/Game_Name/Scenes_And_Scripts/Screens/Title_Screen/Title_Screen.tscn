@@ -32,7 +32,7 @@ theme_override_constants/separation = 30
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1364108635]
 layout_mode = 2
 theme_override_font_sizes/font_size = 160
-text = "<TITLE><TITLE><TITLE>"
+text = "	Kick n' roll"
 
 [node name="Separator" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1937827905]
 layout_mode = 2

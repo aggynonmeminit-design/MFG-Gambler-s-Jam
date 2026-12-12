@@ -31,6 +31,8 @@ const HOVER_TIME := 0.3
 const SQUASH_TIME := 0.2
 var _tween: Tween = null
 
+@export var freezed := true
+
 #===================================================================================================
 
 func _ready() -> void:
@@ -40,6 +42,11 @@ func _ready() -> void:
 		self.global_position = Global.main_game.current_level.roll_spawn_pos
 	
 	SignalBus.connect("level_finished", finish_level_sequence)
+	SignalBus.connect("level_play", _change_freezed_state)
+
+
+func _change_freezed_state(paused : bool):
+	freezed = paused
 
 
 func finish_level_sequence(pos_to_stop : Vector2):
@@ -59,6 +66,9 @@ func _juicy_kick():
 
 
 func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
+	if freezed:
+		return
+	
 	linear_velocity = Vector2.ZERO
 	
 	if current_speed_variation != "Zero" and !playing_plin:

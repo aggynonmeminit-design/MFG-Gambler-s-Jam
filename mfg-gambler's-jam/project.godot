@@ -40,7 +40,7 @@ gdscript/warnings/unused_signal=0
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=2
+window/size/mode=3
 window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
@@ -53,6 +53,7 @@ enabled=PackedStringArray()
 
 folder_colors={
 "res://Game_Name/Assets/": "purple",
+"res://Game_Name/Resources/": "blue",
 "res://Game_Name/Scenes_And_Scripts/": "green",
 "res://Game_Name/Scenes_And_Scripts/Singletons/": "red"
 }

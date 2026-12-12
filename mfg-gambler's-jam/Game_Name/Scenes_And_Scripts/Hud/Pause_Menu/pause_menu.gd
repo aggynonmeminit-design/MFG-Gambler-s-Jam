@@ -17,8 +17,9 @@ func _on_button_pressed(button_id: String) -> void:
 		"resume": SignalBus.emit_signal("pause_game", false)
 		
 		"options":
-			options_menu_holder.show() 
-			Global.main_game.player_hand.hide() 
+			options_menu_holder.show()
+			can_open = false
+			Global.main_game.player_hand.hide()
 		
 		"quit": SignalBus.emit_signal("pause_game", false); SignalBus.emit_signal("return_to_title")
 	

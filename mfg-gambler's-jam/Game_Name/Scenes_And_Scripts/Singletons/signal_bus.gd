@@ -3,8 +3,12 @@ extends Node
 signal screen_transition
 signal middle_of_screen_transition
 signal level_finished
-signal roll_got_kicked
+signal restart_level
+signal level_play
+signal pause_game
+
 signal shake_camera
+signal roll_got_kicked
 
 #PlayerHand
 signal player_hand_hover_on
@@ -18,9 +22,6 @@ signal change_selection_np_visibility
 signal selected_on
 signal selected_off
 signal going_to_screen
-
-signal pause_game
-
 #Controls
 signal save_input_actions
 signal request_keybind_change

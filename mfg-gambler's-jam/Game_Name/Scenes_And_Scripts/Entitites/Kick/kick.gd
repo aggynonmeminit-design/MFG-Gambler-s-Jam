@@ -13,6 +13,7 @@ class_name Kick
 
 var wait_to_kick        := false #for _kick
 @export var kick_speed     := "Fast"
+@export var freezed := true
 
 #===========================================================================================#
 
@@ -21,6 +22,12 @@ func _ready() -> void:
 	
 	else:
 		self.global_position = Global.main_game.current_level.kick_spawn_pos
+	
+	SignalBus.connect("level_play", _change_freezed_state)
+
+
+func _change_freezed_state(paused : bool):
+	freezed = paused
 
 
 
@@ -60,6 +67,9 @@ func _gravity():
 
 
 func _check_if_can_kick() -> bool:
+	# pressed play?
+	if freezed:
+		return false
 	# collision detected?
 	if !ground_ray.is_colliding() or !obstacle_ray.is_colliding(): return false
 	

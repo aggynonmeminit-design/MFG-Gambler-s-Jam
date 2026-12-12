@@ -16,6 +16,7 @@ func _exit_screen() -> void:
 		Global.main_game.pause_menu.options_menu_holder.hide()
 		Global.main_game.pause_menu.pause_menu.show()
 		Global.main_game.pause_menu._show_or_hide()
+		Global.main_game.pause_menu.can_open = true
 		return
 	
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN

@@ -1,15 +1,8 @@
 [gd_scene format=3 uid="uid://cj6u4weom2xth"]
 
-[sub_resource type="GDScript" id="GDScript_gbrhm"]
-script/source = "extends Screen
-
-## esse script existe principalmente pq precisa ser Screen para funcionar o tab lá do options
-"
-
 [sub_resource type="GDScript" id="GDScript_sga12"]
 script/source = "extends VBoxContainer
 
-@export var main_container: VBoxContainer
 var buses : Array
 
 var config := ConfigFile.new()
@@ -46,7 +39,7 @@ func _ready() -> void:
 		
 		hbox.add_child(label)
 		hbox.add_child(slider)
-		main_container.add_child(hbox)
+		add_child(hbox)
 
 
 
@@ -61,8 +54,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = SubResource("GDScript_gbrhm")
-screen_name = "audio"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1212008292]
 layout_mode = 1
@@ -81,7 +72,6 @@ layout_mode = 2
 size_flags_horizontal = 17
 size_flags_vertical = 17
 
-[node name="MainContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer" unique_id=743180280 node_paths=PackedStringArray("main_container")]
+[node name="MainContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer" unique_id=743180280]
 layout_mode = 2
 script = SubResource("GDScript_sga12")
-main_container = NodePath(".")
