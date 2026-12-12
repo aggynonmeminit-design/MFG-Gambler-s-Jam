@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4vtfk7p4re84" path="res://Game_Name/Scenes_And_Scripts/Screens/Title_Screen/title_screen.gd" id="1_abv50"]
 [ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="2_4cum4"]
+[ext_resource type="Texture2D" uid="uid://cmtywdpxnb3we" path="res://Game_Name/Assets/Visual/Meta/logo.png" id="2_ln7xy"]
 
 [node name="TitleScreen" type="Control" unique_id=1135285401]
 layout_mode = 3
@@ -29,10 +30,11 @@ theme_override_constants/margin_bottom = 64
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1364108635]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=371088908]
 layout_mode = 2
-theme_override_font_sizes/font_size = 160
-text = "	Kick n' roll"
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("2_ln7xy")
 
 [node name="Separator" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1937827905]
 layout_mode = 2

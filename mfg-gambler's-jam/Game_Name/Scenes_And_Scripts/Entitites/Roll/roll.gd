@@ -23,7 +23,7 @@ var current_speed_multiplier  := 1
 	"Zero"          : Vector2.ZERO,
 	"Slow"          : Vector2.ONE * 150,
 	"Fast"          : Vector2.ONE * 1500,
-	"Cranked to 11" : Vector2.ONE * 3000
+	"Cranked to 11" : Vector2.ONE * 4500
 }
 var collision_normal := Vector2.ZERO
 var playing_plin := false
@@ -86,8 +86,10 @@ func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 		fire.visible = true
 		
 		fire.look_at(global_position + vector)
+		anim_sprite.look_at(global_position + vector)
 	else:
 		fire.visible = false
+		anim_sprite.rotation = 0
 	
 	if kick_speed != "Zero":
 		SignalBus.emit_signal("shake_camera", 4, 0.2) #cameraShakeOnBounce; Make it an export var?

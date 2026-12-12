@@ -6,7 +6,7 @@ var slot_placement_marker_positions : Array = []
 var slot_placement_marker_rotations : Array = []
 var slot_config_array               : Array = ["c", 1]
 
-var slot_placement_marker_positions_left : Array[Control]
+@export var slot_placement_marker_positions_left : Array[Control]
 
 @export var main_container  : MarginContainer 
 @export var CRATE_SLOT := preload("uid://4loxop0jck35")
@@ -57,10 +57,13 @@ func _generate_slot_from_config(current_array_reference : int) -> void:
 	
 	for placement_marker in slot_placement_markers_node.get_children():
 		if placement_marker.get_child_count() == 0:
+			
 			slot_placement_marker_positions_left.append(placement_marker)
 			
 	
-	slot_placement_marker_positions_left.pick_random().add_child(slot)
+	var random = slot_placement_marker_positions_left.pick_random()
+	slot_placement_marker_positions_left.clear()
+	random.add_child(slot)
 
 
 

@@ -257,14 +257,46 @@ tracks/1/keys = {
 "values": [&"Kick"]
 }
 
+[sub_resource type="Animation" id="Animation_vstnn"]
+resource_name = "Win"
+length = 0.6666667
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Win"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666666, 0.25, 0.3333333, 0.41666666, 0.5, 0.5833333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_egdof"]
 _data = {
 &"Kick": SubResource("Animation_e7ytb"),
 &"Placeholder": SubResource("Animation_1lvv8"),
-&"RESET": SubResource("Animation_egdof")
+&"RESET": SubResource("Animation_egdof"),
+&"Win": SubResource("Animation_vstnn")
 }
 
 [node name="Kick" type="StaticBody2D" unique_id=1447544072 node_paths=PackedStringArray("anim_player", "obstacle_ray", "ground_ray")]
+scale = Vector2(1.5, 1.5)
 script = ExtResource("1_38kpc")
 anim_player = NodePath("AnimationPlayer")
 obstacle_ray = NodePath("ObstacleDetecRay")
@@ -276,13 +308,12 @@ metadata/_custom_type_script = "uid://xeont0k5m25g"
 scale = Vector2(0.12, 0.12)
 sprite_frames = SubResource("SpriteFrames_2dax2")
 animation = &"Kick"
-frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696974100]
 shape = SubResource("RectangleShape2D_06248")
 
 [node name="ObstacleDetecRay" type="RayCast2D" parent="." unique_id=121541953]
-target_position = Vector2(98, -18)
+target_position = Vector2(100, 0)
 collision_mask = 6
 hit_from_inside = true
 

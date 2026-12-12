@@ -24,6 +24,15 @@ func _ready() -> void:
 		self.global_position = Global.main_game.current_level.kick_spawn_pos
 	
 	SignalBus.connect("level_play", _change_freezed_state)
+	SignalBus.connect("level_finished", _handle_level_finished_sequence)
+
+
+func _handle_level_finished_sequence(roll_pos_to_stop : Vector2):
+	await Global.time(1)
+	freezed = true
+	global_position = roll_pos_to_stop - Vector2(100, 0)
+	anim_player.play("Win")
+
 
 
 func _change_freezed_state(paused : bool):

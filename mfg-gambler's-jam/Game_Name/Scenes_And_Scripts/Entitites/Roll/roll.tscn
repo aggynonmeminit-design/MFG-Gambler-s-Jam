@@ -403,7 +403,7 @@ advance_expression = "current_speed_variation = \"Cranked to 11\""
 states/Idle/node = SubResource("AnimationNodeAnimation_vy7mr")
 states/Idle/position = Vector2(383, 25)
 states/On_Fire/node = SubResource("AnimationNodeAnimation_ywvxj")
-states/On_Fire/position = Vector2(190.89001, -38)
+states/On_Fire/position = Vector2(208.89001, -87)
 states/Parry/node = SubResource("AnimationNodeAnimation_6u5l1")
 states/Parry/position = Vector2(517.89, 220)
 states/Spining/node = SubResource("AnimationNodeAnimation_5xtla")

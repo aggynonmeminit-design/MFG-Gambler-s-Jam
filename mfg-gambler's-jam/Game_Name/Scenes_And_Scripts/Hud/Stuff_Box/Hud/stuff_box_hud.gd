@@ -46,8 +46,7 @@ func _go_to_screen() -> void:
 	match Global.main_game.camera2D.global_position:
 		main_screen_pos.global_position: _tween.tween_property(Global.main_game.camera2D, "global_position", stuff_screen_pos.global_position,1); SignalBus.emit_signal("change_selection_np_visibility")
 		stuff_screen_pos.global_position: _tween.tween_property(Global.main_game.camera2D, "global_position", main_screen_pos.global_position,1); SignalBus.emit_signal("going_to_screen"); 
-		_:
-			print("my butt is biiiiiiggggg")
+		_: push_error("i give up in this")
 	await _tween.finished
 
 

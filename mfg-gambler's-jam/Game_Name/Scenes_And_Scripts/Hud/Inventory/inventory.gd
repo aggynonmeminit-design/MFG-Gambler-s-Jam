@@ -22,10 +22,17 @@ func _ready() -> void:
 		await animation_player.animation_finished
 		hide()
 	)
+	
 	SignalBus.connect("going_to_screen", func(): 
 		force_hide = false
 		show()
 	)
+	
+	SignalBus.connect("restart_level", func():
+		force_hide = false
+		show()
+	)
+		
 
 
 

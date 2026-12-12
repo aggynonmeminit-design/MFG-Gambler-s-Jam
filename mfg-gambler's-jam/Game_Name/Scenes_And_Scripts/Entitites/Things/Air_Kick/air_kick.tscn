@@ -305,7 +305,7 @@ libraries/ = SubResource("AnimationLibrary_aya0q")
 autoplay = &"In Waiting"
 
 [node name="RayCast2D" type="RayCast2D" parent="AirKick" unique_id=2058358020]
-target_position = Vector2(100, 0)
+target_position = Vector2(128, 0)
 
 [node name="Marker2D" type="Marker2D" parent="AirKick/RayCast2D" unique_id=549051479]
 
