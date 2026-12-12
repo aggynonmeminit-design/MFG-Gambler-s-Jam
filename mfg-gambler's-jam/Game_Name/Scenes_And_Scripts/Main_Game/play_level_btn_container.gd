@@ -12,14 +12,14 @@ extends MarginContainer
 func _ready() -> void:
 	_handle_visibility()
 	SignalBus.connect("load_level", _handle_visibility.bind(true))
-	SignalBus.connect("return_to_title", _handle_visibility)
-	SignalBus.connect("change_selection_np_visibility", _handle_visibility)
+	SignalBus.connect("return_to_title", _handle_visibility.bind(false))
+	SignalBus.connect("restart_level", _handle_visibility.bind(true))
 	_handle_btn_text()
 
 
 
-func _handle_visibility(showing := false):
-	match showing:
+func _handle_visibility(shows := false):
+	match shows:
 		true: show()
 		false: hide()
 

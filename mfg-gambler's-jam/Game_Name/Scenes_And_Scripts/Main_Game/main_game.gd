@@ -29,7 +29,7 @@ class_name MainGame
 @export var current_level_str  : String = ""
 @export var play_level_btn_container: MarginContainer
 
-
+@export_range(0.1, 1.0, 0.01) var time_scale : float = 1.0
 const STUFF_BOX_HUD = preload("uid://eon8t1dq4i2x")
 const INVENTORY = preload("uid://rmra76m604oi")
 const ROLL = preload("uid://dti2g14gybgvl")
@@ -40,6 +40,8 @@ const KICK = preload("uid://ctxk3tc574of1")
 
 func _ready() -> void:
 	Global.main_game = self
+	Engine.time_scale = time_scale
+	main_screen_pos.global_position = camera2D.global_position
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN 
 	SignalBus.connect("return_to_title", _unload_level)
 	SignalBus.connect("restart_level", _reload_level)

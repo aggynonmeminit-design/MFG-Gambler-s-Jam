@@ -1,7 +1,7 @@
 extends Camera2D
 class_name ShakeyCamera
 
-@export var default_zoom := Vector2(1, 1)
+@export var default_zoom := self.zoom
 
 var shake_intensity   : float = 0.0
 var active_shake_time : float = 0.0

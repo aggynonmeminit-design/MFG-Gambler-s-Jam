@@ -265,18 +265,18 @@ _data = {
 }
 
 [node name="Kick" type="StaticBody2D" unique_id=1447544072 node_paths=PackedStringArray("anim_player", "obstacle_ray", "ground_ray")]
-collision_layer = 17
-collision_mask = 17
 script = ExtResource("1_38kpc")
 anim_player = NodePath("AnimationPlayer")
 obstacle_ray = NodePath("ObstacleDetecRay")
 ground_ray = NodePath("GroundDetecRay")
+kick_speed = "Cranked to 11"
 metadata/_custom_type_script = "uid://xeont0k5m25g"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=337276672]
 scale = Vector2(0.12, 0.12)
 sprite_frames = SubResource("SpriteFrames_2dax2")
 animation = &"Kick"
+frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696974100]
 shape = SubResource("RectangleShape2D_06248")

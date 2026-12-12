@@ -6,17 +6,17 @@ const STUFF_SCREEN = preload("uid://dhu7mtj1b4cva")
 var stuff_screen_pos: Marker2D
 var main_screen_pos: Marker2D
 @export var animated_button: AnimatedButton
-
+var _tween : Tween = null
 #=======================================================================================================================#
 
 func _ready() -> void:
-	SignalBus.connect("level_play", func (level_paused): 
-		animated_button.disabled = !level_paused
-		anim.play_backwards("Pop_up")
-	)
+	SignalBus.connect("level_play", _level_paused) 
 	
 	anim.play("Pop_up")
 
+func _level_paused(level_paused):
+	animated_button.disabled = !level_paused
+	anim.play_backwards("Pop_up")
 
 func _generate_stuff_screen() -> void:
 	stuff_screen_pos = Global.main_game.stuff_screen_pos
@@ -38,16 +38,17 @@ func _generate_stuff_screen() -> void:
 
 
 func _go_to_screen() -> void:
-	var tween = get_tree().create_tween().bind_node(self).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
+	_tween = Utils._restart_tween(_tween).bind_node(self).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
 
-	if !tween.step_finished:
+	if !_tween.step_finished:
 		return
 	
 	match Global.main_game.camera2D.global_position:
-		main_screen_pos.global_position: tween.tween_property(Global.main_game.camera2D, "global_position", stuff_screen_pos.global_position,1); SignalBus.emit_signal("change_selection_np_visibility")
-		stuff_screen_pos.global_position: tween.tween_property(Global.main_game.camera2D, "global_position", main_screen_pos.global_position,1); SignalBus.emit_signal("going_to_screen"); 
-	
-	await tween.finished
+		main_screen_pos.global_position: _tween.tween_property(Global.main_game.camera2D, "global_position", stuff_screen_pos.global_position,1); SignalBus.emit_signal("change_selection_np_visibility")
+		stuff_screen_pos.global_position: _tween.tween_property(Global.main_game.camera2D, "global_position", main_screen_pos.global_position,1); SignalBus.emit_signal("going_to_screen"); 
+		_:
+			print("my butt is biiiiiiggggg")
+	await _tween.finished
 
 
 

@@ -13,6 +13,11 @@ var current_speed_multiplier  := 1
 @export var parrying : bool = false
 @export var force_spin : bool = false
 @export var level_finished : bool = false
+@export var fire: AnimatedSprite2D
+
+
+
+
 
 @export var SpeedVariations : Dictionary = {
 	"Zero"          : Vector2.ZERO,
@@ -68,7 +73,6 @@ func _juicy_kick():
 func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 	if freezed:
 		return
-	
 	linear_velocity = Vector2.ZERO
 	
 	if current_speed_variation != "Zero" and !playing_plin:
@@ -77,6 +81,13 @@ func _get_kicked(kick_speed := "Zero", vector := Vector2(1, 0)) -> void:
 		parrying = true
 		
 	await get_tree().create_timer(0.2).timeout
+	
+	if kick_speed == "Cranked to 11":
+		fire.visible = true
+		
+		fire.look_at(global_position + vector)
+	else:
+		fire.visible = false
 	
 	if kick_speed != "Zero":
 		SignalBus.emit_signal("shake_camera", 4, 0.2) #cameraShakeOnBounce; Make it an export var?

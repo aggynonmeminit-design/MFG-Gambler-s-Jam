@@ -57,7 +57,7 @@ shape = SubResource("RectangleShape2D_fswy4")
 position = Vector2(1823, 466)
 
 [node name="KickSpawner" type="Marker2D" parent="." unique_id=1619889880]
-position = Vector2(-30, 500)
+position = Vector2(77, 500)
 
 [node name="RollSpawner" type="Marker2D" parent="." unique_id=477104926]
-position = Vector2(30, 500)
+position = Vector2(137, 500)
