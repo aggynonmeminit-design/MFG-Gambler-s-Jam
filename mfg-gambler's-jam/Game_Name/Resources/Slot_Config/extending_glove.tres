@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SlotConfig" format=3 uid="uid://l4pbufeipqpq"]
+
+[ext_resource type="Texture2D" uid="uid://c3oqmxqquigr5" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco5.png" id="1_sa717"]
+[ext_resource type="Script" uid="uid://durxms17reopg" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Slot/Slot_Config/slot_config.gd" id="2_hxm3s"]
+[ext_resource type="PackedScene" uid="uid://dt1n56qll3vdh" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Extending_Glove/extending_glove.tscn" id="3_3oysn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ygktr"]
+atlas = ExtResource("1_sa717")
+region = Rect2(48, 65, 202, 70)
+
+[resource]
+script = ExtResource("2_hxm3s")
+icon = SubResource("AtlasTexture_ygktr")
+thing = ExtResource("3_3oysn")
+metadata/_custom_type_script = "uid://durxms17reopg"

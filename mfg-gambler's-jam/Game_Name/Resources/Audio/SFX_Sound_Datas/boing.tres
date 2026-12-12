@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://dj1rx6lo3wb7t"]
+
+[ext_resource type="Script" uid="uid://btqqmhr66ooo1" path="res://Game_Name/Resources/Audio/sound_data.gd" id="1_0go1c"]
+[ext_resource type="AudioStream" uid="uid://wwr3xe02x0h0" path="res://Game_Name/Assets/SFX/boing.mp3" id="2_spiey"]
+
+[resource]
+script = ExtResource("1_0go1c")
+stream = ExtResource("2_spiey")
+volume = 2.0
+bus = "SFX"
+metadata/_custom_type_script = "uid://btqqmhr66ooo1"

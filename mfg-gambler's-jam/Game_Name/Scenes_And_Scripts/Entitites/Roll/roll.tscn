@@ -270,11 +270,11 @@ advance_expression = "linear_velocity"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_luavq"]
 advance_mode = 2
-advance_expression = "linear_velocity.x > 0"
+advance_expression = "linear_velocity.x > 0 or linear_velocity.y or force_spin"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6u5l1"]
 advance_mode = 2
-advance_expression = "!linear_velocity"
+advance_expression = "!linear_velocity and !force_spin"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lijvy"]
 advance_mode = 2
@@ -296,18 +296,34 @@ advance_expression = "linear_velocity"
 advance_mode = 2
 advance_expression = "!linear_velocity and !parrying"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dnrf4"]
+advance_mode = 2
+advance_expression = "level_finished"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ld83f"]
+advance_mode = 2
+advance_expression = "level_finished"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_235jv"]
+advance_mode = 2
+advance_expression = "level_finished"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_53cld"]
+advance_mode = 2
+advance_expression = "level_finished"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_vy7mr"]
 states/Idle/node = SubResource("AnimationNodeAnimation_vy7mr")
 states/Idle/position = Vector2(383, 12)
 states/Parry/node = SubResource("AnimationNodeAnimation_6u5l1")
-states/Parry/position = Vector2(534.89, 148)
+states/Parry/position = Vector2(517.89, 220)
 states/Spining/node = SubResource("AnimationNodeAnimation_5xtla")
-states/Spining/position = Vector2(364, 160)
+states/Spining/position = Vector2(337, 160)
 states/Spining_backwards/node = SubResource("AnimationNodeAnimation_4qxky")
-states/Spining_backwards/position = Vector2(587, 42)
+states/Spining_backwards/position = Vector2(601, 25)
 states/Win/node = SubResource("AnimationNodeAnimation_5rf38")
-states/Win/position = Vector2(694.89, 115)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_5xtla"), "Start", "Spining", SubResource("AnimationNodeStateMachineTransition_4qxky"), "Idle", "Spining", SubResource("AnimationNodeStateMachineTransition_luavq"), "Spining", "Idle", SubResource("AnimationNodeStateMachineTransition_6u5l1"), "Spining_backwards", "Idle", SubResource("AnimationNodeStateMachineTransition_lijvy"), "Idle", "Spining_backwards", SubResource("AnimationNodeStateMachineTransition_5rf38"), "Idle", "Parry", SubResource("AnimationNodeStateMachineTransition_6sp26"), "Parry", "Spining", SubResource("AnimationNodeStateMachineTransition_c8uax"), "Parry", "Idle", SubResource("AnimationNodeStateMachineTransition_gq7y6")]
+states/Win/position = Vector2(698.89, 141)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_5xtla"), "Start", "Spining", SubResource("AnimationNodeStateMachineTransition_4qxky"), "Idle", "Spining", SubResource("AnimationNodeStateMachineTransition_luavq"), "Spining", "Idle", SubResource("AnimationNodeStateMachineTransition_6u5l1"), "Spining_backwards", "Idle", SubResource("AnimationNodeStateMachineTransition_lijvy"), "Idle", "Spining_backwards", SubResource("AnimationNodeStateMachineTransition_5rf38"), "Idle", "Parry", SubResource("AnimationNodeStateMachineTransition_6sp26"), "Parry", "Spining", SubResource("AnimationNodeStateMachineTransition_c8uax"), "Parry", "Idle", SubResource("AnimationNodeStateMachineTransition_gq7y6"), "Spining", "Win", SubResource("AnimationNodeStateMachineTransition_dnrf4"), "Spining_backwards", "Win", SubResource("AnimationNodeStateMachineTransition_ld83f"), "Idle", "Win", SubResource("AnimationNodeStateMachineTransition_235jv"), "Parry", "Win", SubResource("AnimationNodeStateMachineTransition_53cld")]
 graph_offset = Vector2(-483.10995, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fswy4"]
@@ -317,8 +333,8 @@ size = Vector2(40, 40)
 radius = 49.0
 
 [node name="Roll" type="RigidBody2D" unique_id=69739801 node_paths=PackedStringArray("anim", "anim_sprite", "animation_tree")]
-collision_layer = 29
-collision_mask = 21
+collision_layer = 13
+collision_mask = 5
 physics_material_override = SubResource("PhysicsMaterial_06248")
 gravity_scale = 0.0
 lock_rotation = true

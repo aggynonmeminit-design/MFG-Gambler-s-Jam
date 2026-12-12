@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://bvpon6oqvkpsk"]
+
+[ext_resource type="Script" uid="uid://btqqmhr66ooo1" path="res://Game_Name/Resources/Audio/sound_data.gd" id="1_js2e4"]
+[ext_resource type="AudioStream" uid="uid://coov2yn88sxk1" path="res://Game_Name/Assets/SFX/soco.mp3" id="2_o6rjp"]
+
+[resource]
+script = ExtResource("1_js2e4")
+stream = ExtResource("2_o6rjp")
+audio_name = "Punch"
+bus = "SFX"
+metadata/_custom_type_script = "uid://btqqmhr66ooo1"

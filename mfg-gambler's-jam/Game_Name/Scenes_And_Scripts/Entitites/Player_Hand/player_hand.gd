@@ -63,8 +63,10 @@ func _on_body_entered(body: Node2D) -> void:
 	if picking_up == null: return
 	if picking_up == true and objects_in_area.size() > 0: return
 	objects_in_area.append(body)
+	print(body)
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if picking_up == null or picking_up == true: return
 	objects_in_area.erase(body)
+	print(objects_in_area)

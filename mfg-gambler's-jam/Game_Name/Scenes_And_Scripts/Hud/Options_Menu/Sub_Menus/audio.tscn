@@ -1,18 +1,51 @@
 [gd_scene format=3 uid="uid://cj6u4weom2xth"]
 
-[sub_resource type="GDScript" id="GDScript_gbrhm"]
-script/source = "extends Screen
-
-## esse script existe principalmente pq precisa ser Screen para funcionar o tab lá do options
-"
-
 [sub_resource type="GDScript" id="GDScript_sga12"]
 script/source = "extends VBoxContainer
 
+var buses : Array
+
+var config := ConfigFile.new()
+
+#==========================================================================================#
 
 func _ready() -> void:
-	## pegar buses e criar sliders que mudam o decibel de cada um.
-	pass
+	var err := config.load(\"user://config.cfg\")
+	
+	if err != OK:
+		push_error(\"config_error -> couldn't load audio settings\")
+	
+	for bus in AudioServer.bus_count:
+		if err == OK:
+			AudioServer.set_bus_volume_db(bus, linear_to_db(config.get_value(\"Audio\", AudioServer.get_bus_name(bus))))
+		
+		var hbox := HBoxContainer.new()
+		hbox.set_deferred(\"theme_override_constants/separation\", 32)
+		hbox.size_flags_horizontal = SIZE_FILL
+		hbox.size_flags_vertical = SIZE_FILL
+		
+		var label := Label.new()
+		label.add_theme_font_size_override(\"\", 32)
+		label.text = AudioServer.get_bus_name(bus)
+		label.custom_minimum_size = Vector2(450, 90)
+		
+		var slider := HSlider.new()
+		slider.max_value = 1.0
+		slider.min_value = 0.0
+		slider.step = 0.01
+		slider.value = AudioServer.get_bus_volume_linear(bus) if err != OK else config.get_value(\"Audio\", AudioServer.get_bus_name(bus))
+		slider.custom_minimum_size = Vector2(450, 60)
+		slider.connect(\"value_changed\", change_bus_volume_from_slider.bind(bus))
+		
+		hbox.add_child(label)
+		hbox.add_child(slider)
+		add_child(hbox)
+
+
+
+func change_bus_volume_from_slider(volume : float, bus_idx: int): 
+	var volume_db : float = linear_to_db(volume)
+	AudioServer.set_bus_volume_db(bus_idx, volume_db)
 "
 
 [node name="Audio" type="TabBar" unique_id=88475728]
@@ -21,8 +54,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = SubResource("GDScript_gbrhm")
-screen_name = "audio"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1212008292]
 layout_mode = 1
@@ -44,9 +75,3 @@ size_flags_vertical = 17
 [node name="MainContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer" unique_id=743180280]
 layout_mode = 2
 script = SubResource("GDScript_sga12")
-
-[node name="Label" type="Label" parent="MarginContainer/ScrollContainer/MainContainer" unique_id=1500681915]
-layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "COLOCAR COISAS"
-horizontal_alignment = 1

@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://b84ds6jxmhrvq" path="res://Game_Name/Assets/Visual/BG/00004.png" id="5_lsbgp"]
 [ext_resource type="PackedScene" uid="uid://5yieeta8ipj6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.tscn" id="6_cdkjs"]
 [ext_resource type="PackedScene" uid="uid://cmbokjiftgdo5" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/options_menu.tscn" id="7_n6buk"]
+[ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="8_calb1"]
 [ext_resource type="PackedScene" uid="uid://byh030wcscumk" path="res://Game_Name/Scenes_And_Scripts/Hud/Pause_Menu/pause_menu.tscn" id="8_r7gro"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1b0c5"]
@@ -34,6 +35,38 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="GDScript" id="GDScript_calb1"]
+script/source = "extends MarginContainer
+
+@export var play_level_btn: AnimatedButton
+@export var level_paused := true :
+	set(value):
+		level_paused = value
+		_handle_btn_text()
+
+#============================================================================#
+
+func _ready() -> void:
+	_handle_btn_text()
+
+
+func _on_play_level_btn_pressed() -> void:
+	if level_paused:
+		level_paused = false
+		SignalBus.emit_signal(\"level_play\", level_paused)
+		return
+	
+	level_paused = true
+	SignalBus.emit_signal(\"level_play\", level_paused)
+	SignalBus.emit_signal(\"restart_level\")
+
+
+func _handle_btn_text() -> void:
+	match level_paused:
+		false: play_level_btn.text = \"↺\"
+		true:  play_level_btn.text = \"▶\"
+"
+
 [node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "main_screen_pos", "hud_layer", "pause_layer", "pause_root", "pause_menu", "transition_layer", "transition_root")]
 process_mode = 3
 script = ExtResource("1_njs6d")
@@ -49,58 +82,59 @@ main_screen_pos = NodePath("HudLayer/MainScreenPos")
 hud_layer = NodePath("HudLayer")
 pause_layer = NodePath("PauseLayer")
 pause_root = NodePath("PauseLayer/PauseRoot")
-pause_menu = NodePath("PauseLayer/PauseMenu")
+pause_menu = NodePath("PauseLayer/PauseRoot/PauseMenu")
 transition_layer = NodePath("TransitionLayer")
 transition_root = NodePath("TransitionLayer/TransitionRoot")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1291699126]
+[node name="bg" type="CanvasLayer" parent="." unique_id=1291699126]
 layer = -1
 follow_viewport_enabled = true
 
-[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1497765919]
-position = Vector2(2722, -1318)
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="bg" unique_id=1497765919]
+position = Vector2(2722, -1574)
 scale = Vector2(12.97, -12.97)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.10407381
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1021416813]
-position = Vector2(1285.1597, -88.16785)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="bg" unique_id=1021416813]
+position = Vector2(1285.1592, -327.16797)
 scale = Vector2(2.7459855, 2.7459855)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.059655696
 
-[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1434590294]
-position = Vector2(-3978.8398, -74.16784)
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="bg" unique_id=1434590294]
+position = Vector2(-3978.8398, -330.16797)
 scale = Vector2(-2.746, 2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.5458499
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=917228269]
-position = Vector2(6561.1597, -82.16786)
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="bg" unique_id=917228269]
+position = Vector2(6556.16, -338.16785)
 scale = Vector2(-2.746, 2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.10407381
 
-[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1593444192]
-position = Vector2(1285.1597, 2842.8398)
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="bg" unique_id=1593444192]
+position = Vector2(1285.1602, 2586.8398)
 scale = Vector2(-2.746, -2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.579736
+flip_h = true
 
-[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=901258187]
-position = Vector2(-3978.8398, 2856.8396)
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="bg" unique_id=901258187]
+position = Vector2(-3978.8403, 2600.8398)
 scale = Vector2(-2.746, -2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
 frame_progress = 0.5458499
 
-[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=38053283]
-position = Vector2(6561.1597, 2848.8396)
+[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="bg" unique_id=38053283]
+position = Vector2(6556.16, 2592.8398)
 scale = Vector2(-2.746, -2.746)
 sprite_frames = SubResource("SpriteFrames_1b0c5")
 autoplay = "default"
@@ -116,7 +150,7 @@ texture_filter = 1
 
 [node name="Camera2D" type="Camera2D" parent="World/EntityRoot" unique_id=1074477948]
 position = Vector2(936, 313)
-zoom = Vector2(0.635, 0.635)
+zoom = Vector2(0.8, 0.8)
 script = ExtResource("2_jop47")
 
 [node name="PlayerHand" parent="World/EntityRoot" unique_id=588024415 instance=ExtResource("6_cdkjs")]
@@ -125,6 +159,27 @@ process_mode = 3
 [node name="EffectRoot" type="Node2D" parent="World" unique_id=691220863]
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1105216487]
+
+[node name="PlayLevelBtnContainer" type="MarginContainer" parent="HudLayer" unique_id=516502709 node_paths=PackedStringArray("play_level_btn")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_bottom = 128.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+script = SubResource("GDScript_calb1")
+play_level_btn = NodePath("PlayLevelBtn")
+
+[node name="PlayLevelBtn" type="Button" parent="HudLayer/PlayLevelBtnContainer" unique_id=1978053067]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+text = "▶"
+script = ExtResource("8_calb1")
+metadata/_custom_type_script = "uid://w5g33klujkap"
 
 [node name="UI_handler" type="Control" parent="HudLayer" unique_id=1952047210 node_paths=PackedStringArray("transition_screen")]
 layout_mode = 3
@@ -157,13 +212,21 @@ layer = 3
 
 [node name="PauseRoot" type="Control" parent="PauseLayer" unique_id=897101568]
 process_mode = 2
-visible = false
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="PauseMenu" parent="PauseLayer" unique_id=156251948 instance=ExtResource("8_r7gro")]
+[node name="PauseMenu" parent="PauseLayer/PauseRoot" unique_id=156251948 instance=ExtResource("8_r7gro")]
+layout_mode = 1
 mouse_filter = 2
 
 [node name="PlayerHandLayer" type="CanvasLayer" parent="." unique_id=1916145962]
@@ -192,3 +255,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="HudLayer/PlayLevelBtnContainer/PlayLevelBtn" to="HudLayer/PlayLevelBtnContainer" method="_on_play_level_btn_pressed"]

@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://dt1n56qll3vdh"]
+
+[ext_resource type="Script" uid="uid://de2pgmxwb1tu4" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Extending_Glove/extending_glove.gd" id="1_73ijg"]
+[ext_resource type="Texture2D" uid="uid://crr5wblhfpg82" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco1.png" id="2_j7xm2"]
+[ext_resource type="Texture2D" uid="uid://5a5yt5v18bbu" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco2.png" id="3_ygktr"]
+[ext_resource type="Texture2D" uid="uid://bwhv2ehr2uwcu" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco3.png" id="4_kspma"]
+[ext_resource type="Texture2D" uid="uid://bwwfox8h18c8x" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco4.png" id="5_5gnyh"]
+[ext_resource type="Texture2D" uid="uid://c3oqmxqquigr5" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco5.png" id="6_rumb6"]
+[ext_resource type="Texture2D" uid="uid://csvgxhxoig7nm" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco6.png" id="7_k2jex"]
+[ext_resource type="Texture2D" uid="uid://dhsvm0kt57olj" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco7.png" id="8_qlfjw"]
+[ext_resource type="Texture2D" uid="uid://daabmbf730g82" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco8.png" id="9_54vwp"]
+[ext_resource type="Texture2D" uid="uid://djj65m4v6vupx" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco9.png" id="10_gh8rf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7xm2"]
+size = Vector2(134, 44)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_73ijg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_j7xm2")
+}],
+"loop": 1,
+"name": &"In Waiting",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_j7xm2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ygktr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kspma")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5gnyh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_rumb6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_k2jex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qlfjw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_54vwp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_gh8rf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_j7xm2")
+}],
+"loop": 0,
+"name": &"Punch",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j7xm2"]
+radius = 20.0
+
+[sub_resource type="Animation" id="Animation_ygktr"]
+resource_name = "In Waiting"
+length = 0.041666668
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"In Waiting"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_udrfe"]
+resource_name = "Punch"
+length = 0.5
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Punch"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.125, 0.16666667, 0.20833334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_hgjon"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Punch"]
+}
+
+[sub_resource type="Animation" id="Animation_kspma"]
+resource_name = "Retreat"
+length = 0.25
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Punch"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.04166666, 0.08580041, 0.125, 0.16666666, 0.20833331),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [5, 5, 5, 6, 7, 8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l77s4"]
+_data = {
+&"In Waiting": SubResource("Animation_ygktr"),
+&"Punch": SubResource("Animation_udrfe"),
+&"RESET": SubResource("Animation_hgjon"),
+&"Retreat": SubResource("Animation_kspma")
+}
+
+[node name="ExtendingGlove" type="StaticBody2D" unique_id=506678966 node_paths=PackedStringArray("anim_player", "ray_cast")]
+position = Vector2(-4.112721e-06, 0)
+scale = Vector2(1.6, 1.6)
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("1_73ijg")
+anim_player = NodePath("AnimationPlayer")
+ray_cast = NodePath("RayCast2D")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=926854140]
+position = Vector2(76.875, 0)
+scale = Vector2(0.99999994, 0.99999994)
+collision_layer = 6
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=455193553]
+position = Vector2(37, 0)
+shape = SubResource("RectangleShape2D_j7xm2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1255622055]
+position = Vector2(76.87499, 0)
+sprite_frames = SubResource("SpriteFrames_73ijg")
+animation = &"Punch"
+frame = 1
+
+[node name="PickUpColl" type="CollisionShape2D" parent="." unique_id=477784322]
+position = Vector2(-0.125, 0)
+shape = SubResource("CircleShape2D_j7xm2")
+debug_color = Color(0.88233536, 0.32717732, 0.20909005, 0.41960785)
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1640648441]
+position = Vector2(76.875, 0)
+scale = Vector2(0.99999994, 0.99999994)
+target_position = Vector2(150, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1534677437]
+libraries/ = SubResource("AnimationLibrary_l77s4")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered_area"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_body_exited_area"]

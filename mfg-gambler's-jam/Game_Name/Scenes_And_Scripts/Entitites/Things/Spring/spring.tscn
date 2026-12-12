@@ -1,73 +1,120 @@
 [gd_scene format=3 uid="uid://duknevmdmgrtx"]
 
-[ext_resource type="Texture2D" uid="uid://bkikn5yki7pbl" path="res://Game_Name/Assets/Visual/Placeholder/images.jpg" id="1_5s76h"]
 [ext_resource type="Script" uid="uid://b0q36xotul2qj" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Spring/spring.gd" id="1_cqn5i"]
+[ext_resource type="Texture2D" uid="uid://8idhamqfljwc" path="res://Game_Name/Assets/Visual/Thing_Sprites/Spring/mola1.png" id="2_rkrbc"]
+[ext_resource type="Texture2D" uid="uid://captdtgwfvf6l" path="res://Game_Name/Assets/Visual/Thing_Sprites/Spring/mola2.png" id="3_j8axv"]
+[ext_resource type="Texture2D" uid="uid://bejpkwqhspd7" path="res://Game_Name/Assets/Visual/Thing_Sprites/Spring/mola3.png" id="4_m7ikq"]
+[ext_resource type="Texture2D" uid="uid://c3ldsgx0pvhww" path="res://Game_Name/Assets/Visual/Thing_Sprites/Spring/mola4.png" id="5_3koai"]
+[ext_resource type="Texture2D" uid="uid://dr8425kvhdfs3" path="res://Game_Name/Assets/Visual/Thing_Sprites/Spring/mola5.png" id="6_n142m"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_frymv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_rkrbc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_j8axv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_m7ikq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3koai")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_n142m")
+}],
+"loop": 0,
+"name": &"Boing",
+"speed": 12.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cqn5i"]
-size = Vector2(20, 11.5)
+size = Vector2(43.007065, 44)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q51gu"]
-size = Vector2(10.907992, 12.242807)
+[sub_resource type="CircleShape2D" id="CircleShape2D_8jqua"]
+radius = 12.694452
 
 [sub_resource type="Animation" id="Animation_5s76h"]
 resource_name = "Boing"
+step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.2, 0.3333333, 0.43333334, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0.14, 0.04), Vector2(0.07, 0.2), Vector2(0.2, 0.01), Vector2(0.14, 0.04)]
-}
-
-[sub_resource type="Animation" id="Animation_cqn5i"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0.14179282, 0.040113233)]
+"update": 1,
+"values": [&"Boing"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_rkrbc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cqn5i"]
 _data = {
 &"Boing": SubResource("Animation_5s76h"),
-&"RESET": SubResource("Animation_cqn5i")
+&"RESET": SubResource("Animation_rkrbc")
 }
 
-[node name="Spring" type="StaticBody2D" unique_id=2007585663 node_paths=PackedStringArray("anim_player")]
-scale = Vector2(1.9066634, 1.8238409)
+[node name="Spring" type="StaticBody2D" unique_id=2007585663 node_paths=PackedStringArray("anim_player", "ray_cast")]
+scale = Vector2(2, 2)
+collision_layer = 16
+collision_mask = 16
 script = ExtResource("1_cqn5i")
 anim_player = NodePath("AnimationPlayer")
-force_to_apply = Vector2(0, -500)
+ray_cast = NodePath("RayCast2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2016478866]
-scale = Vector2(0.14179282, 0.040113233)
-texture = ExtResource("1_5s76h")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1443780636]
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_frymv")
+animation = &"Boing"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=270105679]
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=586571119]
-position = Vector2(0, -13.25)
+position = Vector2(0, -9.5)
 shape = SubResource("RectangleShape2D_cqn5i")
 debug_color = Color(3.85046e-06, 0.6243962, 0.53219604, 0.41960785)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1285657028]
-position = Vector2(0, -5)
-scale = Vector2(2.3835735, 0.8168061)
-shape = SubResource("RectangleShape2D_q51gu")
+position = Vector2(0, 1.0965872)
+shape = SubResource("CircleShape2D_8jqua")
+debug_color = Color(0.8258766, 0.39803478, 5.7756904e-07, 0.41960785)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1440497723]
 libraries/ = SubResource("AnimationLibrary_cqn5i")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1669085172]
+target_position = Vector2(0, -100)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_body_entered_area"]

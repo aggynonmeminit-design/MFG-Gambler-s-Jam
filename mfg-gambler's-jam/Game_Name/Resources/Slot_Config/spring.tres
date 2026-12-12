@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SlotConfig" format=3 uid="uid://tb054wu8j4on"]
+
+[ext_resource type="Script" uid="uid://durxms17reopg" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Slot/Slot_Config/slot_config.gd" id="1_e2edm"]
+[ext_resource type="Texture2D" uid="uid://bejpkwqhspd7" path="res://Game_Name/Assets/Visual/Thing_Sprites/Spring/mola3.png" id="1_tywyt"]
+[ext_resource type="PackedScene" uid="uid://duknevmdmgrtx" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Spring/spring.tscn" id="3_ptjnv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uawxc"]
+atlas = ExtResource("1_tywyt")
+region = Rect2(127, 156, 117, 92)
+
+[resource]
+script = ExtResource("1_e2edm")
+icon = SubResource("AtlasTexture_uawxc")
+thing = ExtResource("3_ptjnv")
+metadata/_custom_type_script = "uid://durxms17reopg"

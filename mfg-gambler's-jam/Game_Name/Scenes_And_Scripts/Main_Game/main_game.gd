@@ -40,6 +40,10 @@ func _ready() -> void:
 	Global.main_game = self
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	SignalBus.connect("return_to_title", _unload_level)
+	SignalBus.connect("restart_level", _reload_level)
+	SignalBus.connect("pause_game", _freeze_game)
+
+
 
 func _load_level(new_level_name: String = "Debug Level") -> void:
 	for i in level_root.get_children():
@@ -74,8 +78,7 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 ## Caso tudo ficasse dentro de level_root era só deletar tudo que ta la dentro, mas esse não é o caso
 func _unload_level() -> void:
 	for i in level_root.get_children():
-		if i is Level or i.name == "StuffScreenLayer":
-			i.queue_free()
+		i.queue_free()
 	
 	for i in entity_root.get_children():
 		if i is Roll or i is Kick:
@@ -89,3 +92,41 @@ func _unload_level() -> void:
 	current_level_str = ""
 	camera2D.global_position = main_screen_pos.global_position
 	SignalBus.emit_signal("screen_transition", "", "title_screen")
+
+
+
+func _reload_level() -> void:
+	for i in level_root.get_children():
+		i.queue_free()
+	
+	for i in entity_root.get_children():
+		if i is Roll or i is Kick or i is Thing:
+			i.queue_free()
+	
+	for i in hud_layer.get_children():
+		if i.name == "StuffBoxHud":
+			i.queue_free()
+	
+	
+	await Global.time(0.01)
+	
+	camera2D.global_position = main_screen_pos.global_position
+	_load_level(current_level_str)
+
+
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Pause") and pause_menu.can_open:
+		pause_menu.pause_menu.show()
+		_freeze_game(true)
+	
+	if event.is_action_pressed("Fullscreen"):
+		var is_fullscreen: bool = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+		var target_mode: int = DisplayServer.WINDOW_MODE_WINDOWED if is_fullscreen else DisplayServer.WINDOW_MODE_FULLSCREEN
+		DisplayServer.window_set_mode(target_mode)
+		
+
+
+func _freeze_game(freeze : bool) -> void:
+	get_tree().paused = freeze

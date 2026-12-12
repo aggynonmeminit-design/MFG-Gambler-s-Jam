@@ -1,17 +1,16 @@
-extends StaticBody2D
+extends Thing
 
 @export var anim_player: AnimationPlayer
-## force to apply to the body that enters the spring's area
-@export var force_to_apply : Vector2
-## the multiplier to the force applied
-@export var spring_coeficient : float = 1.0
+@export var ray_cast: RayCast2D
+@export var been_used := false
 
 #===================================================================================================
 
-func _on_body_entered_area(body: Node2D) -> void:
-	if body is not Roll: return
-	
+func _on_body_entered_area(body: Roll) -> void:
+	if been_used: 
+		return
 	anim_player.stop()
 	anim_player.play("Boing")
-	body.linear_velocity = Vector2(body.linear_velocity.x, 0)
-	body.apply_impulse(force_to_apply * spring_coeficient)
+	AudioHandler.handle_stream_creation(self, preload("uid://dj1rx6lo3wb7t"))
+	body._get_kicked("Fast", ray_cast.target_position.normalized())
+	been_used = true

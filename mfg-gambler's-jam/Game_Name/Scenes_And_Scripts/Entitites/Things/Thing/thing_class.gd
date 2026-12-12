@@ -1,4 +1,4 @@
-extends StaticBody2D
+extends Node2D
 class_name Thing
 
 @export var Name : String = self.name
