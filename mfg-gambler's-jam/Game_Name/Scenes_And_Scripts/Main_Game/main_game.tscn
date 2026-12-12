@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://qhlo1ksjxlac" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Selection/level_selection.tscn" id="4_f2svu"]
 [ext_resource type="PackedScene" uid="uid://dxyirdjo4gamb" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand_render.tscn" id="4_qslft"]
 [ext_resource type="Texture2D" uid="uid://b84ds6jxmhrvq" path="res://Game_Name/Assets/Visual/BG/00004.png" id="5_lsbgp"]
+[ext_resource type="Script" uid="uid://mjyugpueg7eb" path="res://Game_Name/Scenes_And_Scripts/Main_Game/level_root.gd" id="6_1b0c5"]
 [ext_resource type="PackedScene" uid="uid://5yieeta8ipj6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Player_Hand/player_hand.tscn" id="6_cdkjs"]
 [ext_resource type="PackedScene" uid="uid://cmbokjiftgdo5" path="res://Game_Name/Scenes_And_Scripts/Hud/Options_Menu/options_menu.tscn" id="7_n6buk"]
 [ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="8_calb1"]
@@ -116,11 +117,12 @@ process_mode = 1
 texture_filter = 1
 
 [node name="LevelRoot" type="Node2D" parent="World" unique_id=95081482]
+script = ExtResource("6_1b0c5")
 
 [node name="EntityRoot" type="Node2D" parent="World" unique_id=1132440013]
 
 [node name="Camera2D" type="Camera2D" parent="World/EntityRoot" unique_id=1074477948]
-position = Vector2(936, 313)
+position = Vector2(936, 213)
 zoom = Vector2(0.8, 0.8)
 script = ExtResource("2_jop47")
 

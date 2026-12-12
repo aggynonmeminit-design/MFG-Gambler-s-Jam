@@ -5,6 +5,9 @@ extends Thing
 @export var anim_player : AnimationPlayer
 @export var ray_cast    : RayCast2D 
 @export var marker_2d   : Marker2D 
+@export var rot_slider: HSlider
+
+@export var air_kick: StaticBody2D
 
 var body : Roll
 var wait_to_activate := false
@@ -14,7 +17,6 @@ signal body_is_in_target_pos
 
 func _ready() -> void:
 	anim_player.play("In Waiting")
-
 
 
 func _on_los_Roll_entered(new_body: Roll) -> void:
@@ -38,8 +40,9 @@ func _on_los_Roll_entered(new_body: Roll) -> void:
 	if body.has_method("_get_kicked") == false:
 		push_error(body)
 		return
-	
-	body._get_kicked("Fast", ray_cast.target_position.normalized())
+	var pos =  marker_2d.global_position - ray_cast.global_position
+	body._get_kicked("Cranked to 11", pos.normalized())
+
 	wait_to_activate = true
 	body = null
 	_play_in_waiting_post_kick()
@@ -78,3 +81,8 @@ func _move_body_to_target_pos(delta : float) -> void:
 
 func _on_los_Roll_exited(_body : Roll) -> void:
 	body = null
+
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	air_kick.rotation_degrees = rot_slider.value

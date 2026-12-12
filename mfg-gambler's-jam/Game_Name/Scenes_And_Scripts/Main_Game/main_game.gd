@@ -29,7 +29,7 @@ class_name MainGame
 @export var current_level_str  : String = ""
 @export var play_level_btn_container: MarginContainer
 
-
+@export_range(0.1, 1.0, 0.01) var time_scale : float = 1.0
 const STUFF_BOX_HUD = preload("uid://eon8t1dq4i2x")
 const INVENTORY = preload("uid://rmra76m604oi")
 const ROLL = preload("uid://dti2g14gybgvl")
@@ -40,10 +40,13 @@ const KICK = preload("uid://ctxk3tc574of1")
 
 func _ready() -> void:
 	Global.main_game = self
+	Engine.time_scale = time_scale
+	main_screen_pos.global_position = camera2D.global_position
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN 
 	SignalBus.connect("return_to_title", _unload_level)
 	SignalBus.connect("restart_level", _reload_level)
 	SignalBus.connect("pause_game", _freeze_game)
+	SignalBus.connect("level_finished", _handle_level_finished)
 
 
 
@@ -73,6 +76,7 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 		hud_layer.add_child(stuff_box_hud_ins)
 	
 	pause_menu.can_open = true
+	SignalBus.emit_signal("load_level")
 	if level_music_root.get_child_count() == 0:
 		AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
 
@@ -105,6 +109,7 @@ func _unload_level() -> void:
 	current_level = null
 	current_level_str = ""
 	camera2D.global_position = main_screen_pos.global_position
+	camera2D.zoom = camera2D.default_zoom
 	SignalBus.emit_signal("screen_transition", "", "title_screen")
 
 
@@ -125,7 +130,16 @@ func _reload_level() -> void:
 	await Global.time(0.01)
 	
 	camera2D.global_position = main_screen_pos.global_position
+	camera2D.zoom = camera2D.default_zoom
 	_load_level(current_level_str)
+
+
+
+
+func _handle_level_finished(roll_pos_marker : Vector2) -> void:
+	var tween = get_tree().create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK).set_parallel()
+	tween.tween_property(camera2D, "global_position", roll_pos_marker, 0.5)
+	tween.tween_property(camera2D, "zoom", Vector2(1.5, 1.5), 0.5)
 
 
 

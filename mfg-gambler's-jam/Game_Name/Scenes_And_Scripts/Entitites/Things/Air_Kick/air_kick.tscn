@@ -32,6 +32,9 @@
 [ext_resource type="Texture2D" uid="uid://cjhufh4tjom5w" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Kick_Idle/0015.png" id="29_15itj"]
 [ext_resource type="Texture2D" uid="uid://doqbnyfw7j41r" path="res://Game_Name/Assets/Visual/Kick_Sprites/KickSprites/Direita/Kick_Idle/0016.png" id="30_mnpgx"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(48, 96)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
 size = Vector2(150, 100)
 
@@ -150,7 +153,7 @@ step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("AirKick/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -162,7 +165,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("AirKick/AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -174,7 +177,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/path = NodePath("AirKick/AnimatedSprite2D:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -191,7 +194,7 @@ step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("AirKick/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -203,7 +206,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("AirKick/AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -215,7 +218,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/path = NodePath("AirKick/AnimatedSprite2D:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -236,7 +239,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("AirKick/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -248,7 +251,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("AirKick/AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -266,43 +269,60 @@ _data = {
 &"RESET": SubResource("Animation_v3txy")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
-size = Vector2(48, 96)
-
-[node name="AirKick" type="StaticBody2D" unique_id=807577045 node_paths=PackedStringArray("anim_player", "ray_cast", "marker_2d")]
+[node name="AirKick" type="StaticBody2D" unique_id=807577045 node_paths=PackedStringArray("anim_player", "ray_cast", "marker_2d", "rot_slider", "air_kick")]
 scale = Vector2(2, 2)
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_l3ha5")
-anim_player = NodePath("AnimationPlayer")
-ray_cast = NodePath("RayCast2D")
-marker_2d = NodePath("RayCast2D/Marker2D")
+anim_player = NodePath("AirKick/AnimationPlayer")
+ray_cast = NodePath("AirKick/RayCast2D")
+marker_2d = NodePath("AirKick/RayCast2D/Marker2D")
+rot_slider = NodePath("HSlider")
+air_kick = NodePath("AirKick")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1005570290]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=547994590]
+position = Vector2(1, 4)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="AirKick" type="StaticBody2D" parent="." unique_id=79675695]
+
+[node name="Area2D" type="Area2D" parent="AirKick" unique_id=1005570290]
 collision_layer = 6
 collision_mask = 6
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=303428615]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AirKick/Area2D" unique_id=303428615]
 position = Vector2(48.625, 3)
 shape = SubResource("RectangleShape2D_riqys")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=441891749]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AirKick" unique_id=441891749]
 scale = Vector2(0.12, 0.12)
 sprite_frames = SubResource("SpriteFrames_0shhv")
 animation = &"Kick"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1340367130]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AirKick" unique_id=1340367130]
+root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_aya0q")
 autoplay = &"In Waiting"
 
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=2058358020]
+[node name="RayCast2D" type="RayCast2D" parent="AirKick" unique_id=2058358020]
 target_position = Vector2(100, 0)
 
-[node name="Marker2D" type="Marker2D" parent="RayCast2D" unique_id=549051479]
+[node name="Marker2D" type="Marker2D" parent="AirKick/RayCast2D" unique_id=549051479]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=547994590]
-position = Vector2(1, 4)
-shape = SubResource("RectangleShape2D_bhunq")
+[node name="HSlider" type="HSlider" parent="." unique_id=714408299]
+custom_minimum_size = Vector2(130, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -91.025
+offset_top = -84.315
+offset_right = 38.975
+offset_bottom = -68.315
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.355, 1.355)
+max_value = 360.0
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_los_Roll_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_los_Roll_exited"]
+[connection signal="body_entered" from="AirKick/Area2D" to="." method="_on_los_Roll_entered"]
+[connection signal="body_exited" from="AirKick/Area2D" to="." method="_on_los_Roll_exited"]
+[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

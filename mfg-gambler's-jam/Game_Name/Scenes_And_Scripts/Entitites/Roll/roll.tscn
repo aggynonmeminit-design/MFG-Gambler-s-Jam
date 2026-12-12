@@ -2,17 +2,36 @@
 
 [ext_resource type="Script" uid="uid://dseua5dnt5h5i" path="res://Game_Name/Scenes_And_Scripts/Entitites/Roll/roll.gd" id="1_4vdah"]
 [ext_resource type="Texture2D" uid="uid://do1nlmnbmj05w" path="res://Game_Name/Assets/Visual/Roll_Sprites/Idle/Roll_Sleep1.png" id="2_5xtla"]
+[ext_resource type="Texture2D" uid="uid://cktlysv1r7skq" path="res://Game_Name/Assets/Visual/Roll_Sprites/On_Fire/fogo1.png" id="2_ld83f"]
 [ext_resource type="Texture2D" uid="uid://b6g0du5r1d3ov" path="res://Game_Name/Assets/Visual/Roll_Sprites/Idle/Roll_Sleep2.png" id="3_4qxky"]
+[ext_resource type="Texture2D" uid="uid://qpjcsdir6kso" path="res://Game_Name/Assets/Visual/Roll_Sprites/On_Fire/fogo2.png" id="3_235jv"]
 [ext_resource type="Texture2D" uid="uid://chp720f2dfbhg" path="res://Game_Name/Assets/Visual/Roll_Sprites/Roll/Roll_Dizzy1.png" id="4_4qxky"]
 [ext_resource type="Texture2D" uid="uid://0tnqxgcehvf7" path="res://Game_Name/Assets/Visual/Roll_Sprites/Parry/0001.png" id="4_5rf38"]
+[ext_resource type="Texture2D" uid="uid://xv8urvhbpx82" path="res://Game_Name/Assets/Visual/Roll_Sprites/On_Fire/Roll_OnFire1.png" id="4_53cld"]
 [ext_resource type="Texture2D" uid="uid://dr2juryryvuh1" path="res://Game_Name/Assets/Visual/Roll_Sprites/Parry/0002.png" id="5_6sp26"]
+[ext_resource type="Texture2D" uid="uid://bpxeropaoc6iy" path="res://Game_Name/Assets/Visual/Roll_Sprites/On_Fire/Roll_OnFire2.png" id="5_7ldbf"]
 [ext_resource type="Texture2D" uid="uid://c6uodncv5gqxf" path="res://Game_Name/Assets/Visual/Roll_Sprites/Roll/Roll_Dizzy2.png" id="5_luavq"]
+[ext_resource type="Texture2D" uid="uid://ks00byh247mt" path="res://Game_Name/Assets/Visual/Roll_Sprites/On_Fire/Roll_OnFire3.png" id="6_6n1jr"]
 [ext_resource type="Texture2D" uid="uid://bq4x0spodxs7s" path="res://Game_Name/Assets/Visual/Roll_Sprites/Win/Roll_Win1.png" id="6_6u5l1"]
 [ext_resource type="Texture2D" uid="uid://dum1o2ifvlr0q" path="res://Game_Name/Assets/Visual/Roll_Sprites/Win/Roll_Win2.png" id="7_lijvy"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_06248"]
 friction = 0.0
 bounce = 1.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t17aw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ld83f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_235jv")
+}],
+"loop": 1,
+"name": &"Fire",
+"speed": 7.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_luavq"]
 atlas = ExtResource("2_5xtla")
@@ -32,6 +51,20 @@ region = Rect2(0, 0, 200, 200)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fswy4"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_53cld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7ldbf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_6n1jr")
+}],
+"loop": 1,
+"name": &"Fire",
+"speed": 10.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_luavq")
@@ -105,6 +138,36 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_a3d6i"]
+resource_name = "On_Fire"
+length = 0.25
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Fire"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
 }
 
 [sub_resource type="Animation" id="Animation_5rf38"]
@@ -238,6 +301,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_luavq"]
 _data = {
 &"Idle": SubResource("Animation_vy7mr"),
+&"On_Fire": SubResource("Animation_a3d6i"),
 &"Parry": SubResource("Animation_5rf38"),
 &"RESET": SubResource("Animation_5xtla"),
 &"Spining": SubResource("Animation_4qxky"),
@@ -246,6 +310,9 @@ _data = {
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vy7mr"]
 animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ywvxj"]
+animation = &"On_Fire"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6u5l1"]
 animation = &"Parry"
@@ -312,19 +379,41 @@ advance_expression = "level_finished"
 advance_mode = 2
 advance_expression = "level_finished"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dnpp8"]
+advance_mode = 2
+advance_expression = "current_speed_variation == \"Cranked to 11\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yyywb"]
+advance_mode = 2
+advance_expression = "!current_speed_variation == \"Cranked to 11\" "
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ex056"]
+advance_mode = 2
+advance_expression = "level_finished"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_70i2i"]
+advance_mode = 2
+advance_expression = "current_speed_variation == \"Cranked to 11\""
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uaai4"]
+advance_mode = 2
+advance_expression = "current_speed_variation = \"Cranked to 11\""
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_vy7mr"]
 states/Idle/node = SubResource("AnimationNodeAnimation_vy7mr")
-states/Idle/position = Vector2(383, 12)
+states/Idle/position = Vector2(383, 25)
+states/On_Fire/node = SubResource("AnimationNodeAnimation_ywvxj")
+states/On_Fire/position = Vector2(190.89001, -38)
 states/Parry/node = SubResource("AnimationNodeAnimation_6u5l1")
 states/Parry/position = Vector2(517.89, 220)
 states/Spining/node = SubResource("AnimationNodeAnimation_5xtla")
-states/Spining/position = Vector2(337, 160)
+states/Spining/position = Vector2(251, 186)
 states/Spining_backwards/node = SubResource("AnimationNodeAnimation_4qxky")
-states/Spining_backwards/position = Vector2(601, 25)
+states/Spining_backwards/position = Vector2(603, 25)
 states/Win/node = SubResource("AnimationNodeAnimation_5rf38")
-states/Win/position = Vector2(698.89, 141)
-transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_5xtla"), "Start", "Spining", SubResource("AnimationNodeStateMachineTransition_4qxky"), "Idle", "Spining", SubResource("AnimationNodeStateMachineTransition_luavq"), "Spining", "Idle", SubResource("AnimationNodeStateMachineTransition_6u5l1"), "Spining_backwards", "Idle", SubResource("AnimationNodeStateMachineTransition_lijvy"), "Idle", "Spining_backwards", SubResource("AnimationNodeStateMachineTransition_5rf38"), "Idle", "Parry", SubResource("AnimationNodeStateMachineTransition_6sp26"), "Parry", "Spining", SubResource("AnimationNodeStateMachineTransition_c8uax"), "Parry", "Idle", SubResource("AnimationNodeStateMachineTransition_gq7y6"), "Spining", "Win", SubResource("AnimationNodeStateMachineTransition_dnrf4"), "Spining_backwards", "Win", SubResource("AnimationNodeStateMachineTransition_ld83f"), "Idle", "Win", SubResource("AnimationNodeStateMachineTransition_235jv"), "Parry", "Win", SubResource("AnimationNodeStateMachineTransition_53cld")]
-graph_offset = Vector2(-483.10995, 0)
+states/Win/position = Vector2(665.89, 100)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_5xtla"), "Start", "Spining", SubResource("AnimationNodeStateMachineTransition_4qxky"), "Idle", "Spining", SubResource("AnimationNodeStateMachineTransition_luavq"), "Spining", "Idle", SubResource("AnimationNodeStateMachineTransition_6u5l1"), "Spining_backwards", "Idle", SubResource("AnimationNodeStateMachineTransition_lijvy"), "Idle", "Spining_backwards", SubResource("AnimationNodeStateMachineTransition_5rf38"), "Idle", "Parry", SubResource("AnimationNodeStateMachineTransition_6sp26"), "Parry", "Spining", SubResource("AnimationNodeStateMachineTransition_c8uax"), "Parry", "Idle", SubResource("AnimationNodeStateMachineTransition_gq7y6"), "Spining", "Win", SubResource("AnimationNodeStateMachineTransition_dnrf4"), "Spining_backwards", "Win", SubResource("AnimationNodeStateMachineTransition_ld83f"), "Idle", "Win", SubResource("AnimationNodeStateMachineTransition_235jv"), "Parry", "Win", SubResource("AnimationNodeStateMachineTransition_53cld"), "Parry", "On_Fire", SubResource("AnimationNodeStateMachineTransition_dnpp8"), "On_Fire", "Idle", SubResource("AnimationNodeStateMachineTransition_yyywb"), "On_Fire", "Win", SubResource("AnimationNodeStateMachineTransition_ex056"), "Idle", "On_Fire", SubResource("AnimationNodeStateMachineTransition_70i2i"), "Start", "On_Fire", SubResource("AnimationNodeStateMachineTransition_uaai4")]
+graph_offset = Vector2(-143.10995, -140.34729)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fswy4"]
 size = Vector2(40, 40)
@@ -332,7 +421,7 @@ size = Vector2(40, 40)
 [sub_resource type="CircleShape2D" id="CircleShape2D_lnspv"]
 radius = 49.0
 
-[node name="Roll" type="RigidBody2D" unique_id=69739801 node_paths=PackedStringArray("anim", "anim_sprite", "animation_tree")]
+[node name="Roll" type="RigidBody2D" unique_id=69739801 node_paths=PackedStringArray("anim", "anim_sprite", "animation_tree", "fire")]
 collision_layer = 13
 collision_mask = 5
 physics_material_override = SubResource("PhysicsMaterial_06248")
@@ -344,7 +433,15 @@ script = ExtResource("1_4vdah")
 anim = NodePath("AnimationPlayer")
 anim_sprite = NodePath("AnimatedSprite2D")
 animation_tree = NodePath("AnimationTree")
+fire = NodePath("Fire")
 metadata/_custom_type_script = "uid://dseua5dnt5h5i"
+
+[node name="Fire" type="AnimatedSprite2D" parent="." unique_id=1991102503]
+visible = false
+sprite_frames = SubResource("SpriteFrames_t17aw")
+animation = &"Fire"
+autoplay = "Fire"
+frame_progress = 0.06375235
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=294339750]
 rotation = 6.2831855
