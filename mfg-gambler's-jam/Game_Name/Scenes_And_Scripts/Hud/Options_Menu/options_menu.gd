@@ -38,4 +38,6 @@ func save_user_config_file():
 	for bus in AudioServer.bus_count:
 		config.set_value("Audio", AudioServer.get_bus_name(bus), AudioServer.get_bus_volume_linear(bus))
 	
+	config.set_value("General", "Fullscreen", DisplayServer.window_get_mode())
+	
 	config.save("user://config.cfg")

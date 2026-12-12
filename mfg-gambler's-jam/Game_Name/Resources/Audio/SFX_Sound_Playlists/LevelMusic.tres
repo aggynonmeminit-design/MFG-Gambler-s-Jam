@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Playlist" format=3 uid="uid://hgbipwdrj1ic"]
+
+[ext_resource type="Script" uid="uid://btqqmhr66ooo1" path="res://Game_Name/Resources/Audio/sound_data.gd" id="1_nmdpb"]
+[ext_resource type="Resource" uid="uid://bn0vvuyipv2kk" path="res://Game_Name/Resources/Audio/SFX_Sound_Datas/LevelMusic1.tres" id="2_7l8b5"]
+[ext_resource type="Script" uid="uid://dmrms6bqy541t" path="res://Game_Name/Resources/Audio/playlist_data.gd" id="2_842on"]
+
+[resource]
+script = ExtResource("2_842on")
+sound_break = 1.0
+playlist = Dictionary[String, ExtResource("1_nmdpb")]({
+"LevelMusic1": ExtResource("2_7l8b5")
+})
+loop = true
+metadata/_custom_type_script = "uid://dmrms6bqy541t"

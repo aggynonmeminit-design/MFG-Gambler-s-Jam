@@ -67,11 +67,12 @@ func _handle_btn_text() -> void:
 		true:  play_level_btn.text = \"▶\"
 "
 
-[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "main_screen_pos", "hud_layer", "pause_layer", "pause_root", "pause_menu", "transition_layer", "transition_root")]
+[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "level_music_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "main_screen_pos", "hud_layer", "pause_layer", "pause_root", "pause_menu", "transition_layer", "transition_root")]
 process_mode = 3
 script = ExtResource("1_njs6d")
 world = NodePath("World")
 level_root = NodePath("World/LevelRoot")
+level_music_root = NodePath("World/LevelMusicRoot")
 entity_root = NodePath("World/EntityRoot")
 player_hand_render = NodePath("PlayerHandLayer/PlayerHandRender")
 player_hand = NodePath("World/EntityRoot/PlayerHand")
@@ -157,6 +158,8 @@ script = ExtResource("2_jop47")
 process_mode = 3
 
 [node name="EffectRoot" type="Node2D" parent="World" unique_id=691220863]
+
+[node name="LevelMusicRoot" type="Node2D" parent="World" unique_id=152571156]
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=1105216487]
 

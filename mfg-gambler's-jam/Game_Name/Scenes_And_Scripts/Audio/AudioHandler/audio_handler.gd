@@ -11,12 +11,14 @@ func playlist_to_stream_player(target: Node, playlist : Playlist) -> void:
 	if target.get_node_or_null("Playlist"): return
 	
 	var sound_order := playlist.playlist.keys()
-	for i in sound_order:
-		var playlist_player := sound_data_to_stream_player(playlist.playlist[i])
-		playlist_player.name = "Playlist"
-		target.add_child(playlist_player)
-		await playlist_player.finished
-		await Global.time(playlist.sound_break)
+	
+	while playlist.loop:
+		for i in sound_order:
+			var playlist_player := sound_data_to_stream_player(playlist.playlist[i])
+			playlist_player.name = "Playlist"
+			target.add_child(playlist_player)
+			await playlist_player.finished
+			await Global.time(playlist.sound_break)
 
 
 

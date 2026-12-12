@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://bn0vvuyipv2kk"]
+
+[ext_resource type="Script" uid="uid://btqqmhr66ooo1" path="res://Game_Name/Resources/Audio/sound_data.gd" id="1_w8kbu"]
+[ext_resource type="AudioStream" uid="uid://c6i07oixvolpw" path="res://Game_Name/Assets/SFX/KickNrollMainTheme.mp3" id="2_mgw46"]
+
+[resource]
+script = ExtResource("1_w8kbu")
+stream = ExtResource("2_mgw46")
+audio_name = "LevelMusic1"
+bus = "Music"
+metadata/_custom_type_script = "uid://btqqmhr66ooo1"
