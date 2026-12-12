@@ -7,6 +7,7 @@ class_name MainGame
 @export_subgroup("World")
 @export var world              : Node2D
 @export var level_root         : Node2D
+@export var level_music_root: Node2D
 @export var entity_root        : Node2D
 @export var player_hand_render : Node2D
 @export var player_hand        : Node2D
@@ -71,6 +72,8 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 		hud_layer.add_child(stuff_box_hud_ins)
 	
 	pause_menu.can_open = true
+	if level_music_root.get_child_count() == 0:
+		AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
 
 
 ## MELHORE ESSE CÓDIGO ASQUEROSO PLS (ainda sim funciona i guess)
@@ -87,6 +90,9 @@ func _unload_level() -> void:
 	for i in hud_layer.get_children():
 		if i.name == "StuffBoxHud" or i.name == "Inventory":
 			i.queue_free()
+	
+	for i in level_music_root.get_children():
+		i.queue_free()
 	
 	current_level = null
 	current_level_str = ""
