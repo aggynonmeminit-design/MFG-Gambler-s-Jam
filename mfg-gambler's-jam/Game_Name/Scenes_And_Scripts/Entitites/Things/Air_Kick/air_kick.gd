@@ -18,6 +18,8 @@ func _ready() -> void:
 
 
 func _on_los_Roll_entered(new_body: Roll) -> void:
+	if get_tree().paused == true:
+		return
 	if wait_to_activate == true: return
 	body = new_body
 	if body == null:
@@ -48,19 +50,24 @@ func _on_los_Roll_entered(new_body: Roll) -> void:
 
 func _physics_process(delta: float) -> void:
 	marker_2d.position = ray_cast.target_position
+	if get_tree().paused == true:
+		await SignalBus.pause_game
 	if body != null:
 		_move_body_to_target_pos(delta)
-	pass
 
 
 
 func _play_in_waiting_post_kick() -> void:
+	if get_tree().paused == true:
+		await SignalBus.pause_game
 	await get_tree().create_timer(0.3).timeout
 	anim_player.play("In Waiting")
 
 
 
 func _move_body_to_target_pos(delta : float) -> void:
+	if get_tree().paused == true:
+		return
 	var target = marker_2d.global_position
 	if body.global_position != target:
 		body.global_position = body.global_position.move_toward(target, delta * 1000)

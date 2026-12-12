@@ -91,7 +91,7 @@ func _unload_level() -> void:
 		i.queue_free()
 	
 	for i in entity_root.get_children():
-		if i is Roll or i is Kick:
+		if i is Roll or i is Kick or i is Thing:
 			i.queue_free()
 	
 	for i in hud_layer.get_children():

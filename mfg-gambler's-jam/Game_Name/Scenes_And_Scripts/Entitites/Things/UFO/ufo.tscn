@@ -34,6 +34,8 @@ func _change_target_visibility():
 
 
 func _on_body_entered_area(new_body: Roll) -> void:
+	if get_tree().paused == true:
+		return
 	if wait_to_activate: 
 		return
 	
@@ -45,6 +47,8 @@ func _on_body_entered_area(new_body: Roll) -> void:
 		return
 	
 	body._get_kicked(\"Zero\")
+	if get_tree().paused == true:
+		await SignalBus.pause_game
 	_move_body_to_target_pos()
 	
 	await body_is_in_target_pos
@@ -56,7 +60,8 @@ func _on_body_entered_area(new_body: Roll) -> void:
 	if !body.has_method(\"_get_kicked\"):
 		push_error(body)
 		return
-	
+	if get_tree().paused == true:
+		await SignalBus.pause_game
 	body._get_kicked(\"Fast\", ray_cast.target_position.normalized())
 	body.visible = true
 	
@@ -69,6 +74,8 @@ func _on_body_entered_area(new_body: Roll) -> void:
 
 
 func _play_in_waiting_post_kick() -> void:
+	if get_tree().paused == true:
+		await SignalBus.pause_game
 	await get_tree().create_timer(0.3).timeout
 	
 	var tween = get_tree().create_tween().bind_node(self).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK)
@@ -79,6 +86,8 @@ func _play_in_waiting_post_kick() -> void:
 
 
 func _move_body_to_target_pos() -> void:
+	if get_tree().paused == true:
+		await SignalBus.pause_game
 	anim_player.play(\"Suck\")
 	
 	var target = marker_2d.global_position
