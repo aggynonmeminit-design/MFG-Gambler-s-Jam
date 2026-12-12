@@ -39,7 +39,7 @@ const KICK = preload("uid://ctxk3tc574of1")
 
 func _ready() -> void:
 	Global.main_game = self
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN 
 	SignalBus.connect("return_to_title", _unload_level)
 	SignalBus.connect("restart_level", _reload_level)
 	SignalBus.connect("pause_game", _freeze_game)
@@ -74,6 +74,13 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 	pause_menu.can_open = true
 	if level_music_root.get_child_count() == 0:
 		AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
+
+func _show_or_hide_hand() -> void:
+	match pause_menu.pause_menu_panel.is_visible_in_tree():
+		true: 
+			pause_menu.pause_menu_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+		false: 
+			pause_menu.pause_menu_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 ## MELHORE ESSE CÓDIGO ASQUEROSO PLS (ainda sim funciona i guess)
@@ -124,7 +131,7 @@ func _reload_level() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Pause") and pause_menu.can_open:
-		pause_menu.pause_menu.show()
+		pause_menu.pause_menu_panel.show()
 		_freeze_game(true)
 	
 	if event.is_action_pressed("Fullscreen"):
