@@ -46,7 +46,7 @@ func _ready() -> void:
 	SignalBus.connect("return_to_title", _unload_level)
 	SignalBus.connect("restart_level", _reload_level)
 	SignalBus.connect("pause_game", _freeze_game)
-	SignalBus.connect("level_finished", _handle_level_finished)
+	SignalBus.connect("come_over_here", _handle_level_finished)
 
 
 

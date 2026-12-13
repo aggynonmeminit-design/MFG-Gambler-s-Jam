@@ -365,19 +365,19 @@ advance_expression = "!linear_velocity and !parrying"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dnrf4"]
 advance_mode = 2
-advance_expression = "level_finished"
+advance_expression = "come_over_here"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ld83f"]
 advance_mode = 2
-advance_expression = "level_finished"
+advance_expression = "come_over_here"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_235jv"]
 advance_mode = 2
-advance_expression = "level_finished"
+advance_expression = "come_over_here"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_53cld"]
 advance_mode = 2
-advance_expression = "level_finished"
+advance_expression = "come_over_here"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dnpp8"]
 advance_mode = 2
@@ -389,7 +389,7 @@ advance_expression = "!current_speed_variation == \"Cranked to 11\" "
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ex056"]
 advance_mode = 2
-advance_expression = "level_finished"
+advance_expression = "come_over_here"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_70i2i"]
 advance_mode = 2

@@ -12,7 +12,7 @@ var current_speed_multiplier  := 1
 @export var animation_tree: AnimationTree
 @export var parrying : bool = false
 @export var force_spin : bool = false
-@export var level_finished : bool = false
+@export var come_over_here : bool = false
 @export var fire: AnimatedSprite2D
 
 
@@ -44,7 +44,7 @@ func _ready() -> void:
 	else: 
 		self.global_position = Global.main_game.current_level.roll_spawn_pos
 	
-	SignalBus.connect("level_finished", finish_level_sequence)
+	SignalBus.connect("come_over_here", finish_level_sequence)
 	SignalBus.connect("level_play", _change_freezed_state)
 
 
@@ -58,7 +58,7 @@ func finish_level_sequence(pos_to_stop : Vector2):
 	await _tween.finished
 	
 	_get_kicked("Zero")
-	level_finished = true
+	come_over_here = true
 
 
 
@@ -119,7 +119,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 func _on_roll_collide(body: Node2D) -> void:
 	anim_sprite.look_at(collision_normal)
-	if level_finished:
+	if come_over_here:
 		_get_kicked("Zero")
 		return
 	

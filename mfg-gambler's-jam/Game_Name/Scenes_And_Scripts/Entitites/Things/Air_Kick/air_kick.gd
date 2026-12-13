@@ -31,6 +31,7 @@ func _on_los_Roll_entered(new_body: Roll) -> void:
 	body._get_kicked("Zero")
 	
 	await body_is_in_target_pos
+	SignalBus.emit_signal("kick_go_invis", true)
 	anim_player.play("Air Kick")
 	
 	await anim_player.animation_finished
@@ -45,6 +46,7 @@ func _on_los_Roll_entered(new_body: Roll) -> void:
 
 	wait_to_activate = true
 	body = null
+	SignalBus.emit_signal("kick_go_invis", false)
 	_play_in_waiting_post_kick()
 	await get_tree().create_timer(2).timeout
 	wait_to_activate = false

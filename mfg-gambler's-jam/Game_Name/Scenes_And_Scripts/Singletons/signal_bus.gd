@@ -3,11 +3,13 @@ extends Node
 signal screen_transition
 signal middle_of_screen_transition
 signal level_finished
+signal come_over_here
 signal restart_level
 signal level_play
 signal load_level
 signal pause_game
 signal level_paused_changed
+signal kick_go_invis
 
 signal shake_camera
 signal roll_got_kicked
