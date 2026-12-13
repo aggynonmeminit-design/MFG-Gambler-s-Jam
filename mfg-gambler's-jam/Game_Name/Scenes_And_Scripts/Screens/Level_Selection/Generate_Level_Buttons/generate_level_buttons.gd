@@ -1,6 +1,6 @@
 extends HBoxContainer
 
-@onready var level_selection: Screen = $"../../../.."
+@export var level_selection: Screen
 
 #==========================================================================================================================#
 

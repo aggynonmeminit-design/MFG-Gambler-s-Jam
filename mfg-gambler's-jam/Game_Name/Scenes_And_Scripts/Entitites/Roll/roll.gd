@@ -17,13 +17,11 @@ var current_speed_multiplier  := 1
 
 
 
-
-
 @export var SpeedVariations : Dictionary = {
 	"Zero"          : Vector2.ZERO,
 	"Slow"          : Vector2.ONE * 150,
 	"Fast"          : Vector2.ONE * 1500,
-	"Cranked to 11" : Vector2.ONE * 4500
+	"Cranked to 11" : Vector2.ONE * 3500
 }
 var collision_normal := Vector2.ZERO
 var playing_plin := false

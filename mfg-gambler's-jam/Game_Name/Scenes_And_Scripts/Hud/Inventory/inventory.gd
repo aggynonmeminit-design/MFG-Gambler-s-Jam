@@ -46,7 +46,7 @@ func _put_stuff_in_inventory(stuffs: Array) -> void:
 		return
 		
 	for i in stuffs.size():
-		var thing = stuffs[i].thing_to_instantiate.instantiate() if stuffs[i].thing_to_instantiate != null  else null
+		var thing = stuffs[i].thing_to_instantiate.instantiate() if stuffs[i].thing_to_instantiate != null and is_instance_valid(stuffs[i]) else null
 		if thing == null: return
 		empty_slots[i].find_child("Marker").add_child(thing)
 	

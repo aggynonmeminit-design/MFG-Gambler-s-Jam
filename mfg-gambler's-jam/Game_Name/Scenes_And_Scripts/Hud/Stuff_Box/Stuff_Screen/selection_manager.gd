@@ -27,5 +27,5 @@ func _check_selected(slot, which_way: String) -> void:
 func _send_items() -> void:
 	SignalBus.emit_signal("put_stuff_in_inventory", selected_things)
 	for thing in selected_things:
-		if !selected_things.is_empty():
+		if !selected_things.is_empty() and thing:
 			thing.queue_free()

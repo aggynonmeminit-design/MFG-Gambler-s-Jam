@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SlotConfig" format=3 uid="uid://ch8ew7sqcuh81"]
+
+[ext_resource type="Texture2D" uid="uid://282vfv34jsx4" path="res://Game_Name/Assets/Visual/Thing_Sprites/Catavento/CataVento4.png" id="1_ag7xa"]
+[ext_resource type="Script" uid="uid://durxms17reopg" path="res://Game_Name/Scenes_And_Scripts/Hud/Stuff_Box/Slot/Slot_Config/slot_config.gd" id="1_kyq65"]
+[ext_resource type="PackedScene" uid="uid://b0ntcsa5svtx2" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Catavento/catavento.tscn" id="3_d0s03"]
+
+[resource]
+script = ExtResource("1_kyq65")
+icon = ExtResource("1_ag7xa")
+thing = ExtResource("3_d0s03")
+metadata/_custom_type_script = "uid://durxms17reopg"

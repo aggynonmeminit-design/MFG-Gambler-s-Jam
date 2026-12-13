@@ -14,6 +14,7 @@ class_name Kick
 var wait_to_kick        := false #for _kick
 @export var kick_speed     := "Fast"
 @export var freezed := true
+@export var has_gravity := true
 
 #===========================================================================================#
 
@@ -25,6 +26,7 @@ func _ready() -> void:
 	
 	SignalBus.connect("level_play", _change_freezed_state)
 	SignalBus.connect("level_finished", _handle_level_finished_sequence)
+
 
 
 func _handle_level_finished_sequence(roll_pos_to_stop : Vector2):
@@ -70,8 +72,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _gravity():
-	if !ground_ray.is_colliding():
-		position.y += 0.3
+	if has_gravity:
+		if !ground_ray.is_colliding():
+			position.y += 0.3
 
 
 

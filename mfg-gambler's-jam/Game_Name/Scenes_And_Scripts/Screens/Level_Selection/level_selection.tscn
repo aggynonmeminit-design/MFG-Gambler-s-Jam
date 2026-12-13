@@ -42,15 +42,25 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=386693020]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1879928240]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer" unique_id=386693020 node_paths=PackedStringArray("level_selection")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 32
 alignment = 1
 script = ExtResource("2_yl0s3")
+level_selection = NodePath("../../../../..")
 
-[node name="Level1" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/HBoxContainer" unique_id=390838525]
+[node name="Level1" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/HBoxContainer" unique_id=390838525]
 custom_minimum_size = Vector2(480, 160)
 layout_mode = 2
 size_flags_horizontal = 0

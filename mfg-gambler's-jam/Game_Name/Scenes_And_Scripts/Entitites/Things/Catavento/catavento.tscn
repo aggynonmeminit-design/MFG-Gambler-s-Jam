@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://b0ntcsa5svtx2"]
+
+[ext_resource type="Script" uid="uid://dmhecxocun4o6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Things/Catavento/catavento.gd" id="1_bbrkj"]
+[ext_resource type="Texture2D" uid="uid://dmkm1vxq5jp4q" path="res://Game_Name/Assets/Visual/Thing_Sprites/Catavento/CataVento1.png" id="2_lll7e"]
+[ext_resource type="Texture2D" uid="uid://d5malrj2dn8v" path="res://Game_Name/Assets/Visual/Thing_Sprites/Catavento/CataVento2.png" id="3_yeco1"]
+[ext_resource type="Texture2D" uid="uid://cgottefdfee30" path="res://Game_Name/Assets/Visual/Thing_Sprites/Catavento/CataVento3.png" id="4_6sfhr"]
+[ext_resource type="Texture2D" uid="uid://282vfv34jsx4" path="res://Game_Name/Assets/Visual/Thing_Sprites/Catavento/CataVento4.png" id="5_cv3ty"]
+[ext_resource type="Texture2D" uid="uid://cxv2vw71cmoch" path="res://Game_Name/Assets/Visual/Thing_Sprites/Catavento/CataVento5.png" id="6_ug7i0"]
+[ext_resource type="Texture2D" uid="uid://skxbbn0n108k" path="res://Game_Name/Assets/Visual/Thing_Sprites/Catavento/CataVento6.png" id="7_ubm3k"]
+[ext_resource type="Texture2D" uid="uid://bc1pa7raqubju" path="res://Game_Name/Assets/Visual/Thing_Sprites/Catavento/CataVento7.png" id="8_ixi4c"]
+[ext_resource type="Texture2D" uid="uid://bbkjhnx0g1dkc" path="res://Game_Name/Assets/Visual/Thing_Sprites/Catavento/CataVento8.png" id="9_0kjd3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l7s4u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lll7e")
+}],
+"loop": 1,
+"name": &"In Waiting",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lll7e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_yeco1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6sfhr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_cv3ty")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ug7i0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ubm3k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ixi4c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_0kjd3")
+}],
+"loop": 1,
+"name": &"Spin",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_lll7e"]
+resource_name = "In Waiting"
+length = 0.001
+loop_mode = 1
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"In Waiting"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_yeco1"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_6sfhr"]
+resource_name = "Spin"
+length = 0.33333334
+step = 0.041666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"Spin"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.041666668, 0.083333336, 0.125, 0.16666667, 0.20833333, 0.25, 0.29166666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cv3ty"]
+_data = {
+&"In Waiting": SubResource("Animation_lll7e"),
+&"RESET": SubResource("Animation_yeco1"),
+&"Spin": SubResource("Animation_6sfhr")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ygktr"]
+radius = 80.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lll7e"]
+radius = 56.0
+
+[node name="Catavento" type="StaticBody2D" unique_id=875140379 node_paths=PackedStringArray("anim_player", "catavento", "ray_cast", "marker")]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("1_bbrkj")
+anim_player = NodePath("Catavento/AnimationPlayer")
+catavento = NodePath("Catavento")
+ray_cast = NodePath("Catavento/RayCast")
+marker = NodePath("Catavento/RayCast/Marker2D")
+
+[node name="Catavento" type="StaticBody2D" parent="." unique_id=1245051661]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Catavento" unique_id=879192980]
+sprite_frames = SubResource("SpriteFrames_l7s4u")
+animation = &"In Waiting"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Catavento" unique_id=1902814369]
+libraries/ = SubResource("AnimationLibrary_cv3ty")
+
+[node name="Area2D" type="Area2D" parent="Catavento" unique_id=2064216699]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Catavento/Area2D" unique_id=596528272]
+shape = SubResource("CircleShape2D_ygktr")
+
+[node name="RayCast" type="RayCast2D" parent="Catavento" unique_id=1598319526]
+target_position = Vector2(128, 128)
+
+[node name="Marker2D" type="Marker2D" parent="Catavento/RayCast" unique_id=1591960389]
+
+[node name="PickUpColl" type="CollisionShape2D" parent="." unique_id=1472451356]
+shape = SubResource("CircleShape2D_lll7e")
+debug_color = Color(0.85656506, 0.36671513, 0, 0.41960785)
+
+[node name="HSlider" type="HSlider" parent="." unique_id=1779104205]
+offset_left = -152.0
+offset_top = -144.0
+offset_right = 32.0
+offset_bottom = -128.0
+scale = Vector2(1.6, 1.6)
+max_value = 270.0
+step = 90.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1508564079]
+
+[connection signal="body_entered" from="Catavento/Area2D" to="." method="_on_body_entered_area"]
+[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

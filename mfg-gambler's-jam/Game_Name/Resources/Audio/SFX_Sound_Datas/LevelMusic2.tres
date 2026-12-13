@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://pqgxg8rgycb6"]
+
+[ext_resource type="Script" uid="uid://btqqmhr66ooo1" path="res://Game_Name/Resources/Audio/sound_data.gd" id="1_6m54x"]
+[ext_resource type="AudioStream" uid="uid://dj3v88kk7au52" path="res://Game_Name/Assets/SFX/LevelMusica2.mp3" id="2_v5y0b"]
+
+[resource]
+script = ExtResource("1_6m54x")
+stream = ExtResource("2_v5y0b")
+audio_name = "LevelMusic2"
+bus = "Music"
+metadata/_custom_type_script = "uid://btqqmhr66ooo1"

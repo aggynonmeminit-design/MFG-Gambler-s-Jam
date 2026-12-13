@@ -33,16 +33,13 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cqn5i"]
 size = Vector2(43.007065, 44)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_8jqua"]
-radius = 12.694452
-
 [sub_resource type="Animation" id="Animation_5s76h"]
 resource_name = "Boing"
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/path = NodePath("StaticBody2D/AnimatedSprite2D:animation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -54,7 +51,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/path = NodePath("StaticBody2D/AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -69,7 +66,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/path = NodePath("StaticBody2D/AnimatedSprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -85,36 +82,55 @@ _data = {
 &"RESET": SubResource("Animation_rkrbc")
 }
 
-[node name="Spring" type="StaticBody2D" unique_id=2007585663 node_paths=PackedStringArray("anim_player", "ray_cast")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_8jqua"]
+radius = 12.694452
+
+[node name="Spring" type="StaticBody2D" unique_id=2007585663 node_paths=PackedStringArray("spring", "anim_player", "ray_cast", "check_button", "marker")]
 scale = Vector2(2, 2)
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_cqn5i")
-anim_player = NodePath("AnimationPlayer")
-ray_cast = NodePath("RayCast2D")
+spring = NodePath("StaticBody2D")
+anim_player = NodePath("StaticBody2D/AnimationPlayer")
+ray_cast = NodePath("StaticBody2D/RayCast2D")
+check_button = NodePath("CheckButton")
+marker = NodePath("StaticBody2D/RayCast2D/Marker2D")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1443780636]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1264408492]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=1443780636]
 rotation = -1.5707964
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_frymv")
 animation = &"Boing"
 
-[node name="Area2D" type="Area2D" parent="." unique_id=270105679]
+[node name="Area2D" type="Area2D" parent="StaticBody2D" unique_id=270105679]
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=586571119]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D/Area2D" unique_id=586571119]
 position = Vector2(0, -9.5)
 shape = SubResource("RectangleShape2D_cqn5i")
 debug_color = Color(3.85046e-06, 0.6243962, 0.53219604, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="StaticBody2D" unique_id=1440497723]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_cqn5i")
+
+[node name="RayCast2D" type="RayCast2D" parent="StaticBody2D" unique_id=1669085172]
+target_position = Vector2(0, -100)
+
+[node name="Marker2D" type="Marker2D" parent="StaticBody2D/RayCast2D" unique_id=740298321]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1285657028]
 position = Vector2(0, 1.0965872)
 shape = SubResource("CircleShape2D_8jqua")
 debug_color = Color(0.8258766, 0.39803478, 5.7756904e-07, 0.41960785)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1440497723]
-libraries/ = SubResource("AnimationLibrary_cqn5i")
+[node name="CheckButton" type="CheckButton" parent="." unique_id=885023069]
+offset_left = 32.0
+offset_top = -20.5
+offset_right = 80.0
+offset_bottom = 25.5
+flat = true
 
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1669085172]
-target_position = Vector2(0, -100)
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered_area"]
+[connection signal="body_entered" from="StaticBody2D/Area2D" to="." method="_on_body_entered_area"]
+[connection signal="toggled" from="CheckButton" to="." method="_on_check_button_toggled"]
