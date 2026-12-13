@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dsli41nko2s8o" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/General_level_script.gd" id="1_8xjck"]
 [ext_resource type="Texture2D" uid="uid://bwabhup1otaqr" path="res://Game_Name/Assets/Visual/Level/pratorefora.png" id="2_7wq1e"]
+[ext_resource type="Texture2D" uid="uid://c6vgk3uykvjeo" path="res://Game_Name/Assets/Visual/Level/linha.png" id="2_ywbjs"]
 [ext_resource type="Texture2D" uid="uid://c0gkvkqtusulh" path="res://Game_Name/Assets/Visual/Level/plataformamadeira.png" id="3_ywbjs"]
 [ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="4_8to2o"]
 
@@ -21,6 +22,16 @@ size = Vector2(50, 1000)
 script = ExtResource("1_8xjck")
 kick_spawner = NodePath("KickSpawner")
 roll_spawner = NodePath("RollSpawner")
+
+[node name="Linha" type="Sprite2D" parent="." unique_id=500112024]
+position = Vector2(-93, 415)
+scale = Vector2(1, 2.065)
+texture = ExtResource("2_ywbjs")
+
+[node name="Linha2" type="Sprite2D" parent="." unique_id=1342272727]
+position = Vector2(376, 415)
+scale = Vector2(1, 2.065)
+texture = ExtResource("2_ywbjs")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=815880299]
 
@@ -74,7 +85,7 @@ shape = SubResource("RectangleShape2D_quhyh")
 
 [node name="StaticBody2D5" type="StaticBody2D" parent="Platforms" unique_id=283564054 groups=["Safe Ground"]]
 position = Vector2(1502, 334)
-scale = Vector2(1.0621728, 0.74782354)
+scale = Vector2(1.0621728, 1.828)
 
 [node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D5" unique_id=1832283816]
 position = Vector2(-0.28399658, -0.9588318)
@@ -87,7 +98,7 @@ shape = SubResource("RectangleShape2D_bcwnx")
 
 [node name="StaticBody2D6" type="StaticBody2D" parent="Platforms" unique_id=1242090489 groups=["Safe Ground"]]
 position = Vector2(2010, 334)
-scale = Vector2(1.0621728, 0.74782354)
+scale = Vector2(1.0621728, 1.828)
 
 [node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D6" unique_id=1355224379]
 position = Vector2(-0.28399658, -0.9588318)
