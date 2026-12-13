@@ -22,7 +22,18 @@ script/source = "extends Node2D
 #================================================================#
 
 func _ready() -> void:
+	SignalBus.connect(\"change_selection_np_visibility\", _handle_current_cam.bind(false))
+	SignalBus.connect(\"going_to_screen\", _handle_current_cam.bind(true))
+	SignalBus.connect(\"level_finished\", _handle_current_cam.bind(false))
 	Global.main_game.camera2D.enabled = false
+	shakey_camera.enabled = true
+
+
+func _handle_current_cam(shakey_is_visible: bool):
+	Global.main_game.camera2D.enabled = !shakey_is_visible
+	shakey_camera.enabled = shakey_is_visible
+
+
 
 func _physics_process(delta: float) -> void:
 	if left.get_global_rect().has_point(get_global_mouse_position()):
@@ -65,7 +76,7 @@ texture = ExtResource("2_ocjpd")
 shape = SubResource("RectangleShape2D_gann8")
 
 [node name="Flag" parent="Platforms/StaticBody2D2" unique_id=1804851373 instance=ExtResource("3_7504h")]
-position = Vector2(-708, -290.99976)
+position = Vector2(-710.99976, -272.99994)
 rotation = -3.1415927
 
 [node name="StaticBody2D6" type="StaticBody2D" parent="Platforms" unique_id=2119702110 groups=["Safe Ground"]]
@@ -81,7 +92,7 @@ texture = ExtResource("2_ocjpd")
 shape = SubResource("RectangleShape2D_gann8")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="Platforms" unique_id=849767014 groups=["Safe Ground"]]
-position = Vector2(1368, 519)
+position = Vector2(1367.9999, 367)
 rotation = 2.3561945
 scale = Vector2(0.9540037, 1.1056924)
 
@@ -94,7 +105,7 @@ texture = ExtResource("2_ocjpd")
 shape = SubResource("RectangleShape2D_gann8")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="Platforms" unique_id=1839704914 groups=["Safe Ground"]]
-position = Vector2(1203, 937)
+position = Vector2(1203, 785)
 scale = Vector2(1.7707233, 0.57847613)
 
 [node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D3" unique_id=1607186202]
