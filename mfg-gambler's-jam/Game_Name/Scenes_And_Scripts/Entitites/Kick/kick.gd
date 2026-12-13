@@ -60,7 +60,7 @@ func _kick(body : RigidBody2D) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	#_gravity()
+	_gravity()
 	if _check_if_can_kick():
 		_kick(obstacle_ray.get_collider())
 	#move_and_slide()
