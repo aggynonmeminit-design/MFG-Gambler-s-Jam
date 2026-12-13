@@ -43,11 +43,10 @@ func _generate_slot_from_config(current_array_reference : int) -> void:
 		slot.amount_tag.text = str("X", thing_amount)
 		slot.amount_tag.add_theme_font_size_override("", 32)
 	else:
-		slot.amount_tag.hide()
+		slot.amount_tag.text = str("X", 1)
 	
 	for placement_marker in slot_placement_markers_node.get_children():
 		if placement_marker.get_child_count() == 0:
-			
 			slot_placement_marker_positions_left.append(placement_marker)
 			
 	

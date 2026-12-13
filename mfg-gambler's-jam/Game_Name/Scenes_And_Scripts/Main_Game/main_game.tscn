@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="8_calb1"]
 [ext_resource type="PackedScene" uid="uid://byh030wcscumk" path="res://Game_Name/Scenes_And_Scripts/Hud/Pause_Menu/pause_menu.tscn" id="8_r7gro"]
 [ext_resource type="Script" uid="uid://njpsn23fsheh" path="res://Game_Name/Scenes_And_Scripts/Main_Game/play_level_btn_container.gd" id="9_ew150"]
+[ext_resource type="PackedScene" uid="uid://bfl8mrm77k53d" path="res://Game_Name/Scenes_And_Scripts/Screens/Level_Finished/level_finished_screen.tscn" id="15_1b0c5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1b0c5"]
 animations = [{
@@ -39,7 +40,7 @@ animations = [{
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lsbgp"]
 
-[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "level_music_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "main_screen_pos", "hud_layer", "pause_layer", "pause_root", "pause_menu", "transition_layer", "transition_root", "play_level_btn_container")]
+[node name="MainGame" type="Node" unique_id=2057355403 node_paths=PackedStringArray("world", "level_root", "level_music_root", "entity_root", "player_hand_render", "player_hand", "effect_root", "camera2D", "stuff_screen_pos", "main_screen_pos", "hud_layer", "pause_layer", "pause_root", "pause_menu", "transition_layer", "transition_root", "play_level_btn_container", "level_finished_screen")]
 process_mode = 3
 script = ExtResource("1_njs6d")
 world = NodePath("World")
@@ -59,6 +60,7 @@ pause_menu = NodePath("PauseLayer/PauseRoot/PauseMenu")
 transition_layer = NodePath("TransitionLayer")
 transition_root = NodePath("TransitionLayer/TransitionRoot")
 play_level_btn_container = NodePath("HudLayer/PlayLevelBtnContainer")
+level_finished_screen = NodePath("HudLayer/LevelFinishedScreen")
 
 [node name="bg" type="CanvasLayer" parent="." unique_id=1291699126]
 layer = -1
@@ -178,6 +180,9 @@ visible = false
 visible = false
 
 [node name="OptionsMenu" parent="HudLayer" unique_id=2088658057 instance=ExtResource("7_n6buk")]
+visible = false
+
+[node name="LevelFinishedScreen" parent="HudLayer" unique_id=983327322 instance=ExtResource("15_1b0c5")]
 visible = false
 
 [node name="StuffScreenPos" type="Marker2D" parent="HudLayer" unique_id=1531670326]

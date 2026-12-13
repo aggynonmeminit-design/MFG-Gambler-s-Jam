@@ -14,6 +14,7 @@ func _ready() -> void:
 	SignalBus.connect("load_level", _handle_visibility.bind(true))
 	SignalBus.connect("return_to_title", _handle_visibility.bind(false))
 	SignalBus.connect("restart_level", _handle_visibility.bind(true))
+	SignalBus.connect("level_finished", _handle_visibility.bind(false))
 	_handle_btn_text()
 
 
@@ -21,7 +22,7 @@ func _ready() -> void:
 func _handle_visibility(shows := false):
 	match shows:
 		true: show()
-		false: hide()
+		false: hide(); level_paused = true
 
 
 func _on_play_level_btn_pressed() -> void:
@@ -36,7 +37,7 @@ func _on_play_level_btn_pressed() -> void:
 	SignalBus.emit_signal("restart_level")
 
 
-func _handle_btn_text() -> void:
+func _handle_btn_text():
 	match level_paused:
 		false: play_level_btn.text = "↺"
 		true:  play_level_btn.text = "▶"
