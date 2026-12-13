@@ -11,7 +11,6 @@ var Levels : Dictionary[String, PackedScene] = {
 	"Level 7": preload("uid://0gb5x0b2xtq6"),
 	"Level 8": preload("uid://dunpogbu4874x"),
 	"Level 9": preload("uid://drmxdbsscfb0q"),
-	"Level 10": preload("uid://cgug3nl06n64c"),
 }
 
 ## "<Level>" : [SlotConfig(0), SlotConfig(1), SlotConfig(2) ..., SlotConfig(N), <amount(0)>, <amount(1)>, <amount(2)>, ..., amount(N)>]. [br]
@@ -27,7 +26,6 @@ var Level_slot_amount: Dictionary[String, Array] = {
 	"Level 7": [load("uid://ch8ew7sqcuh81"), load("uid://bdbc424oaji77"), load("uid://l4pbufeipqpq"), load("uid://tb054wu8j4on"), 1, 1, 1, 1],
 	"Level 8": [load("uid://ch8ew7sqcuh81"), load("uid://bdbc424oaji77"), load("uid://l4pbufeipqpq"), load("uid://bft0gk7xy073s"), load("uid://tb054wu8j4on"), 1, 1, 1, 1, 1],
 	"Level 9": [load("uid://ch8ew7sqcuh81"), load("uid://bdbc424oaji77"), load("uid://l4pbufeipqpq"), load("uid://bft0gk7xy073s"), load("uid://tb054wu8j4on"), 1, 1, 1, 1, 1],
-	"Level 10": [load("uid://ch8ew7sqcuh81"), load("uid://bdbc424oaji77"), load("uid://l4pbufeipqpq"), load("uid://bft0gk7xy073s"), load("uid://tb054wu8j4on"), 2, 2, 2, 2, 2],
 }
 
 var SFX    : Dictionary[String, SoundData] = {
