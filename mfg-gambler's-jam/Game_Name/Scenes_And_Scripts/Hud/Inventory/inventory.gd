@@ -22,17 +22,15 @@ func _ready() -> void:
 		await animation_player.animation_finished
 		hide()
 	)
-	
 	SignalBus.connect("going_to_screen", func(): 
 		force_hide = false
 		show()
 	)
-	
 	SignalBus.connect("restart_level", func():
 		force_hide = false
+		_clear_inventory()
 		show()
 	)
-		
 
 
 
@@ -51,6 +49,18 @@ func _put_stuff_in_inventory(stuffs: Array) -> void:
 		empty_slots[i].find_child("Marker").add_child(thing)
 	
 	animation_player.play("Come_Over")
+
+
+
+func _clear_inventory():
+	for i in things_slots:
+		var marker = i.find_child("Marker")
+		if marker.get_child_count() == 0:
+			continue
+		
+		var thing = marker.get_child(0)
+		things_slots.erase(thing)
+		thing.queue_free()
 
 
 

@@ -5,29 +5,31 @@ class_name MainGame
 
 @export_category("Nodes")
 @export_subgroup("World")
-@export var world              : Node2D
-@export var level_root         : Node2D
-@export var level_music_root: Node2D
-@export var entity_root        : Node2D
-@export var player_hand_render : Node2D
-@export var player_hand        : Node2D
-@export var effect_root        : Node2D
-@export var camera2D           : Camera2D
-@export var stuff_screen_pos   : Marker2D
-@export var main_screen_pos    : Marker2D
+@export var world                : Node2D
+@export var level_root           : Node2D
+@export var level_music_root     : Node2D
+@export var entity_root          : Node2D
+@export var player_hand_render   : Node2D
+@export var player_hand          : Node2D
+@export var effect_root          : Node2D
+@export var camera2D             : Camera2D
+@export var stuff_screen_pos     : Marker2D
+@export var main_screen_pos      : Marker2D
 @export_subgroup("Canvas")
-@export var hud_layer          : CanvasLayer
-#@export var hud_root          : Control
-@export var pause_layer        : CanvasLayer
-@export var pause_root         : Control
-@export var pause_menu         : Control
-@export var transition_layer   : CanvasLayer
-@export var transition_root    : Control
+@export var hud_layer            : CanvasLayer
+#@export var hud_root            : Control
+@export var pause_layer          : CanvasLayer
+@export var pause_root           : Control
+@export var pause_menu           : Control
+@export var transition_layer     : CanvasLayer
+@export var transition_root      : Control
+
 @export_category("Values")
 @export_subgroup("Level")
-@export var current_level      : Level = null
-@export var current_level_str  : String = ""
+@export var current_level           : Level = null
+@export var current_level_str       : String = ""
 @export var play_level_btn_container: MarginContainer
+@export var level_finished_screen   : Control
 
 @export_range(0.1, 1.0, 0.01) var time_scale : float = 1.0
 const STUFF_BOX_HUD = preload("uid://eon8t1dq4i2x")
@@ -91,7 +93,7 @@ func _show_or_hide_hand() -> void:
 ## MELHORE ESSE CÓDIGO ASQUEROSO PLS (ainda sim funciona i guess)
 ## O que eu faria para melhorar: faria tudo relacionado ao level ficar dentro de level_root (não acontece, já que certas coisas ficam em entity_root e em hud_layer)
 ## Caso tudo ficasse dentro de level_root era só deletar tudo que ta la dentro, mas esse não é o caso
-func _unload_level() -> void:
+func _unload_level(go_to_main_menu := true) -> void:
 	for i in level_root.get_children():
 		i.queue_free()
 	
@@ -103,14 +105,17 @@ func _unload_level() -> void:
 		if i.name == "StuffBoxHud" or i.name == "Inventory":
 			i.queue_free()
 	
-	for i in level_music_root.get_children():
-		i.queue_free()
 	
 	current_level = null
 	current_level_str = ""
 	camera2D.global_position = main_screen_pos.global_position
 	camera2D.zoom = camera2D.default_zoom
-	SignalBus.emit_signal("screen_transition", "", "title_screen")
+	
+	if go_to_main_menu:
+		for i in level_music_root.get_children():
+			i.queue_free()
+		
+		SignalBus.emit_signal("screen_transition", "", "title_screen")
 
 
 
@@ -140,6 +145,9 @@ func _handle_level_finished(roll_pos_marker : Vector2) -> void:
 	var tween = get_tree().create_tween().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_BACK).set_parallel()
 	tween.tween_property(camera2D, "global_position", roll_pos_marker, 0.5)
 	tween.tween_property(camera2D, "zoom", Vector2(1.5, 1.5), 0.5)
+	await tween.finished
+	await Global.time(3)
+	level_finished_screen.show()
 
 
 
