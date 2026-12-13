@@ -10,13 +10,13 @@
 size = Vector2(500, 50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g8idu"]
-size = Vector2(50, 1000)
+size = Vector2(41.320923, 1000)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_quhyh"]
 size = Vector2(500, 50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bcwnx"]
-size = Vector2(50, 1000)
+size = Vector2(37.65869, 1000)
 
 [node name="Level9" type="Node2D" unique_id=249423912 node_paths=PackedStringArray("kick_spawner", "roll_spawner")]
 script = ExtResource("1_8xjck")
@@ -44,6 +44,7 @@ scale = Vector2(0.69124997, 1.2005626)
 texture = ExtResource("2_7wq1e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D" unique_id=291323867]
+position = Vector2(-2, -7)
 shape = SubResource("RectangleShape2D_xjnkc")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="Platforms" unique_id=2014077962 groups=["Safe Ground"]]
@@ -57,6 +58,7 @@ scale = Vector2(1.2733209, 1)
 texture = ExtResource("3_ywbjs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D3" unique_id=1102959875]
+scale = Vector2(1, 0.99999994)
 shape = SubResource("RectangleShape2D_g8idu")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="Platforms" unique_id=1555435015 groups=["Safe Ground"]]
@@ -94,6 +96,7 @@ scale = Vector2(1.2733209, 1)
 texture = ExtResource("3_ywbjs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D5" unique_id=936888231]
+scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_bcwnx")
 
 [node name="StaticBody2D6" type="StaticBody2D" parent="Platforms" unique_id=1242090489 groups=["Safe Ground"]]

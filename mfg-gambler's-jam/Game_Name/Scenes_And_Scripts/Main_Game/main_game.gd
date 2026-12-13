@@ -84,7 +84,8 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 		AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
 	else:
 		if level_music_root.get_child(0).audio_name == "MenuMusic":
-			level_music_root.get_child(0).queue_free()
+			level_music_root.get_child(0).emit_signal("finished")
+			print("shiiiit")
 			AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
 
 

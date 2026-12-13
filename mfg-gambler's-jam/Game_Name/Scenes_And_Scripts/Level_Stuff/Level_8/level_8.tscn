@@ -7,11 +7,17 @@
 [ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="3_y1hnw"]
 [ext_resource type="Script" uid="uid://0kuc0yiqgju6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Camera/shakey_camera.gd" id="4_8don5"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r4pwm"]
+size = Vector2(503, 42.5)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qy1qr"]
-size = Vector2(501, 47.98169)
+size = Vector2(495.8014, 53.677414)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_32dil"]
 size = Vector2(39.362305, 967.1969)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8don5"]
+size = Vector2(495.8014, 53.677414)
 
 [sub_resource type="GDScript" id="GDScript_r4pwm"]
 script/source = "extends Node2D
@@ -93,8 +99,8 @@ scale = Vector2(0.69124997, 1.2005626)
 texture = ExtResource("1_mfaf1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D" unique_id=2064774735]
-position = Vector2(-0.5, -8.5)
-shape = SubResource("RectangleShape2D_qy1qr")
+position = Vector2(-1, -8.25)
+shape = SubResource("RectangleShape2D_r4pwm")
 
 [node name="StaticBody2D6" type="StaticBody2D" parent="Platforms" unique_id=1726850754 groups=["Safe Ground"]]
 position = Vector2(3219.9998, -98.00006)
@@ -111,9 +117,9 @@ position = Vector2(-14.285918, 2.5669656e-06)
 shape = SubResource("RectangleShape2D_qy1qr")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="Platforms" unique_id=1896887646 groups=["Safe Ground"]]
-position = Vector2(2340.0002, 63.999985)
+position = Vector2(2332, 47.000015)
 rotation = 1.0471976
-scale = Vector2(0.9540037, 1.1056924)
+scale = Vector2(1.024, 1.106)
 
 [node name="Plataformamadeira2" type="Sprite2D" parent="Platforms/StaticBody2D4" unique_id=1887187505]
 position = Vector2(-8.583069e-05, 6.67572e-06)
@@ -177,7 +183,8 @@ scale = Vector2(0.65526295, 1.3500004)
 texture = ExtResource("2_jk8ta")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D2" unique_id=1793337606]
-shape = SubResource("RectangleShape2D_qy1qr")
+position = Vector2(-2.5994873, 0.15084839)
+shape = SubResource("RectangleShape2D_8don5")
 
 [node name="KickSpawner" type="Marker2D" parent="." unique_id=1399450793]
 position = Vector2(400, 609)

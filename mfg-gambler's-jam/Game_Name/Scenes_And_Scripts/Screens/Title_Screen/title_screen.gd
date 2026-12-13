@@ -2,13 +2,17 @@ extends Screen
 
 
 func _ready() -> void:
-	await Global.time(0.01)
+	SignalBus.connect("return_to_title", _returned_to_title)
+	await get_tree().create_timer(0.01).timeout
+	_returned_to_title()
+
+
+func _returned_to_title():
 	if Global.main_game.level_music_root.get_child_count() == 0:
 		AudioHandler.playlist_to_stream_player(Global.main_game.level_music_root, load("uid://c2f27x6hgo40l"))
 	else:
 		if Global.main_game.level_music_root.get_child(0).audio_name == "LevelMusic":
 			AudioHandler.playlist_to_stream_player(Global.main_game.level_music_root, load("uid://c2f27x6hgo40l"))
-
 
 
 func _on_button_pressed(button_name : String) -> void:

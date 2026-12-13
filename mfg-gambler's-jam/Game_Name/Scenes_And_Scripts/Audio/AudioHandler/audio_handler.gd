@@ -8,14 +8,14 @@ const default_bus_channel := "Master"
 #==========================================================================================================================================#
 
 func playlist_to_stream_player(target: Node, playlist : Playlist) -> void:
-	if target.get_node_or_null("Playlist"): return
+	if target.get_node_or_null("PlaylistPlayer"): return
 	
 	var sound_order := playlist.playlist.keys()
 	
 	while playlist.loop:
 		for i in sound_order:
 			var playlist_player := sound_data_to_stream_player(playlist.playlist[i])
-			playlist_player.name = "Playlist"
+			playlist_player.name = "PlaylistPlayer"
 			target.add_child(playlist_player)
 			await playlist_player.finished
 			await Global.time(playlist.sound_break)
