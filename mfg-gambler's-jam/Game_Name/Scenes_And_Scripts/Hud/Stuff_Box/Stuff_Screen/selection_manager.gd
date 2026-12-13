@@ -27,11 +27,12 @@ func _check_selected(slot, which_way: String) -> void:
 func _send_items() -> void:
 	SignalBus.emit_signal("put_stuff_in_inventory", selected_things)
 	for thing in selected_things:
-		if !selected_things.is_empty() and thing:
-			if thing.amount_tag.text.trim_prefix("X").to_int() > 1:
-				thing.amount_tag.text = str("X", thing.amount_tag.text.trim_prefix("X").to_int() -1)
-				selected_things.erase(thing)
-				continue
+		if is_instance_valid(thing):
+			var current_amount : int = thing.amount_tag.text.trim_prefix("X").to_int()
 			
-			thing.queue_free()
-			selected_things.erase(thing)
+			if current_amount > 1:
+				thing.amount_tag.text = str("X", current_amount - 1)
+			else:
+				thing.queue_free()
+				
+	selected_things.clear()

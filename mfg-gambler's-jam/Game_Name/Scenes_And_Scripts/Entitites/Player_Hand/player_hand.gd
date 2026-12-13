@@ -14,11 +14,14 @@ func _ready() -> void:
 	SignalBus.connect("player_hand_hover_off", _on_mouse_exited_btn)
 	SignalBus.connect("player_hand_click", _on_mouse_click_btn)
 	SignalBus.connect("player_hand_click_off", _on_mouse_click_btn_off)
-	SignalBus.connect("level_do_play_mah_mannnnnn", _force_dat_shit)
+	SignalBus.connect("level_play", _force_dat_shit)
+	SignalBus.connect("restart_level", _force_dat_shit.bind(true))
+	SignalBus.connect("next_level", _force_dat_shit.bind(true))
 
 func _physics_process(delta: float) -> void:
 	if constant_force:
 		_force_release(true)
+	
 	_update_position()
 	if picking_up:
 		for object in objects_in_area:
@@ -62,8 +65,8 @@ func _on_mouse_click_btn() -> void:
 func _on_mouse_click_btn_off() -> void:
 	click = false
 
-func _force_dat_shit() -> void:
-	constant_force = true
+func _force_dat_shit(level_paused : bool) -> void:
+	constant_force = !level_paused
 
 func _on_body_entered(body: Node2D) -> void:
 	if picking_up == null: return

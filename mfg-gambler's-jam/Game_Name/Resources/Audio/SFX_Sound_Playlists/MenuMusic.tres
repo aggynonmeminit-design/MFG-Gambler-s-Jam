@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Playlist" format=3 uid="uid://c2f27x6hgo40l"]
+
+[ext_resource type="Script" uid="uid://btqqmhr66ooo1" path="res://Game_Name/Resources/Audio/sound_data.gd" id="1_k6bnn"]
+[ext_resource type="Script" uid="uid://dmrms6bqy541t" path="res://Game_Name/Resources/Audio/playlist_data.gd" id="2_kc5fv"]
+[ext_resource type="Resource" uid="uid://bbbpu3pra0kmt" path="res://Game_Name/Resources/Audio/SFX_Sound_Datas/MenuMusic.tres" id="2_tchpx"]
+
+[resource]
+script = ExtResource("2_kc5fv")
+playlist = Dictionary[String, ExtResource("1_k6bnn")]({
+"MenuMusic": ExtResource("2_tchpx")
+})
+loop = true
+metadata/_custom_type_script = "uid://dmrms6bqy541t"

@@ -49,6 +49,7 @@ func _ready() -> void:
 	SignalBus.connect("restart_level", _reload_level)
 	SignalBus.connect("pause_game", _freeze_game)
 	SignalBus.connect("come_over_here", _handle_level_finished)
+	SignalBus.connect("next_level", _next_level)
 
 
 
@@ -81,6 +82,10 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 	SignalBus.emit_signal("load_level")
 	if level_music_root.get_child_count() == 0:
 		AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
+	else:
+		if level_music_root.get_child(0).audio_name == "MenuMusic":
+			level_music_root.get_child(0).queue_free()
+			AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
 
 
 
@@ -104,13 +109,15 @@ func _unload_level(go_to_main_menu := true) -> void:
 			i.queue_free()
 	
 	for i in hud_layer.get_children():
-		if i.name == "StuffBoxHud" or i.name == "Inventory":
+		if i.name == "StuffBoxHud":
 			i.queue_free()
 	
+	play_level_btn_container.level_paused = true
 	current_level = null
 	current_level_str = ""
 	camera2D.global_position = main_screen_pos.global_position
 	camera2D.zoom = camera2D.default_zoom
+	
 	
 	if go_to_main_menu:
 		for i in level_music_root.get_children():
@@ -126,8 +133,13 @@ func _next_level() -> void:
 	var levels := Lists.Levels.keys()
 	for level_name in levels:
 		if level_name == current_level_str:
+			print(level_name, "    ", current_level_str)
 			await _unload_level(false)
 			_load_level(levels.get(levels.find(level_name) + 1))
+			for i in hud_layer.get_children():
+				if i.name == "Inventory":
+					i._clear_inventory()
+			return
 
 
 
@@ -143,13 +155,11 @@ func _reload_level() -> void:
 		if i.name == "StuffBoxHud":
 			i.queue_free()
 	
-	
 	await Global.time(0.01)
 	
 	camera2D.global_position = main_screen_pos.global_position
 	camera2D.zoom = camera2D.default_zoom
 	_load_level(current_level_str)
-
 
 
 
@@ -160,7 +170,6 @@ func _handle_level_finished(roll_pos_marker : Vector2) -> void:
 	await tween.finished
 	await Global.time(3)
 	level_finished_screen.show()
-
 
 
 

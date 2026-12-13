@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SoundData" format=3 uid="uid://bbbpu3pra0kmt"]
+
+[ext_resource type="Script" uid="uid://btqqmhr66ooo1" path="res://Game_Name/Resources/Audio/sound_data.gd" id="1_6kor4"]
+[ext_resource type="AudioStream" uid="uid://dvhxkv6vlncnp" path="res://Game_Name/Assets/SFX/MusicMenu.mp3" id="2_af325"]
+
+[resource]
+script = ExtResource("1_6kor4")
+stream = ExtResource("2_af325")
+audio_name = "MenuMusic"
+bus = "Music"
+metadata/_custom_type_script = "uid://btqqmhr66ooo1"
