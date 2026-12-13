@@ -55,7 +55,7 @@ func _ready() -> void:
 func _load_level(new_level_name: String = "Debug Level") -> void:
 	for i in level_root.get_children():
 		if i is Level:
-			push_error("Level already instantiated...")
+			push_error("Level already instantiated...", i)
 			return
 	
 	var new_level_pckd_scene : PackedScene = Lists.Levels.get(new_level_name)
@@ -107,7 +107,6 @@ func _unload_level(go_to_main_menu := true) -> void:
 		if i.name == "StuffBoxHud" or i.name == "Inventory":
 			i.queue_free()
 	
-	
 	current_level = null
 	current_level_str = ""
 	camera2D.global_position = main_screen_pos.global_position
@@ -118,6 +117,8 @@ func _unload_level(go_to_main_menu := true) -> void:
 			i.queue_free()
 		
 		SignalBus.emit_signal("screen_transition", "", "title_screen")
+	
+	await Global.time(0.01)
 
 
 
@@ -125,7 +126,7 @@ func _next_level() -> void:
 	var levels := Lists.Levels.keys()
 	for level_name in levels:
 		if level_name == current_level_str:
-			_unload_level(false)
+			await _unload_level(false)
 			_load_level(levels.get(levels.find(level_name) + 1))
 
 
