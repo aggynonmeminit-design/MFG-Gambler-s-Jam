@@ -42,7 +42,7 @@ func _ready() -> void:
 	Global.main_game = self
 	Engine.time_scale = time_scale
 	main_screen_pos.global_position = camera2D.global_position
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN 
+	Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 	SignalBus.connect("return_to_title", _unload_level)
 	SignalBus.connect("restart_level", _reload_level)
 	SignalBus.connect("pause_game", _freeze_game)
@@ -158,3 +158,7 @@ func _input(event: InputEvent) -> void:
 
 func _freeze_game(freeze : bool) -> void:
 	get_tree().paused = freeze
+	if freeze:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
