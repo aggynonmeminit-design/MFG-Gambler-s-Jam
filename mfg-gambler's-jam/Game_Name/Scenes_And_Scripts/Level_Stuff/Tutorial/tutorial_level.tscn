@@ -3,11 +3,27 @@
 [ext_resource type="Texture2D" uid="uid://bwabhup1otaqr" path="res://Game_Name/Assets/Visual/Level/pratorefora.png" id="1_08m7k"]
 [ext_resource type="Texture2D" uid="uid://c0gkvkqtusulh" path="res://Game_Name/Assets/Visual/Level/plataformamadeira.png" id="2_o8sjp"]
 [ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="3_06arm"]
+[ext_resource type="PackedScene" uid="uid://pm6o770f7nuv" path="res://Game_Name/Scenes_And_Scripts/Screens/tutorial.tscn" id="5_06arm"]
+
+[sub_resource type="GDScript" id="GDScript_06arm"]
+script/source = "extends Level
+
+@export var tutorial: Control
+
+
+func _ready() -> void:
+	_set_spawn_pos()
+	tutorial.show()
+"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xhdyh"]
 size = Vector2(500, 36)
 
-[node name="TutorialLevel" type="Node2D" unique_id=189382896]
+[node name="TutorialLevel" type="Node2D" unique_id=189382896 node_paths=PackedStringArray("tutorial", "kick_spawner", "roll_spawner")]
+script = SubResource("GDScript_06arm")
+tutorial = NodePath("CanvasLayer/Tutorial")
+kick_spawner = NodePath("KickSpawner")
+roll_spawner = NodePath("RollSpawner")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=2027992805]
 
@@ -53,3 +69,7 @@ position = Vector2(122, 587)
 
 [node name="RollSpawner" type="Marker2D" parent="." unique_id=1476922839]
 position = Vector2(206, 607)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=970405220]
+
+[node name="Tutorial" parent="CanvasLayer" unique_id=1684970185 instance=ExtResource("5_06arm")]

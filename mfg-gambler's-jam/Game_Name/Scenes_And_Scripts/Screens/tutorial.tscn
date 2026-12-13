@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://pm6o770f7nuv"]
+
+[ext_resource type="Texture2D" uid="uid://bppj5ufdn18ne" path="res://Game_Name/Assets/Visual/Tutorial/1.png" id="1_fttkd"]
+[ext_resource type="Texture2D" uid="uid://dodnmqv1unvkr" path="res://Game_Name/Assets/Visual/Tutorial/2.png" id="2_k636f"]
+[ext_resource type="Texture2D" uid="uid://dkc0yoscd34a0" path="res://Game_Name/Assets/Visual/Tutorial/3.png" id="3_2q1wi"]
+[ext_resource type="Texture2D" uid="uid://cl4buu434ncyl" path="res://Game_Name/Assets/Visual/Tutorial/4.png" id="4_56swj"]
+[ext_resource type="Texture2D" uid="uid://nk3k1vl4i25y" path="res://Game_Name/Assets/Visual/Tutorial/5.png" id="5_x6ne8"]
+[ext_resource type="Texture2D" uid="uid://ctmv0ognwt0wa" path="res://Game_Name/Assets/Visual/Tutorial/6.png" id="6_ljhcx"]
+[ext_resource type="Texture2D" uid="uid://yn8a2qsbklxl" path="res://Game_Name/Assets/Visual/Tutorial/7.png" id="7_exi4c"]
+[ext_resource type="Texture2D" uid="uid://cyhp0d6xhsqp" path="res://Game_Name/Assets/Visual/Tutorial/8.png" id="8_pvqvd"]
+[ext_resource type="Texture2D" uid="uid://cjlu2i6pl7cm8" path="res://Game_Name/Assets/Visual/Tutorial/9.png" id="9_np5vb"]
+[ext_resource type="Script" uid="uid://w5g33klujkap" path="res://Game_Name/Scenes_And_Scripts/Hud/Button_Class/animated_button.gd" id="10_3eil0"]
+
+[sub_resource type="GDScript" id="GDScript_1b0c5"]
+script/source = "extends Control
+
+@export var slides: Control
+@export var current_slide := 0
+
+#=================================================================#
+
+func _on_button_pressed(left_or_right: String) -> void:
+	slides.get_child(current_slide).hide()
+	match left_or_right:
+		\"left\": 
+			if current_slide > 0: current_slide -= 1
+		\"right\": 
+			if current_slide < 8: current_slide += 1
+			else: hide()
+			
+	
+	slides.get_child(current_slide).show()
+"
+
+[node name="Tutorial" type="Control" unique_id=1684970185 node_paths=PackedStringArray("slides")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_1b0c5")
+slides = NodePath("Slides")
+
+[node name="Slides" type="Control" parent="." unique_id=1677160337]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="1" type="TextureRect" parent="Slides" unique_id=1063392264]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("1_fttkd")
+
+[node name="2" type="TextureRect" parent="Slides" unique_id=1986089000]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_k636f")
+
+[node name="3" type="TextureRect" parent="Slides" unique_id=2035657091]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_2q1wi")
+
+[node name="4" type="TextureRect" parent="Slides" unique_id=1144753897]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("4_56swj")
+
+[node name="5" type="TextureRect" parent="Slides" unique_id=1228277292]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("5_x6ne8")
+
+[node name="6" type="TextureRect" parent="Slides" unique_id=633722000]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("6_ljhcx")
+
+[node name="7" type="TextureRect" parent="Slides" unique_id=210099996]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("7_exi4c")
+
+[node name="8" type="TextureRect" parent="Slides" unique_id=460431753]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("8_pvqvd")
+
+[node name="9" type="TextureRect" parent="Slides" unique_id=1810958003]
+visible = false
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("9_np5vb")
+
+[node name="right" type="Button" parent="." unique_id=1418786389]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = 248.0
+offset_bottom = 376.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "→"
+script = ExtResource("10_3eil0")
+metadata/_custom_type_script = "uid://w5g33klujkap"
+
+[node name="left" type="Button" parent="." unique_id=1727272627]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = 248.0
+offset_right = 128.0
+offset_bottom = 376.0
+grow_vertical = 2
+text = "←"
+script = ExtResource("10_3eil0")
+metadata/_custom_type_script = "uid://w5g33klujkap"
+
+[connection signal="pressed" from="right" to="." method="_on_button_pressed" binds= ["right"]]
+[connection signal="pressed" from="left" to="." method="_on_button_pressed" binds= ["left"]]

@@ -59,10 +59,8 @@ pause_root = NodePath("PauseLayer/PauseRoot")
 pause_menu = NodePath("PauseLayer/PauseRoot/PauseMenu")
 transition_layer = NodePath("TransitionLayer")
 transition_root = NodePath("TransitionLayer/TransitionRoot")
-current_level_str = null
 play_level_btn_container = NodePath("HudLayer/PlayLevelBtnContainer")
 level_finished_screen = NodePath("HudLayer/LevelFinishedScreen")
-time_scale = null
 
 [node name="bg" type="CanvasLayer" parent="." unique_id=1291699126]
 layer = -1

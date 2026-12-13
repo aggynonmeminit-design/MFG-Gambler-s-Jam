@@ -2,6 +2,7 @@ extends Node
 
 var Levels : Dictionary[String, PackedScene] = {
 	#"Debug Level" : preload("uid://dnw61khfyvvna"),
+	"Tutorial": preload("uid://8okro0qha2jp"),
 	"Level 1": preload("uid://riqaeh6gwfu"),
 	"Level 2": preload("uid://dn0lsj61qp5kv"),
 	"Level 3": preload("uid://7e8a4ffaoju4"),
@@ -17,6 +18,7 @@ var Levels : Dictionary[String, PackedScene] = {
 ## [br]- SlotConfig é um Resource, coloque quantos quiser dentro do array, a função para de gerar slots quanto detectar um int;[br]- <amount> é um int que armazena a quantidade de coisas que podem ser usadas naquele <Level> específico.[br]- Caso tenha <amount> ou <SlotConfig> com quantidades iguais, sempre gera a menor quantidade: [br]	-> Ex1: tem 3 SlotConfig e 2 <amount>: gera 2 Slots;[br]	-> Ex2: 1 SlotConfig e 5 <amount>: gera 1 Slot.
 var Level_slot_amount: Dictionary[String, Array] = {
 	#"Debug Level": [load("uid://ch8ew7sqcuh81"), load("uid://bft0gk7xy073s"), load("uid://bdbc424oaji77"), load("uid://tb054wu8j4on"), load("uid://l4pbufeipqpq"), 1, 1, 1, 1, 1],
+	"Tutorial": [load("uid://bft0gk7xy073s"), 1],
 	"Level 1": [load("uid://ch8ew7sqcuh81"), load("uid://l4pbufeipqpq"), load("uid://tb054wu8j4on"), 1, 1, 1],
 	"Level 2": [load("uid://bft0gk7xy073s"), load("uid://tb054wu8j4on"), 1, 1],
 	"Level 3": [load("uid://ch8ew7sqcuh81"), load("uid://l4pbufeipqpq"), load("uid://bft0gk7xy073s"), load("uid://tb054wu8j4on"), 1, 1, 1, 1],
@@ -25,7 +27,7 @@ var Level_slot_amount: Dictionary[String, Array] = {
 	"Level 6": [load("uid://bdbc424oaji77"), 1],
 	"Level 7": [load("uid://ch8ew7sqcuh81"), load("uid://bdbc424oaji77"), load("uid://l4pbufeipqpq"), load("uid://tb054wu8j4on"), 1, 1, 1, 1],
 	"Level 8": [load("uid://ch8ew7sqcuh81"), load("uid://bdbc424oaji77"), load("uid://l4pbufeipqpq"), load("uid://bft0gk7xy073s"), load("uid://tb054wu8j4on"), 1, 1, 1, 1, 1],
-	"Level 9": [load("uid://ch8ew7sqcuh81"), load("uid://bdbc424oaji77"), load("uid://l4pbufeipqpq"), load("uid://bft0gk7xy073s"), load("uid://tb054wu8j4on"), 1, 1, 1, 1, 1],
+	"Level 9": [load("uid://ch8ew7sqcuh81"), load("uid://bdbc424oaji77"), load("uid://l4pbufeipqpq"), load("uid://bft0gk7xy073s"), load("uid://tb054wu8j4on"), 1, 2, 1, 1, 1],
 }
 
 var SFX    : Dictionary[String, SoundData] = {

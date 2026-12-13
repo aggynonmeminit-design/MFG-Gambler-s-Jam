@@ -41,6 +41,7 @@ const KICK = preload("uid://ctxk3tc574of1")
 #Functions 
 
 func _ready() -> void:
+	AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
 	Global.main_game = self
 	Engine.time_scale = time_scale
 	main_screen_pos.global_position = camera2D.global_position
@@ -80,13 +81,6 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 	
 	pause_menu.can_open = true
 	SignalBus.emit_signal("load_level")
-	if level_music_root.get_child_count() == 0:
-		AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
-	else:
-		if level_music_root.get_child(0).audio_name == "MenuMusic":
-			level_music_root.get_child(0).emit_signal("finished")
-			print("shiiiit")
-			AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
 
 
 
@@ -134,7 +128,10 @@ func _next_level() -> void:
 	var levels := Lists.Levels.keys()
 	for level_name in levels:
 		if level_name == current_level_str:
-			print(level_name, "    ", current_level_str)
+			if levels.get(levels.find(level_name) + 1) == null:
+				_unload_level()
+				return
+			
 			await _unload_level(false)
 			_load_level(levels.get(levels.find(level_name) + 1))
 			for i in hud_layer.get_children():
