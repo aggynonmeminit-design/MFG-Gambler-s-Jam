@@ -9,8 +9,8 @@ var Levels : Dictionary[String, PackedScene] = {
 	"Level 5": preload("uid://durvbbesqlxqh"),
 	"Level 6": preload("uid://rouro312gbj3"),
 	"Level 7": preload("uid://0gb5x0b2xtq6"),
-	#"Level 8": ,
-	#"Level 9": ,
+	"Level 8": preload("uid://dunpogbu4874x"),
+	"Level 9": preload("uid://drmxdbsscfb0q"),
 	#"Level 10": ,
 }
 
