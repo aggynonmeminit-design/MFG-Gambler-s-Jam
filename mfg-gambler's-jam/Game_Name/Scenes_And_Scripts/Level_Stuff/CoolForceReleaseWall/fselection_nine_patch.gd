@@ -1,3 +1,4 @@
+@tool
 extends SelectionNinePatch
 
 
@@ -16,7 +17,7 @@ func _ready() -> void:
 	material = mat
 	
 	mat.set_shader_parameter("middle_color", Color("00ff0f"))
-	mat.set_shader_parameter("middle_replace_color", Color("da0c0058"))
+	mat.set_shader_parameter("middle_replace_color", Color("b8510033"))
 	mat.set_shader_parameter("middle_color_threshold", 0.01)
 	
 	mat.set_shader_parameter("kick_corner_color", Color("0500ff"))

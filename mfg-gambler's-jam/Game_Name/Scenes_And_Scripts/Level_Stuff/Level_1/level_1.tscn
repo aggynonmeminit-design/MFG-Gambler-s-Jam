@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dsli41nko2s8o" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/General_level_script.gd" id="1_uxygy"]
 [ext_resource type="Texture2D" uid="uid://bwabhup1otaqr" path="res://Game_Name/Assets/Visual/Level/pratorefora.png" id="2_1j2kx"]
+[ext_resource type="Texture2D" uid="uid://c6vgk3uykvjeo" path="res://Game_Name/Assets/Visual/Level/linha.png" id="2_b60m2"]
 [ext_resource type="Texture2D" uid="uid://c0gkvkqtusulh" path="res://Game_Name/Assets/Visual/Level/plataformamadeira.png" id="3_b60m2"]
 [ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="4_6rs44"]
 
@@ -13,10 +14,25 @@ script = ExtResource("1_uxygy")
 kick_spawner = NodePath("KickSpawner")
 roll_spawner = NodePath("RollSpawner")
 
+[node name="Linha" type="Sprite2D" parent="." unique_id=71974812]
+position = Vector2(475.5, 212)
+scale = Vector2(1, 2.04)
+texture = ExtResource("2_b60m2")
+
+[node name="Linha3" type="Sprite2D" parent="." unique_id=769354587]
+position = Vector2(1415, 212)
+scale = Vector2(1, 2.04)
+texture = ExtResource("2_b60m2")
+
+[node name="Linha2" type="Sprite2D" parent="." unique_id=375766728]
+position = Vector2(945.5, 212)
+scale = Vector2(1, 2.04)
+texture = ExtResource("2_b60m2")
+
 [node name="Platforms" type="Node2D" parent="." unique_id=384420542]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Platforms" unique_id=2052319402 groups=["Safe Ground"]]
-position = Vector2(939, 698)
+position = Vector2(709, 698)
 
 [node name="Pratorefora" type="Sprite2D" parent="Platforms/StaticBody2D" unique_id=1917822565]
 position = Vector2(-0.9999962, 221)
@@ -24,10 +40,37 @@ scale = Vector2(0.69124997, 1.2005626)
 texture = ExtResource("2_1j2kx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D" unique_id=1678985252]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_gt8s3")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Platforms" unique_id=2028972744 groups=["Safe Ground"]]
+position = Vector2(-201.99997, 219)
+rotation = 2.0769417
+scale = Vector2(4.395, 1.055)
+
+[node name="Plataformamadeira3" type="Sprite2D" parent="Platforms/StaticBody2D3" unique_id=2083896637]
+scale = Vector2(0.65526295, 1.3500004)
+texture = ExtResource("3_b60m2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D3" unique_id=2026593523]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_gt8s3")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Platforms" unique_id=1683343715 groups=["Safe Ground"]]
+position = Vector2(2023, 219)
+rotation = 1.2915436
+scale = Vector2(4.395, 1.055)
+
+[node name="Plataformamadeira3" type="Sprite2D" parent="Platforms/StaticBody2D4" unique_id=1985811225]
+scale = Vector2(0.65526295, 1.3500004)
+texture = ExtResource("3_b60m2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D4" unique_id=187578075]
+position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_gt8s3")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="Platforms" unique_id=1867339487 groups=["Safe Ground"]]
-position = Vector2(969, -182)
+position = Vector2(1176, -182)
 
 [node name="Plataformamadeira2" type="Sprite2D" parent="Platforms/StaticBody2D2" unique_id=523155440]
 position = Vector2(-8.583069e-05, 6.67572e-06)
@@ -38,11 +81,11 @@ texture = ExtResource("3_b60m2")
 shape = SubResource("RectangleShape2D_gt8s3")
 
 [node name="Flag" parent="." unique_id=1804851373 instance=ExtResource("4_6rs44")]
-position = Vector2(1027, -97)
+position = Vector2(1220, -87)
 scale = Vector2(-1, -1)
 
 [node name="KickSpawner" type="Marker2D" parent="." unique_id=829778780]
-position = Vector2(770, 587)
+position = Vector2(540, 587)
 
 [node name="RollSpawner" type="Marker2D" parent="." unique_id=1093248391]
-position = Vector2(854, 607)
+position = Vector2(624, 607)

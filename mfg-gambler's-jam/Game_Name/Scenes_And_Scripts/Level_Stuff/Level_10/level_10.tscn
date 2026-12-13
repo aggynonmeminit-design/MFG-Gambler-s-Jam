@@ -28,6 +28,7 @@ func _ready() -> void:
 	SignalBus.connect(\"change_selection_np_visibility\", _handle_current_cam.bind(false))
 	SignalBus.connect(\"going_to_screen\", _handle_current_cam.bind(true))
 	SignalBus.connect(\"level_finished\", _handle_current_cam.bind(false))
+	SignalBus.connect(\"return_to_title\", _handle_current_cam.bind(false))
 	Global.main_game.camera2D.enabled = false
 	shakey_camera.enabled = true
 

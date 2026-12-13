@@ -2,8 +2,34 @@
 
 [ext_resource type="Script" uid="uid://dsli41nko2s8o" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/General_level_script.gd" id="1_e4ulj"]
 [ext_resource type="Texture2D" uid="uid://bwabhup1otaqr" path="res://Game_Name/Assets/Visual/Level/pratorefora.png" id="2_6p6bl"]
+[ext_resource type="Texture2D" uid="uid://c6vgk3uykvjeo" path="res://Game_Name/Assets/Visual/Level/linha.png" id="2_12q5y"]
+[ext_resource type="Script" uid="uid://unxtwp4twqrb" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/CoolForceReleaseWall/force_release_area.gd" id="2_yiet3"]
+[ext_resource type="Shader" uid="uid://b803nxqp4gpia" path="res://Game_Name/Assets/Visual/Shaders/Selection_Np/selection_np_shader.gdshader" id="3_12q5y"]
 [ext_resource type="Texture2D" uid="uid://c0gkvkqtusulh" path="res://Game_Name/Assets/Visual/Level/plataformamadeira.png" id="3_kksp6"]
+[ext_resource type="Texture2D" uid="uid://b0dut0tg3i557" path="res://Game_Name/Assets/Visual/Stuff_Box/Selection_NinePatch/Selection.png" id="4_5bguw"]
 [ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="4_325d1"]
+[ext_resource type="Script" uid="uid://capqu17sfjqbr" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/CoolForceReleaseWall/fselection_nine_patch.gd" id="5_pptxx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0idwk"]
+shader = ExtResource("3_12q5y")
+shader_parameter/middle_color = Color(0, 1, 0.05882353, 1)
+shader_parameter/middle_replace_color = Color(0.72156864, 0.31764707, 0, 0.2)
+shader_parameter/middle_color_threshold = 0.01
+shader_parameter/kick_corner_color = Color(0.019607844, 0, 1, 1)
+shader_parameter/kick_corner_replace_color = Color(0.34117648, 0.34117648, 0.34117648, 1)
+shader_parameter/kick_corner_color_threshold = 0.01
+shader_parameter/roll_corner_color = Color(1, 0.9098039, 0, 1)
+shader_parameter/roll_corner_replace_color = Color(0.65882355, 0.5176471, 0.9137255, 1)
+shader_parameter/roll_corner_color_threshold = 0.01
+shader_parameter/kick_fill_color = Color(1, 0, 0.98039216, 1)
+shader_parameter/kick_fill_replace_color = Color(0, 0, 0, 0)
+shader_parameter/kick_fill_color_threshold = 0.01
+shader_parameter/roll_fill_color = Color(1, 0, 0.015686275, 1)
+shader_parameter/roll_fill_replace_color = Color(0, 0, 0, 0)
+shader_parameter/roll_fill_color_threshold = 0.01
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhh83"]
+size = Vector2(1393, 623)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dyaue"]
 size = Vector2(500, 50)
@@ -16,7 +42,72 @@ script = ExtResource("1_e4ulj")
 kick_spawner = NodePath("KickSpawner")
 roll_spawner = NodePath("RollSpawner")
 
+[node name="Linha" type="Sprite2D" parent="." unique_id=1110217516]
+position = Vector2(84, -347)
+texture = ExtResource("2_12q5y")
+
+[node name="Linha7" type="Sprite2D" parent="." unique_id=238651777]
+position = Vector2(550, -347)
+texture = ExtResource("2_12q5y")
+
+[node name="Linha2" type="Sprite2D" parent="." unique_id=516754714]
+position = Vector2(1171, -347)
+scale = Vector2(1, 4.22)
+texture = ExtResource("2_12q5y")
+
+[node name="Linha3" type="Sprite2D" parent="." unique_id=1157733410]
+position = Vector2(1115, -347)
+scale = Vector2(1, 4.22)
+texture = ExtResource("2_12q5y")
+
+[node name="Linha4" type="Sprite2D" parent="." unique_id=65810400]
+position = Vector2(1658.25, -485.75)
+scale = Vector2(1, 4.22)
+texture = ExtResource("2_12q5y")
+
+[node name="Linha5" type="Sprite2D" parent="." unique_id=223286444]
+position = Vector2(1389.4843, 115.35522)
+rotation = -0.6963864
+scale = Vector2(0.8956909, 0.7946395)
+texture = ExtResource("2_12q5y")
+
+[node name="Linha6" type="Sprite2D" parent="." unique_id=2013521908]
+position = Vector2(1389.4843, 115.35522)
+rotation = 0.6963864
+scale = Vector2(0.8956909, 0.7946395)
+texture = ExtResource("2_12q5y")
+
 [node name="Platforms" type="Node2D" parent="." unique_id=890734134]
+
+[node name="ForceRelease" type="Area2D" parent="Platforms" unique_id=169154149 node_paths=PackedStringArray("collision_shape_2d", "selection_nine_patch")]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("2_yiet3")
+collision_shape_2d = NodePath("CollisionShape2D")
+selection_nine_patch = NodePath("SelectionNinePatch")
+metadata/_custom_type_script = "uid://unxtwp4twqrb"
+
+[node name="SelectionNinePatch" type="NinePatchRect" parent="Platforms/ForceRelease" unique_id=1293075690]
+texture_filter = 1
+material = SubResource("ShaderMaterial_0idwk")
+offset_left = 1667.5
+offset_top = -194.0
+offset_right = 8632.5
+offset_bottom = 2921.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_5bguw")
+region_rect = Rect2(10, 10, 940, 940)
+patch_margin_left = 265
+patch_margin_top = 265
+patch_margin_right = 265
+patch_margin_bottom = 265
+script = ExtResource("5_pptxx")
+metadata/_custom_type_script = "uid://dqoo737dudf3n"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/ForceRelease" unique_id=411916535]
+position = Vector2(2364, 117.5)
+shape = SubResource("RectangleShape2D_qhh83")
+debug_color = Color(0, 0.5950001, 0.7, 0)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Platforms" unique_id=379491050 groups=["Safe Ground"]]
 position = Vector2(318, 287)
@@ -30,7 +121,7 @@ texture = ExtResource("2_6p6bl")
 shape = SubResource("RectangleShape2D_dyaue")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="Platforms" unique_id=890668202 groups=["Safe Ground"]]
-position = Vector2(1639, 390)
+position = Vector2(1417, 390)
 rotation = 3.1415927
 
 [node name="Plataformamadeira2" type="Sprite2D" parent="Platforms/StaticBody2D2" unique_id=1694660902]
@@ -42,7 +133,7 @@ texture = ExtResource("3_kksp6")
 shape = SubResource("RectangleShape2D_dyaue")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="Platforms" unique_id=1630740556 groups=["Safe Ground"]]
-position = Vector2(1639, -170)
+position = Vector2(1417, -170)
 rotation = 3.1415927
 
 [node name="Plataformamadeira2" type="Sprite2D" parent="Platforms/StaticBody2D4" unique_id=1233637223]
@@ -54,7 +145,7 @@ texture = ExtResource("3_kksp6")
 shape = SubResource("RectangleShape2D_dyaue")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="Platforms" unique_id=1796693266 groups=["Safe Ground"]]
-position = Vector2(1366, 110.00001)
+position = Vector2(1144, 110.00001)
 scale = Vector2(1.6325895, 0.6254259)
 
 [node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D3" unique_id=112894636]
@@ -66,8 +157,22 @@ texture = ExtResource("3_kksp6")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D3" unique_id=764816922]
 shape = SubResource("RectangleShape2D_yiet3")
 
+[node name="StaticBody2D5" type="StaticBody2D" parent="Platforms" unique_id=828606267 groups=["Safe Ground"]]
+position = Vector2(-226.00012, 110.000046)
+rotation = 0.3630285
+scale = Vector2(1.078, 2.57)
+
+[node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D5" unique_id=1677140903]
+position = Vector2(-0.28399658, -0.9588318)
+rotation = -1.569051
+scale = Vector2(1.2733209, 1)
+texture = ExtResource("3_kksp6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D5" unique_id=1892269951]
+shape = SubResource("RectangleShape2D_yiet3")
+
 [node name="Flag" parent="." unique_id=1804851373 instance=ExtResource("4_325d1")]
-position = Vector2(1592, 311)
+position = Vector2(1370, 311)
 
 [node name="KickSpawner" type="Marker2D" parent="." unique_id=165254602]
 position = Vector2(264, 177)

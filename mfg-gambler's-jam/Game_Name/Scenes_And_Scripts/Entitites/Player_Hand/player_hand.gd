@@ -6,6 +6,7 @@ class_name PlayerHand
 @export var hovering := false
 var objects_in_area := []
 var click := false
+var constant_force
 #====================================================================================================================#
 
 func _ready() -> void:
@@ -13,8 +14,11 @@ func _ready() -> void:
 	SignalBus.connect("player_hand_hover_off", _on_mouse_exited_btn)
 	SignalBus.connect("player_hand_click", _on_mouse_click_btn)
 	SignalBus.connect("player_hand_click_off", _on_mouse_click_btn_off)
+	SignalBus.connect("level_do_play_mah_mannnnnn", _force_dat_shit)
 
 func _physics_process(delta: float) -> void:
+	if constant_force:
+		_force_release(true)
 	_update_position()
 	if picking_up:
 		for object in objects_in_area:
@@ -58,6 +62,8 @@ func _on_mouse_click_btn() -> void:
 func _on_mouse_click_btn_off() -> void:
 	click = false
 
+func _force_dat_shit() -> void:
+	constant_force = true
 
 func _on_body_entered(body: Node2D) -> void:
 	if picking_up == null: return
@@ -72,7 +78,8 @@ func _on_body_exited(body: Node2D) -> void:
 	print(objects_in_area)
 
 func _force_release(doit : bool = false) -> void:
-	
+	if doit == false:
+		return
 	picking_up = false
 	for object in objects_in_area:
 		objects_in_area.erase(object)

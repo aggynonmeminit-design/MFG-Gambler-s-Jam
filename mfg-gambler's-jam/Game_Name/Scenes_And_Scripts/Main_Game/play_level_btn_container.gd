@@ -27,6 +27,7 @@ func _handle_visibility(shows := false):
 func _on_play_level_btn_pressed() -> void:
 	if level_paused:
 		level_paused = false
+		SignalBus.emit_signal("level_do_play_mah_mannnnnn")
 		SignalBus.emit_signal("level_play", level_paused)
 		return
 	

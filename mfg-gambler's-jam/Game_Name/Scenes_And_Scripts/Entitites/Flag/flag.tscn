@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b0nc37bjrn25h" path="res://Game_Name/Assets/Visual/Flag/bandera6.png" id="7_uhhd4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q51gu"]
-size = Vector2(205, 331)
+size = Vector2(341, 331)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s1fef"]
 animations = [{

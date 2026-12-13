@@ -10,6 +10,7 @@ signal load_level
 signal pause_game
 signal level_paused_changed
 signal kick_go_invis
+signal level_do_play_mah_mannnnnn
 
 signal shake_camera
 signal roll_got_kicked

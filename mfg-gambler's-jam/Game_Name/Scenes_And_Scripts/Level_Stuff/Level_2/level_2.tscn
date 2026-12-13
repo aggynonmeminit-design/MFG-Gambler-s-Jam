@@ -3,18 +3,44 @@
 [ext_resource type="Script" uid="uid://dsli41nko2s8o" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/General_level_script.gd" id="1_6erkq"]
 [ext_resource type="Texture2D" uid="uid://bwabhup1otaqr" path="res://Game_Name/Assets/Visual/Level/pratorefora.png" id="1_avhyb"]
 [ext_resource type="Texture2D" uid="uid://c0gkvkqtusulh" path="res://Game_Name/Assets/Visual/Level/plataformamadeira.png" id="2_6erkq"]
+[ext_resource type="Texture2D" uid="uid://c6vgk3uykvjeo" path="res://Game_Name/Assets/Visual/Level/linha.png" id="2_v25ld"]
 [ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="3_iokil"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_avhyb"]
-size = Vector2(500, 50)
+size = Vector2(500, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6erkq"]
-size = Vector2(50, 1000)
+size = Vector2(38.649307, 963.7638)
 
 [node name="Level2" type="Node2D" unique_id=1204773521 node_paths=PackedStringArray("kick_spawner", "roll_spawner")]
 script = ExtResource("1_6erkq")
 kick_spawner = NodePath("KickSpawner")
 roll_spawner = NodePath("RollSpawner")
+
+[node name="Linha" type="Sprite2D" parent="." unique_id=42542711]
+position = Vector2(-124, -99)
+scale = Vector2(1, 2.25)
+texture = ExtResource("2_v25ld")
+
+[node name="Linha2" type="Sprite2D" parent="." unique_id=1907695188]
+position = Vector2(340, -99)
+scale = Vector2(1, 2.25)
+texture = ExtResource("2_v25ld")
+
+[node name="Linha4" type="Sprite2D" parent="." unique_id=1171968378]
+position = Vector2(824, -505)
+scale = Vector2(1, 1.74)
+texture = ExtResource("2_v25ld")
+
+[node name="Linha5" type="Sprite2D" parent="." unique_id=1409196035]
+position = Vector2(1359, -526.8125)
+scale = Vector2(1, 1.3407279)
+texture = ExtResource("2_v25ld")
+
+[node name="Linha6" type="Sprite2D" parent="." unique_id=1190600098]
+position = Vector2(1802.75, -531.3125)
+scale = Vector2(1, 1.3311635)
+texture = ExtResource("2_v25ld")
 
 [node name="Platforms" type="Node2D" parent="." unique_id=1402908949]
 
@@ -27,6 +53,7 @@ scale = Vector2(0.69124997, 1.2005626)
 texture = ExtResource("1_avhyb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D" unique_id=1644744337]
+position = Vector2(0, -9)
 shape = SubResource("RectangleShape2D_avhyb")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="Platforms" unique_id=170483568 groups=["Safe Ground"]]
@@ -38,12 +65,13 @@ scale = Vector2(0.65526295, 1.3500004)
 texture = ExtResource("2_6erkq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D2" unique_id=1567204482]
+position = Vector2(2, 0)
 shape = SubResource("RectangleShape2D_avhyb")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="Platforms" unique_id=1664610026 groups=["Safe Ground"]]
-position = Vector2(839, 123)
+position = Vector2(337, -177)
 rotation = -0.7853982
-scale = Vector2(1.6101711, 0.5855565)
+scale = Vector2(1.61, 1.496)
 
 [node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D3" unique_id=1690021598]
 position = Vector2(-0.28399658, -0.9588318)
@@ -52,10 +80,26 @@ scale = Vector2(1.2733209, 1)
 texture = ExtResource("2_6erkq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D3" unique_id=1105247878]
+position = Vector2(-1.3175964, -0.23630524)
+shape = SubResource("RectangleShape2D_6erkq")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Platforms" unique_id=611868866 groups=["Safe Ground"]]
+position = Vector2(1896, 686.00006)
+rotation = 0.54454273
+scale = Vector2(1.61, 1.496)
+
+[node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D4" unique_id=1558993362]
+position = Vector2(-0.28399658, -0.9588318)
+rotation = -1.569051
+scale = Vector2(1.2733209, 1)
+texture = ExtResource("2_6erkq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D4" unique_id=644897618]
+position = Vector2(-1.3175964, -0.23630524)
 shape = SubResource("RectangleShape2D_6erkq")
 
 [node name="Flag" parent="." unique_id=1804851373 instance=ExtResource("3_iokil")]
-position = Vector2(1559, 0)
+position = Vector2(1559, -1)
 rotation = 6.2831855
 
 [node name="KickSpawner" type="Marker2D" parent="." unique_id=473096272]
