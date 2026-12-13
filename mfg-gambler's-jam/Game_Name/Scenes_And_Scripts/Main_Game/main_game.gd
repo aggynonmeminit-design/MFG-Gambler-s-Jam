@@ -82,6 +82,8 @@ func _load_level(new_level_name: String = "Debug Level") -> void:
 	if level_music_root.get_child_count() == 0:
 		AudioHandler.playlist_to_stream_player(level_music_root, load("uid://hgbipwdrj1ic"))
 
+
+
 func _show_or_hide_hand() -> void:
 	match pause_menu.pause_menu_panel.is_visible_in_tree():
 		true: 
@@ -116,6 +118,15 @@ func _unload_level(go_to_main_menu := true) -> void:
 			i.queue_free()
 		
 		SignalBus.emit_signal("screen_transition", "", "title_screen")
+
+
+
+func _next_level() -> void:
+	var levels := Lists.Levels.keys()
+	for level_name in levels:
+		if level_name == current_level_str:
+			_unload_level(false)
+			_load_level(levels.get(levels.find(level_name) + 1))
 
 
 
