@@ -29,3 +29,4 @@ func _send_items() -> void:
 	for thing in selected_things:
 		if !selected_things.is_empty() and thing:
 			thing.queue_free()
+			selected_things.erase(thing)
