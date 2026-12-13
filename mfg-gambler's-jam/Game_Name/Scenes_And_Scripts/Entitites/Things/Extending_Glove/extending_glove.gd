@@ -4,6 +4,7 @@ extends Thing
 @export var anim_player : AnimationPlayer
 @export var ray_cast    : RayCast2D 
 @export var extending_glove: StaticBody2D
+@export var marker: Marker2D
 
 var body : Roll 
 
@@ -45,7 +46,9 @@ func _play_in_waiting_post_kick() -> void:
 	anim_player.play("Punch")
 	
 	AudioHandler.handle_stream_creation(self, preload("uid://bvpon6oqvkpsk"))
-	body._get_kicked("Cranked to 11", ray_cast.target_position.normalized())
+	
+	var pos = marker.global_position - ray_cast.global_position
+	body._get_kicked("Fast", pos.normalized())
 	
 	await anim_player.animation_finished
 	
@@ -54,7 +57,8 @@ func _play_in_waiting_post_kick() -> void:
 	
 	anim_player.play("In Waiting")
 
-
+func _physics_process(delta: float) -> void:
+	marker.position = ray_cast.target_position
 
 func _on_body_exited_area(_body : Roll) -> void:
 	if _body == body and !wait_to_activate:
@@ -63,5 +67,5 @@ func _on_body_exited_area(_body : Roll) -> void:
 
 func _on_check_button_toggled(toggled_on: bool) -> void:
 	match toggled_on:
-		true: extending_glove.scale.x = 1
-		false: extending_glove.scale.x = -1
+		true: extending_glove.scale.x = -1
+		false: extending_glove.scale.x = 1

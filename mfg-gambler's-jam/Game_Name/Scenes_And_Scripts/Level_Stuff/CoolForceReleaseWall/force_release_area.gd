@@ -9,6 +9,7 @@ var area : PlayerHand
 
 func _ready() -> void:
 	selection_nine_patch.size = collision_shape_2d.shape.size * 5
+	selection_nine_patch.visible = true
 	selection_nine_patch.global_position = collision_shape_2d.global_position - selection_nine_patch.size/10
 	connect("area_entered", _on_area_entered)
 	connect("area_exited", _on_area_exited)

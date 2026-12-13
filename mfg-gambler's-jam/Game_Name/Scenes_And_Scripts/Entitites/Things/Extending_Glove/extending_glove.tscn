@@ -11,8 +11,11 @@
 [ext_resource type="Texture2D" uid="uid://daabmbf730g82" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco8.png" id="9_54vwp"]
 [ext_resource type="Texture2D" uid="uid://djj65m4v6vupx" path="res://Game_Name/Assets/Visual/Thing_Sprites/Extending_Glove/soco9.png" id="10_gh8rf"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_j7xm2"]
+radius = 20.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j7xm2"]
-size = Vector2(134, 44)
+size = Vector2(256.875, 44)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_73ijg"]
 animations = [{
@@ -25,9 +28,6 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_j7xm2")
-}, {
 "duration": 1.0,
 "texture": ExtResource("3_ygktr")
 }, {
@@ -75,7 +75,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [&"In Waiting"]
+"values": [&"Punch"]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -131,7 +131,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [1]
+"values": [0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -183,21 +183,24 @@ _data = {
 &"Retreat": SubResource("Animation_kspma")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_j7xm2"]
-radius = 20.0
-
-[node name="ExtendingGlove" type="StaticBody2D" unique_id=506678966 node_paths=PackedStringArray("anim_player", "ray_cast", "extending_glove")]
+[node name="ExtendingGlove" type="StaticBody2D" unique_id=506678966 node_paths=PackedStringArray("anim_player", "ray_cast", "extending_glove", "marker")]
 position = Vector2(-4.112721e-06, 0)
 scale = Vector2(1.6, 1.6)
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("1_73ijg")
-anim_player = NodePath("AnimationPlayer")
+anim_player = NodePath("ExtendingGlove/AnimationPlayer")
 ray_cast = NodePath("ExtendingGlove/RayCast2D")
 extending_glove = NodePath("ExtendingGlove")
+marker = NodePath("ExtendingGlove/RayCast2D/Marker2D")
+
+[node name="PickUpColl" type="CollisionShape2D" parent="." unique_id=477784322]
+position = Vector2(-0.12499998, 0)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CircleShape2D_j7xm2")
+debug_color = Color(0.88233536, 0.32717732, 0.20909005, 0.41960785)
 
 [node name="ExtendingGlove" type="StaticBody2D" parent="." unique_id=216598631]
-scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 16
 collision_mask = 16
 
@@ -207,7 +210,8 @@ collision_layer = 6
 collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExtendingGlove/Area2D" unique_id=455193553]
-position = Vector2(37, 0)
+position = Vector2(39.687485, 0)
+scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_j7xm2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ExtendingGlove" unique_id=1255622055]
@@ -215,27 +219,23 @@ position = Vector2(76.875, 0)
 scale = Vector2(1.0000001, 1.0000001)
 sprite_frames = SubResource("SpriteFrames_73ijg")
 animation = &"Punch"
-frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ExtendingGlove" unique_id=1534677437]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_l77s4")
 
 [node name="RayCast2D" type="RayCast2D" parent="ExtendingGlove" unique_id=1640648441]
-position = Vector2(76.875, 0)
-target_position = Vector2(150, 0)
+target_position = Vector2(250, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1534677437]
-libraries/ = SubResource("AnimationLibrary_l77s4")
+[node name="Marker2D" type="Marker2D" parent="ExtendingGlove/RayCast2D" unique_id=1952475174]
 
 [node name="CheckButton" type="CheckButton" parent="." unique_id=1997229631]
 offset_left = -44.999992
-offset_top = 37.5
+offset_top = -135.625
 offset_right = 3.0000076
-offset_bottom = 83.5
+offset_bottom = -89.625
 scale = Vector2(1.865, 1.865)
 flat = true
-
-[node name="PickUpColl" type="CollisionShape2D" parent="." unique_id=477784322]
-position = Vector2(-0.12499998, 0)
-shape = SubResource("CircleShape2D_j7xm2")
-debug_color = Color(0.88233536, 0.32717732, 0.20909005, 0.41960785)
 
 [connection signal="body_entered" from="ExtendingGlove/Area2D" to="." method="_on_body_entered_area"]
 [connection signal="body_exited" from="ExtendingGlove/Area2D" to="." method="_on_body_exited_area"]

@@ -103,17 +103,18 @@ selection_nine_patch = NodePath("SelectionNinePatch")
 metadata/_custom_type_script = "uid://unxtwp4twqrb"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/ForceRelease" unique_id=1588465057]
-position = Vector2(173, 368.5)
+position = Vector2(-910, -61)
 shape = SubResource("RectangleShape2D_aji1t")
 debug_color = Color(1, 0, 0.14999962, 0.13333334)
 
 [node name="SelectionNinePatch" type="NinePatchRect" parent="Platforms/ForceRelease" unique_id=1319009443]
+visible = false
 texture_filter = 1
 material = SubResource("ShaderMaterial_778q7")
-offset_left = -228.0
-offset_top = -629.99994
-offset_right = 10411.999
-offset_bottom = 5644.9995
+offset_left = -206.0
+offset_top = -633.00006
+offset_right = 10433.999
+offset_bottom = 5641.9995
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("6_46m15")
 region_rect = Rect2(10, 10, 940, 940)
