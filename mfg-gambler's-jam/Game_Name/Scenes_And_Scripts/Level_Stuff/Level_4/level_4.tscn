@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dvpwnfdbleg00"]
+
+[ext_resource type="Texture2D" uid="uid://bwabhup1otaqr" path="res://Game_Name/Assets/Visual/Level/pratorefora.png" id="1_fe3cv"]
+[ext_resource type="Script" uid="uid://dsli41nko2s8o" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/General_level_script.gd" id="1_t3y2b"]
+[ext_resource type="Texture2D" uid="uid://c0gkvkqtusulh" path="res://Game_Name/Assets/Visual/Level/plataformamadeira.png" id="2_t3y2b"]
+[ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="3_e0gjn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wlhc5"]
+size = Vector2(500, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44qj5"]
+size = Vector2(50, 1000)
+
+[node name="Level4" type="Node2D" unique_id=1157334326 node_paths=PackedStringArray("kick_spawner", "roll_spawner")]
+script = ExtResource("1_t3y2b")
+kick_spawner = NodePath("KickSpawner")
+roll_spawner = NodePath("RollSpawner")
+
+[node name="Platforms" type="Node2D" parent="." unique_id=416005802]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Platforms" unique_id=1555172149 groups=["Safe Ground"]]
+position = Vector2(318, 287)
+
+[node name="Pratorefora" type="Sprite2D" parent="Platforms/StaticBody2D" unique_id=916650509]
+position = Vector2(-0.9999962, 221)
+scale = Vector2(0.69124997, 1.2005626)
+texture = ExtResource("1_fe3cv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D" unique_id=1840044817]
+shape = SubResource("RectangleShape2D_wlhc5")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Platforms" unique_id=317310195 groups=["Safe Ground"]]
+position = Vector2(1548, -187)
+rotation = 3.1415927
+
+[node name="Plataformamadeira2" type="Sprite2D" parent="Platforms/StaticBody2D2" unique_id=819863934]
+position = Vector2(-8.583069e-05, 6.67572e-06)
+scale = Vector2(0.65526295, 1.3500004)
+texture = ExtResource("2_t3y2b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D2" unique_id=636163864]
+shape = SubResource("RectangleShape2D_wlhc5")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Platforms" unique_id=2051616259 groups=["Safe Ground"]]
+position = Vector2(1055.0001, 140.99995)
+scale = Vector2(1.893904, 1.172943)
+
+[node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D3" unique_id=1248635832]
+position = Vector2(-0.28399658, -0.9588318)
+rotation = -1.569051
+scale = Vector2(1.2733209, 1)
+texture = ExtResource("2_t3y2b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D3" unique_id=546946355]
+shape = SubResource("RectangleShape2D_44qj5")
+
+[node name="Flag" parent="." unique_id=1804851373 instance=ExtResource("3_e0gjn")]
+position = Vector2(1566, -114)
+scale = Vector2(-1, -1)
+
+[node name="KickSpawner" type="Marker2D" parent="." unique_id=1148126388]
+position = Vector2(264, 177)
+
+[node name="RollSpawner" type="Marker2D" parent="." unique_id=469813613]
+position = Vector2(356, 209)

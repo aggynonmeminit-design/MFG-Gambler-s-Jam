@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://rouro312gbj3"]
+
+[ext_resource type="Script" uid="uid://dsli41nko2s8o" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/General_level_script.gd" id="1_5f7fo"]
+[ext_resource type="Texture2D" uid="uid://bwabhup1otaqr" path="res://Game_Name/Assets/Visual/Level/pratorefora.png" id="2_nuj2q"]
+[ext_resource type="Texture2D" uid="uid://c0gkvkqtusulh" path="res://Game_Name/Assets/Visual/Level/plataformamadeira.png" id="3_wwt8m"]
+[ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="4_wvdid"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hw22"]
+size = Vector2(500, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_804gu"]
+size = Vector2(50, 1000)
+
+[node name="Level6" type="Node2D" unique_id=1753069673 node_paths=PackedStringArray("kick_spawner", "roll_spawner")]
+script = ExtResource("1_5f7fo")
+kick_spawner = NodePath("KickSpawner")
+roll_spawner = NodePath("RollSpawner")
+
+[node name="Platforms" type="Node2D" parent="." unique_id=205650154]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Platforms" unique_id=659198191 groups=["Safe Ground"]]
+position = Vector2(318, 287)
+
+[node name="Pratorefora" type="Sprite2D" parent="Platforms/StaticBody2D" unique_id=365478350]
+position = Vector2(-0.9999962, 221)
+scale = Vector2(0.69124997, 1.2005626)
+texture = ExtResource("2_nuj2q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D" unique_id=1804534630]
+shape = SubResource("RectangleShape2D_1hw22")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Platforms" unique_id=45702419 groups=["Safe Ground"]]
+position = Vector2(1639, 598)
+rotation = 3.1415927
+
+[node name="Plataformamadeira2" type="Sprite2D" parent="Platforms/StaticBody2D2" unique_id=692829477]
+position = Vector2(-8.583069e-05, 6.67572e-06)
+scale = Vector2(0.65526295, 1.3500004)
+texture = ExtResource("3_wwt8m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D2" unique_id=381840404]
+shape = SubResource("RectangleShape2D_1hw22")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Platforms" unique_id=866627742 groups=["Safe Ground"]]
+position = Vector2(1639, -426)
+rotation = 3.1415927
+
+[node name="Plataformamadeira2" type="Sprite2D" parent="Platforms/StaticBody2D4" unique_id=999227945]
+position = Vector2(-8.583069e-05, 6.67572e-06)
+scale = Vector2(0.65526295, 1.3500004)
+texture = ExtResource("3_wwt8m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D4" unique_id=412218241]
+shape = SubResource("RectangleShape2D_1hw22")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Platforms" unique_id=1713647815 groups=["Safe Ground"]]
+position = Vector2(1366, 110.00001)
+scale = Vector2(1.7203474, 1.2253425)
+
+[node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D3" unique_id=1711993549]
+position = Vector2(-0.28399658, -0.9588318)
+rotation = -1.569051
+scale = Vector2(1.2733209, 1)
+texture = ExtResource("3_wwt8m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D3" unique_id=954871487]
+shape = SubResource("RectangleShape2D_804gu")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="Platforms" unique_id=1978792489 groups=["Safe Ground"]]
+position = Vector2(1874.0001, 109.99999)
+scale = Vector2(1.7203474, 1.2253425)
+
+[node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D5" unique_id=1067308898]
+position = Vector2(-0.28399658, -0.9588318)
+rotation = -1.569051
+scale = Vector2(1.2733209, 1)
+texture = ExtResource("3_wwt8m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D5" unique_id=725234165]
+shape = SubResource("RectangleShape2D_804gu")
+
+[node name="Flag" parent="." unique_id=1804851373 instance=ExtResource("4_wvdid")]
+position = Vector2(1595, 511)
+
+[node name="KickSpawner" type="Marker2D" parent="." unique_id=1621868618]
+position = Vector2(264, 177)
+
+[node name="RollSpawner" type="Marker2D" parent="." unique_id=2013918239]
+position = Vector2(356, 209)

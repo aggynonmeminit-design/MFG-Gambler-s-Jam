@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://0gb5x0b2xtq6"]
+
+[ext_resource type="Texture2D" uid="uid://bwabhup1otaqr" path="res://Game_Name/Assets/Visual/Level/pratorefora.png" id="1_j6gwe"]
+[ext_resource type="Script" uid="uid://dsli41nko2s8o" path="res://Game_Name/Scenes_And_Scripts/Level_Stuff/General_level_script.gd" id="1_ocjpd"]
+[ext_resource type="Texture2D" uid="uid://c0gkvkqtusulh" path="res://Game_Name/Assets/Visual/Level/plataformamadeira.png" id="2_ocjpd"]
+[ext_resource type="PackedScene" uid="uid://dn5mqw8udmfly" path="res://Game_Name/Scenes_And_Scripts/Entitites/Flag/flag.tscn" id="3_7504h"]
+[ext_resource type="Script" uid="uid://0kuc0yiqgju6" path="res://Game_Name/Scenes_And_Scripts/Entitites/Camera/shakey_camera.gd" id="5_7504h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gann8"]
+size = Vector2(500, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1g6mr"]
+size = Vector2(50, 1000)
+
+[sub_resource type="GDScript" id="GDScript_gann8"]
+script/source = "extends Node2D
+
+@export var left: Control
+@export var right: Control
+@export var shakey_camera: ShakeyCamera
+
+#================================================================#
+
+func _ready() -> void:
+	Global.main_game.camera2D.enabled = false
+
+func _physics_process(delta: float) -> void:
+	if left.get_global_rect().has_point(get_global_mouse_position()):
+		print(\"left\")
+		shakey_camera.move_local_x(-20)
+	
+	if right.get_global_rect().has_point(get_global_mouse_position()):
+		shakey_camera.move_local_x(20)
+		print(\"right\")
+"
+
+[node name="Level7" type="Node2D" unique_id=722380622 node_paths=PackedStringArray("kick_spawner", "roll_spawner")]
+script = ExtResource("1_ocjpd")
+kick_spawner = NodePath("KickSpawner")
+roll_spawner = NodePath("RollSpawner")
+
+[node name="Platforms" type="Node2D" parent="." unique_id=219125512]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Platforms" unique_id=1427743310 groups=["Safe Ground"]]
+position = Vector2(454, 719)
+
+[node name="Pratorefora" type="Sprite2D" parent="Platforms/StaticBody2D" unique_id=687256512]
+position = Vector2(-0.9999962, 221)
+scale = Vector2(0.69124997, 1.2005626)
+texture = ExtResource("1_j6gwe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D" unique_id=1140457031]
+shape = SubResource("RectangleShape2D_gann8")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Platforms" unique_id=1890187453 groups=["Safe Ground"]]
+position = Vector2(2204.0002, 183)
+rotation = 3.1415927
+
+[node name="Plataformamadeira2" type="Sprite2D" parent="Platforms/StaticBody2D2" unique_id=384599003]
+position = Vector2(-8.583069e-05, 6.67572e-06)
+scale = Vector2(0.65526295, 1.3500004)
+texture = ExtResource("2_ocjpd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D2" unique_id=241067161]
+shape = SubResource("RectangleShape2D_gann8")
+
+[node name="Flag" parent="Platforms/StaticBody2D2" unique_id=1804851373 instance=ExtResource("3_7504h")]
+position = Vector2(-708, -290.99976)
+rotation = -3.1415927
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="Platforms" unique_id=2119702110 groups=["Safe Ground"]]
+position = Vector2(2940.9998, 553.99994)
+rotation = -3.1415925
+
+[node name="Plataformamadeira2" type="Sprite2D" parent="Platforms/StaticBody2D6" unique_id=1141733716]
+position = Vector2(-8.583069e-05, 6.67572e-06)
+scale = Vector2(0.65526295, 1.3500004)
+texture = ExtResource("2_ocjpd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D6" unique_id=1245413228]
+shape = SubResource("RectangleShape2D_gann8")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Platforms" unique_id=849767014 groups=["Safe Ground"]]
+position = Vector2(1368, 519)
+rotation = 2.3561945
+scale = Vector2(0.9540037, 1.1056924)
+
+[node name="Plataformamadeira2" type="Sprite2D" parent="Platforms/StaticBody2D4" unique_id=567154375]
+position = Vector2(-8.583069e-05, 6.67572e-06)
+scale = Vector2(0.65526295, 1.3500004)
+texture = ExtResource("2_ocjpd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D4" unique_id=601674093]
+shape = SubResource("RectangleShape2D_gann8")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Platforms" unique_id=1839704914 groups=["Safe Ground"]]
+position = Vector2(1203, 937)
+scale = Vector2(1.7707233, 0.57847613)
+
+[node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D3" unique_id=1607186202]
+position = Vector2(-0.28399658, -0.9588318)
+rotation = -1.569051
+scale = Vector2(1.2733209, 1)
+texture = ExtResource("2_ocjpd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D3" unique_id=910239928]
+shape = SubResource("RectangleShape2D_1g6mr")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="Platforms" unique_id=364795129 groups=["Safe Ground"]]
+position = Vector2(1987, -56)
+scale = Vector2(1.688008, 0.53347796)
+
+[node name="Plataformamadeira" type="Sprite2D" parent="Platforms/StaticBody2D5" unique_id=584741130]
+position = Vector2(-0.28399658, -0.9588318)
+rotation = -1.569051
+scale = Vector2(1.2733209, 1)
+texture = ExtResource("2_ocjpd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/StaticBody2D5" unique_id=1994486959]
+shape = SubResource("RectangleShape2D_1g6mr")
+
+[node name="KickSpawner" type="Marker2D" parent="." unique_id=918355475]
+position = Vector2(400, 609)
+
+[node name="RollSpawner" type="Marker2D" parent="." unique_id=1740072565]
+position = Vector2(492, 641)
+
+[node name="LevelCam" type="Node2D" parent="." unique_id=510761274 node_paths=PackedStringArray("left", "right", "shakey_camera")]
+script = SubResource("GDScript_gann8")
+left = NodePath("ShakeyCamera/Left")
+right = NodePath("ShakeyCamera/Right")
+shakey_camera = NodePath("ShakeyCamera")
+
+[node name="ShakeyCamera" type="Camera2D" parent="LevelCam" unique_id=1444019679]
+position = Vector2(1203, 286)
+zoom = Vector2(0.8, 0.8)
+process_callback = 0
+limit_left = 0
+limit_top = -500
+limit_right = 3500
+limit_bottom = 850
+limit_smoothed = true
+position_smoothing_enabled = true
+editor_draw_limits = true
+script = ExtResource("5_7504h")
+default_zoom = Vector2(0.8, 0.8)
+metadata/_custom_type_script = "uid://0kuc0yiqgju6"
+
+[node name="Left" type="Control" parent="LevelCam/ShakeyCamera" unique_id=936190710]
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -1203.0
+offset_top = -718.0
+offset_right = -1096.0
+offset_bottom = 635.0
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Right" type="Control" parent="LevelCam/ShakeyCamera" unique_id=349821830]
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 1093.0
+offset_top = -718.0
+offset_right = 1200.0
+offset_bottom = 635.0
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
