@@ -10,11 +10,11 @@ config_version=5
 
 [application]
 
-config/name="MFG Gambler's Jam"
+config/name="Kick'n'Roll"
 config/tags=PackedStringArray("2d", "game_jam")
 run/main_scene="uid://5xq2q5psmc2f"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="res://Game_Name/Assets/Visual/Meta/icon.svg"
+config/icon="uid://dhowqceecdx1g"
 
 [audio]
 
